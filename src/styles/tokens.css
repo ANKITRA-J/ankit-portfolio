@@ -1,0 +1,133 @@
+/* ==========================================================================
+   Design tokens — Silicon Studio Shell + #projects Deck Accent
+   Dark-silicon / graphite hero palette; Electric Orange reserved for #projects deck
+   ========================================================================== */
+
+:root {
+  /* Studio background surfaces (light mode) */
+  --shell: #f1eee8;
+  --panel: #faf8f4;
+  --seam: #d1ccc2;
+  --ink: #1b1a18;
+  --red: #e52e2d;
+  --orange: #ff5a1f;
+  --orange-deep: #c43608;
+  --orange-soft: #ff8a5b;
+  --screen: #0d141d;
+
+  /* Derived light surface tones */
+  --shell-deep: #e4dfd5;
+  --panel-inset: #eae5dc;
+  --seam-strong: #b6b0a5;
+  --ink-muted: #545049;
+  --ink-subtle: #6b665d;
+  --shadow-color: rgba(27, 26, 24, 0.14);
+  --shadow-strong: rgba(27, 26, 24, 0.28);
+  --highlight-edge: rgba(255, 255, 255, 0.8);
+  --slot-cavity: #171614;
+
+  /* Electric Orange Handheld Hardware (consistent signature object in both themes) */
+  --hw-body: #ff5a1f;
+  --hw-body-top: #ff713b;
+  --hw-body-side: #b93307;
+  --hw-body-deep: #8c2404;
+  --hw-panel: #f04d16;
+  --hw-bevel-hi: rgba(255, 214, 192, 0.65);
+  --hw-bevel-lo: #9e2a06;
+  --hw-seam: #c83b0a;
+  --hw-ink: #1b1411;
+  --hw-muted: #4b1908;
+  --hw-btn: #2c2b2e;
+  --hw-btn-dark: #222226;
+  --hw-bezel: #18191d;
+  --hw-pcb: #154534;
+  --hw-pcb-dark: #0d2b20;
+  --hw-pcb-copper: #d8a94e;
+  --hw-shadow:
+    0 30px 58px rgba(185, 51, 7, 0.26),
+    0 14px 28px rgba(27, 26, 24, 0.24),
+    0 3px 6px rgba(27, 26, 24, 0.14);
+
+  /* Color TFT LCD palette */
+  --lcd-bg: #0d141d;
+  --lcd-panel: #141f2c;
+  --lcd-ink: #f4f7fb;
+  --lcd-dim: #7f95ab;
+  --lcd-green: #38e58d;
+  --lcd-cyan: #38bdf8;
+  --lcd-amber: #fbbf24;
+  --lcd-orange: #ff6b2b;
+  --lcd-red: #ff453a;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-pixel: 'Silkscreen', 'IBM Plex Mono', monospace;
+
+  /* Spacing & radii */
+  --radius-sm: 5px;
+  --radius-md: 9px;
+  --radius-lg: 14px;
+  --radius-hw: 24px;
+  --rail-width: 280px;
+
+  /* Fine matte plastic texture */
+  --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+
+  /* Z-layers */
+  --z-bg: 0;
+  --z-rail: 20;
+  --z-header: 40;
+  --z-modal: 80;
+  --z-boot: 120;
+
+  color-scheme: light;
+}
+
+/* Dark mode: deep graphite studio desk so Electric Orange hardware pops */
+[data-theme='dark'] {
+  --shell: #141518;
+  --panel: #1d1f24;
+  --shell-deep: #0f1013;
+  --panel-inset: #131418;
+  --seam: #30343c;
+  --seam-strong: #464c58;
+  --ink: #f2f0ea;
+  --ink-muted: #b5b2a8;
+  --ink-subtle: #8d8c84;
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --shadow-strong: rgba(0, 0, 0, 0.72);
+  --highlight-edge: rgba(255, 255, 255, 0.08);
+  --slot-cavity: #0b0c0e;
+  --hw-shadow:
+    0 34px 70px rgba(0, 0, 0, 0.68),
+    0 14px 32px rgba(255, 90, 31, 0.22),
+    0 0 0 1px rgba(255, 138, 91, 0.26);
+  --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --shell: #141518;
+    --panel: #1d1f24;
+    --shell-deep: #0f1013;
+    --panel-inset: #131418;
+    --seam: #30343c;
+    --seam-strong: #464c58;
+    --ink: #f2f0ea;
+    --ink-muted: #b5b2a8;
+    --ink-subtle: #8d8c84;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --shadow-strong: rgba(0, 0, 0, 0.72);
+    --highlight-edge: rgba(255, 255, 255, 0.08);
+    --slot-cavity: #0b0c0e;
+    --hw-shadow:
+      0 34px 70px rgba(0, 0, 0, 0.68),
+      0 14px 32px rgba(255, 90, 31, 0.22),
+      0 0 0 1px rgba(255, 138, 91, 0.26);
+    color-scheme: dark;
+  }
+}

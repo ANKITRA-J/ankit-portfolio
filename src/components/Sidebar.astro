@@ -1,0 +1,369 @@
+---
+import { SITE } from '../data/site';
+---
+
+<aside class="rail" aria-label="Profile and navigation">
+  <div class="rail-inner">
+    <div class="rail-top">
+      <div class="rail-brand">
+        <span class="led" id="rail-led" data-on="true" aria-hidden="true"></span>
+        <span class="mono-label">SYSTEMS & SILICON · {SITE.location}</span>
+      </div>
+
+      <h1 class="rail-name">
+        <a href="#hero">{SITE.name}</a>
+      </h1>
+      <p class="rail-role">{SITE.roleLine}</p>
+
+      <div class="rail-links">
+        <a class="rail-link" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <span class="mono-data">@{SITE.handle}</span>
+        </a>
+        {SITE.linkedinUrl && (
+          <a class="rail-link" href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">
+            <span>LinkedIn</span>
+            <span class="mono-data">↗</span>
+          </a>
+        )}
+        {!SITE.emailIsPlaceholder && (
+          <a class="rail-link" href={`mailto:${SITE.email}`}>
+            <span>Email</span>
+            <span class="mono-data">→</span>
+          </a>
+        )}
+        <a class="rail-link" href={SITE.mediumUrl} target="_blank" rel="noopener noreferrer">
+          <span>Medium</span>
+          <span class="mono-data">↗</span>
+        </a>
+        <a class="rail-link" href={SITE.kaggleUrl} target="_blank" rel="noopener noreferrer">
+          <span>Kaggle</span>
+          <span class="mono-data">↗</span>
+        </a>
+      </div>
+
+      <div class="rail-resume">
+        {SITE.resumeUrl ? (
+          <a class="btn btn-primary rail-resume-btn" href={SITE.resumeUrl} target="_blank" rel="noopener">
+            Resume PDF ↓
+          </a>
+        ) : (
+          <a class="btn btn-primary rail-resume-btn" href="#contact">
+            Contact →
+          </a>
+        )}
+      </div>
+    </div>
+
+    <!-- Pipeline-mapped section nav -->
+    <nav class="rail-nav" aria-label="Sections">
+      <div class="rail-nav-head">
+        <span class="mono-label">Pipeline Nav</span>
+        <span class="mono-data stage-readout" id="rail-stage">FETCH</span>
+      </div>
+      <ul>
+        {SITE.nav.map((item, i) => (
+          <li>
+            <a href={`#${item.id}`} data-nav-link={item.id} data-stage={item.stage} class={i === 0 ? 'active' : ''}>
+              <span class="nav-indicator" aria-hidden="true"></span>
+              <span class="nav-label">{item.label}</span>
+              <span class="nav-stage mono-data">{item.stage}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <!-- Subtle mini pipeline strip that lights up progressively with scroll -->
+      <div class="pipe-strip" aria-hidden="true">
+        <span class="pipe-node" data-pipe="FETCH">F</span>
+        <span class="pipe-wire"></span>
+        <span class="pipe-node" data-pipe="DECODE">D</span>
+        <span class="pipe-wire"></span>
+        <span class="pipe-node" data-pipe="EXEC">E</span>
+        <span class="pipe-wire"></span>
+        <span class="pipe-node" data-pipe="MEM">M</span>
+        <span class="pipe-wire"></span>
+        <span class="pipe-node" data-pipe="WB">W</span>
+      </div>
+    </nav>
+
+    <!-- Bottom hardware utility strip: theme, SFX, live frame-time readout -->
+    <div class="rail-footer">
+      <div class="rail-toggles">
+        <button class="btn btn-quiet" type="button" data-theme-toggle aria-label="Toggle color theme">
+          <span class="toggle-dot" data-theme-dot></span>
+          <span data-theme-label>Theme</span>
+        </button>
+        <button class="btn btn-quiet" type="button" data-sound-toggle aria-pressed="false" aria-label="Toggle click sound effects">
+          <span data-sound-label>SFX: OFF</span>
+        </button>
+      </div>
+
+      <div class="perf-strip mono-data" title="Live frame delta measured in your browser via requestAnimationFrame">
+        <span>FT <strong id="ft-ms">--.-</strong> ms</span>
+        <span>·</span>
+        <span><strong id="ft-fps">--</strong> fps</span>
+      </div>
+
+      <div class="rail-foot-decor" aria-hidden="true">
+        <div class="screw" style="--screw-rot: 28deg"></div>
+        <div class="vents"><span></span><span></span><span></span><span></span></div>
+        <div class="screw" style="--screw-rot: -42deg"></div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .rail {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    border-right: 1px solid var(--seam);
+    background-color: var(--panel);
+    background-image: var(--grain-image);
+    background-size: 120px 120px;
+    z-index: var(--z-rail);
+    box-shadow: inset -1px 0 0 var(--highlight-edge);
+  }
+
+  .rail-inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 18px 14px;
+    gap: 10px;
+    overflow-y: auto;
+  }
+
+  .rail-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .rail-name {
+    font-size: 1.48rem;
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+
+  .rail-name a {
+    text-decoration: none;
+  }
+
+  .rail-role {
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+
+  .rail-links {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--seam);
+    border-bottom: 1px solid var(--seam);
+    margin-bottom: 10px;
+  }
+
+  .rail-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 2px;
+    font-size: 0.82rem;
+    text-decoration: none;
+    border-bottom: 1px dashed var(--seam);
+    color: var(--ink);
+    transition: color 0.14s ease, transform 0.14s ease;
+  }
+
+  .rail-link:last-child {
+    border-bottom: 0;
+  }
+
+  .rail-link .mono-data {
+    font-size: 0.72rem;
+    color: var(--ink-subtle);
+  }
+
+  .rail-link:hover {
+    color: var(--orange);
+    transform: translateX(2px);
+  }
+
+  .rail-link-muted {
+    color: var(--ink-muted);
+  }
+
+  .rail-resume-btn {
+    width: 100%;
+  }
+
+  .rail-nav-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .stage-readout {
+    font-size: 0.68rem;
+    color: var(--orange);
+    font-weight: 600;
+  }
+
+  .rail-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rail-nav a {
+    display: grid;
+    grid-template-columns: 10px 1fr auto;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .rail-nav a:hover {
+    color: var(--ink);
+    background: var(--shell-deep);
+  }
+
+  .rail-nav a.active {
+    color: var(--ink);
+    font-weight: 600;
+    background: var(--shell);
+    box-shadow: inset 0 1px 0 var(--highlight-edge), inset 0 0 0 1px var(--seam);
+  }
+
+  .nav-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--seam-strong);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .rail-nav a.active .nav-indicator {
+    background: var(--red);
+    transform: scale(1.2);
+  }
+
+  .nav-stage {
+    font-size: 0.62rem;
+    color: var(--ink-subtle);
+    letter-spacing: 0.05em;
+  }
+
+  .rail-nav a.active .nav-stage {
+    color: var(--orange);
+  }
+
+  .pipe-strip {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+    padding: 6px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--seam);
+    background: var(--panel-inset);
+  }
+
+  .pipe-node {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 600;
+    color: var(--ink-subtle);
+    background: var(--panel);
+    border: 1px solid var(--seam);
+    flex-shrink: 0;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .pipe-node.is-past {
+    border-color: var(--orange);
+    color: var(--orange);
+  }
+
+  .pipe-node.is-active {
+    background: var(--red);
+    border-color: #8f161a;
+    color: #fff;
+  }
+
+  .pipe-wire {
+    flex: 1;
+    height: 1.5px;
+    background: var(--seam-strong);
+  }
+
+  .rail-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--seam);
+  }
+
+  .rail-toggles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .toggle-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 1px solid var(--seam-strong);
+  }
+
+  .perf-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    color: var(--ink-subtle);
+    padding: 5px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--panel-inset);
+    border: 1px solid var(--seam);
+  }
+
+  .perf-strip strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .rail-foot-decor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 2px 0;
+  }
+
+  @media (max-width: 960px) {
+    .rail {
+      display: none;
+    }
+  }
+</style>

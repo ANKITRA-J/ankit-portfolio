@@ -1,0 +1,111 @@
+---
+import mediumData from '../data/medium.json';
+import { SITE } from '../data/site';
+---
+
+<section class="section-block" id="writing" aria-labelledby="writing-heading">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="mono-label">External Medium Feed + Technical Reports</span>
+      </div>
+      <h2 class="section-title" id="writing-heading" data-split-heading>
+        Writing & research.
+      </h2>
+    </div>
+    <div class="section-tab-bar" role="tablist" aria-label="Writing category">
+      <button type="button" class="sec-tab is-active" role="tab" aria-selected="true" data-writing-tab="blog">
+        Medium / Blog
+      </button>
+      <button type="button" class="sec-tab" role="tab" aria-selected="false" data-writing-tab="papers">
+        Papers & Reports
+      </button>
+    </div>
+  </div>
+
+  <!-- Tab 1: Medium & External Blog Articles (zero self-hosting!) -->
+  <div class="writing-pane" data-writing-pane="blog">
+    <div class="articles-grid" id="medium-articles-grid">
+      {mediumData.articles.map((art) => (
+        <a class="hw-panel article-card reveal-fade" href={art.url} target="_blank" rel="noopener noreferrer">
+          <div class="art-meta mono-data">
+            <span>{art.source === 'medium-rss' ? 'MEDIUM' : 'TECHNICAL NOTE'}</span>
+            <span>{art.date} · {art.readTime}</span>
+          </div>
+          <h3>{art.title}</h3>
+          <p>{art.snippet}</p>
+          <div class="art-tags">
+            {art.tags.map((t) => <span class="tag">{t}</span>)}
+          </div>
+          <span class="art-link mono-data">Read external article ↗</span>
+        </a>
+      ))}
+    </div>
+    <p class="writing-foot mono-data">
+      Synced from <a href={SITE.mediumUrl} target="_blank" rel="noopener noreferrer">medium.com/@ankitoffical24 ↗</a> · Last updated {mediumData.fetchedAt}.
+    </p>
+  </div>
+
+  <!-- Tab 2: Research Papers & Technical Reports -->
+  <div class="writing-pane" data-writing-pane="papers" hidden>
+    <div class="papers-list" id="research-papers-list">
+      {SITE.researchPapers.map((paper) => (
+        <a class="hw-panel paper-card" href={paper.url} target="_blank" rel="noopener noreferrer">
+          <div class="paper-top">
+            <span class="mono-label">{paper.venue}</span>
+            <span class="mono-data paper-date">{paper.date}</span>
+          </div>
+          <h3>{paper.title}</h3>
+          <p>{paper.summary}</p>
+          <div class="paper-metrics">
+            {paper.metrics.map((m) => <span class="metric-pill mono-data">{m}</span>)}
+          </div>
+          <div class="art-tags">
+            {paper.tags.map((t) => <span class="tag">{t}</span>)}
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-tab-bar { display: inline-flex; gap: 6px; }
+  .sec-tab {
+    padding: 6px 13px; border-radius: 6px; border: 1px solid var(--seam-strong);
+    background: var(--panel); color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.7rem; cursor: pointer;
+  }
+  .sec-tab.is-active { background: var(--ink); color: var(--shell); border-color: var(--ink); font-weight: 600; }
+
+  .articles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  :global(.article-card) {
+    padding: 18px 20px; text-decoration: none; display: flex; flex-direction: column; gap: 10px;
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  :global(.article-card:hover) { border-color: var(--orange); transform: translateY(-2px); }
+  :global(.art-meta) { display: flex; justify-content: space-between; font-size: 0.64rem; color: var(--orange); }
+  :global(.article-card h3) { font-size: 1.18rem; line-height: 1.2; color: var(--ink); }
+  :global(.article-card p) { font-size: 0.84rem; color: var(--ink-muted); line-height: 1.5; margin: 0; }
+  :global(.art-tags) { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  :global(.art-link) { font-size: 0.7rem; color: var(--ink); font-weight: 600; padding-top: 6px; border-top: 1px dashed var(--seam); }
+
+  .writing-foot { margin-top: 12px; font-size: 0.66rem; color: var(--ink-subtle); }
+  .writing-foot code { color: var(--ink); }
+
+  .papers-list { display: flex; flex-direction: column; gap: 14px; }
+  :global(.paper-card) {
+    padding: 18px 20px; text-decoration: none; display: flex; flex-direction: column; gap: 8px;
+    transition: border-color 0.14s ease, transform 0.14s ease;
+  }
+  :global(.paper-card:hover) { border-color: var(--orange); transform: translateY(-1px); }
+  .paper-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .paper-date { font-size: 0.66rem; color: var(--ink-subtle); }
+  :global(.paper-card h3) { font-size: 1.16rem; color: var(--ink); }
+  :global(.paper-card p) { font-size: 0.84rem; color: var(--ink-muted); margin: 0; }
+  :global(.paper-metrics) { display: flex; flex-wrap: wrap; gap: 6px; }
+  :global(.metric-pill) {
+    font-size: 0.64rem; padding: 2px 7px; border-radius: 3px;
+    background: rgba(56, 229, 141, 0.1); border: 1px solid #38e58d; color: var(--ink);
+  }
+</style>

@@ -1,0 +1,1101 @@
+{
+  "fetchedAt": "2026-12-27",
+  "username": "ANKITRA-J",
+  "name": "Ankit Rajput",
+  "location": "Gurgaon ",
+  "profileUrl": "https://github.com/ANKITRA-J",
+  "publicRepos": 52,
+  "originalRepos": 16,
+  "followers": 8,
+  "following": 61,
+  "calendarSource": "public-commits-sample",
+  "calendar": {
+    "total": 42,
+    "weeks": [
+      [
+        {
+          "date": "2026-07-05",
+          "count": 0
+        },
+        {
+          "date": "2026-07-06",
+          "count": 0
+        },
+        {
+          "date": "2026-07-07",
+          "count": 0
+        },
+        {
+          "date": "2026-07-08",
+          "count": 0
+        },
+        {
+          "date": "2026-07-09",
+          "count": 0
+        },
+        {
+          "date": "2026-07-10",
+          "count": 0
+        },
+        {
+          "date": "2026-07-11",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-07-12",
+          "count": 0
+        },
+        {
+          "date": "2026-07-13",
+          "count": 0
+        },
+        {
+          "date": "2026-07-14",
+          "count": 0
+        },
+        {
+          "date": "2026-07-15",
+          "count": 0
+        },
+        {
+          "date": "2026-07-16",
+          "count": 0
+        },
+        {
+          "date": "2026-07-17",
+          "count": 0
+        },
+        {
+          "date": "2026-07-18",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-07-19",
+          "count": 0
+        },
+        {
+          "date": "2026-07-20",
+          "count": 0
+        },
+        {
+          "date": "2026-07-21",
+          "count": 0
+        },
+        {
+          "date": "2026-07-22",
+          "count": 0
+        },
+        {
+          "date": "2026-07-23",
+          "count": 0
+        },
+        {
+          "date": "2026-07-24",
+          "count": 0
+        },
+        {
+          "date": "2026-07-25",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-07-26",
+          "count": 0
+        },
+        {
+          "date": "2026-07-27",
+          "count": 0
+        },
+        {
+          "date": "2026-07-28",
+          "count": 0
+        },
+        {
+          "date": "2026-07-29",
+          "count": 0
+        },
+        {
+          "date": "2026-07-30",
+          "count": 0
+        },
+        {
+          "date": "2026-07-31",
+          "count": 0
+        },
+        {
+          "date": "2026-08-01",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-08-02",
+          "count": 0
+        },
+        {
+          "date": "2026-08-03",
+          "count": 0
+        },
+        {
+          "date": "2026-08-04",
+          "count": 0
+        },
+        {
+          "date": "2026-08-05",
+          "count": 0
+        },
+        {
+          "date": "2026-08-06",
+          "count": 0
+        },
+        {
+          "date": "2026-08-07",
+          "count": 0
+        },
+        {
+          "date": "2026-08-08",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-08-09",
+          "count": 0
+        },
+        {
+          "date": "2026-08-10",
+          "count": 0
+        },
+        {
+          "date": "2026-08-11",
+          "count": 0
+        },
+        {
+          "date": "2026-08-12",
+          "count": 0
+        },
+        {
+          "date": "2026-08-13",
+          "count": 0
+        },
+        {
+          "date": "2026-08-14",
+          "count": 0
+        },
+        {
+          "date": "2026-08-15",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-08-16",
+          "count": 0
+        },
+        {
+          "date": "2026-08-17",
+          "count": 0
+        },
+        {
+          "date": "2026-08-18",
+          "count": 0
+        },
+        {
+          "date": "2026-08-19",
+          "count": 0
+        },
+        {
+          "date": "2026-08-20",
+          "count": 0
+        },
+        {
+          "date": "2026-08-21",
+          "count": 0
+        },
+        {
+          "date": "2026-08-22",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-08-23",
+          "count": 0
+        },
+        {
+          "date": "2026-08-24",
+          "count": 0
+        },
+        {
+          "date": "2026-08-25",
+          "count": 0
+        },
+        {
+          "date": "2026-08-26",
+          "count": 1
+        },
+        {
+          "date": "2026-08-27",
+          "count": 0
+        },
+        {
+          "date": "2026-08-28",
+          "count": 0
+        },
+        {
+          "date": "2026-08-29",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-08-30",
+          "count": 0
+        },
+        {
+          "date": "2026-08-31",
+          "count": 0
+        },
+        {
+          "date": "2026-09-01",
+          "count": 0
+        },
+        {
+          "date": "2026-09-02",
+          "count": 0
+        },
+        {
+          "date": "2026-09-03",
+          "count": 0
+        },
+        {
+          "date": "2026-09-04",
+          "count": 0
+        },
+        {
+          "date": "2026-09-05",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-09-06",
+          "count": 0
+        },
+        {
+          "date": "2026-09-07",
+          "count": 0
+        },
+        {
+          "date": "2026-09-08",
+          "count": 0
+        },
+        {
+          "date": "2026-09-09",
+          "count": 0
+        },
+        {
+          "date": "2026-09-10",
+          "count": 0
+        },
+        {
+          "date": "2026-09-11",
+          "count": 0
+        },
+        {
+          "date": "2026-09-12",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-09-13",
+          "count": 0
+        },
+        {
+          "date": "2026-09-14",
+          "count": 0
+        },
+        {
+          "date": "2026-09-15",
+          "count": 0
+        },
+        {
+          "date": "2026-09-16",
+          "count": 0
+        },
+        {
+          "date": "2026-09-17",
+          "count": 0
+        },
+        {
+          "date": "2026-09-18",
+          "count": 0
+        },
+        {
+          "date": "2026-09-19",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-09-20",
+          "count": 0
+        },
+        {
+          "date": "2026-09-21",
+          "count": 0
+        },
+        {
+          "date": "2026-09-22",
+          "count": 0
+        },
+        {
+          "date": "2026-09-23",
+          "count": 0
+        },
+        {
+          "date": "2026-09-24",
+          "count": 0
+        },
+        {
+          "date": "2026-09-25",
+          "count": 0
+        },
+        {
+          "date": "2026-09-26",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-09-27",
+          "count": 0
+        },
+        {
+          "date": "2026-09-28",
+          "count": 0
+        },
+        {
+          "date": "2026-09-29",
+          "count": 0
+        },
+        {
+          "date": "2026-09-30",
+          "count": 0
+        },
+        {
+          "date": "2026-10-01",
+          "count": 0
+        },
+        {
+          "date": "2026-10-02",
+          "count": 0
+        },
+        {
+          "date": "2026-10-03",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-10-04",
+          "count": 0
+        },
+        {
+          "date": "2026-10-05",
+          "count": 0
+        },
+        {
+          "date": "2026-10-06",
+          "count": 0
+        },
+        {
+          "date": "2026-10-07",
+          "count": 0
+        },
+        {
+          "date": "2026-10-08",
+          "count": 0
+        },
+        {
+          "date": "2026-10-09",
+          "count": 0
+        },
+        {
+          "date": "2026-10-10",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-10-11",
+          "count": 0
+        },
+        {
+          "date": "2026-10-12",
+          "count": 0
+        },
+        {
+          "date": "2026-10-13",
+          "count": 0
+        },
+        {
+          "date": "2026-10-14",
+          "count": 0
+        },
+        {
+          "date": "2026-10-15",
+          "count": 0
+        },
+        {
+          "date": "2026-10-16",
+          "count": 3
+        },
+        {
+          "date": "2026-10-17",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-10-18",
+          "count": 0
+        },
+        {
+          "date": "2026-10-19",
+          "count": 0
+        },
+        {
+          "date": "2026-10-20",
+          "count": 0
+        },
+        {
+          "date": "2026-10-21",
+          "count": 0
+        },
+        {
+          "date": "2026-10-22",
+          "count": 0
+        },
+        {
+          "date": "2026-10-23",
+          "count": 0
+        },
+        {
+          "date": "2026-10-24",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-10-25",
+          "count": 0
+        },
+        {
+          "date": "2026-10-26",
+          "count": 0
+        },
+        {
+          "date": "2026-10-27",
+          "count": 0
+        },
+        {
+          "date": "2026-10-28",
+          "count": 0
+        },
+        {
+          "date": "2026-10-29",
+          "count": 5
+        },
+        {
+          "date": "2026-10-30",
+          "count": 0
+        },
+        {
+          "date": "2026-10-31",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-11-01",
+          "count": 0
+        },
+        {
+          "date": "2026-11-02",
+          "count": 2
+        },
+        {
+          "date": "2026-11-03",
+          "count": 0
+        },
+        {
+          "date": "2026-11-04",
+          "count": 2
+        },
+        {
+          "date": "2026-11-05",
+          "count": 0
+        },
+        {
+          "date": "2026-11-06",
+          "count": 0
+        },
+        {
+          "date": "2026-11-07",
+          "count": 1
+        }
+      ],
+      [
+        {
+          "date": "2026-11-08",
+          "count": 6
+        },
+        {
+          "date": "2026-11-09",
+          "count": 2
+        },
+        {
+          "date": "2026-11-10",
+          "count": 0
+        },
+        {
+          "date": "2026-11-11",
+          "count": 0
+        },
+        {
+          "date": "2026-11-12",
+          "count": 0
+        },
+        {
+          "date": "2026-11-13",
+          "count": 0
+        },
+        {
+          "date": "2026-11-14",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-11-15",
+          "count": 0
+        },
+        {
+          "date": "2026-11-16",
+          "count": 0
+        },
+        {
+          "date": "2026-11-17",
+          "count": 0
+        },
+        {
+          "date": "2026-11-18",
+          "count": 0
+        },
+        {
+          "date": "2026-11-19",
+          "count": 0
+        },
+        {
+          "date": "2026-11-20",
+          "count": 0
+        },
+        {
+          "date": "2026-11-21",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-11-22",
+          "count": 0
+        },
+        {
+          "date": "2026-11-23",
+          "count": 0
+        },
+        {
+          "date": "2026-11-24",
+          "count": 5
+        },
+        {
+          "date": "2026-11-25",
+          "count": 0
+        },
+        {
+          "date": "2026-11-26",
+          "count": 0
+        },
+        {
+          "date": "2026-11-27",
+          "count": 0
+        },
+        {
+          "date": "2026-11-28",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-11-29",
+          "count": 0
+        },
+        {
+          "date": "2026-11-30",
+          "count": 0
+        },
+        {
+          "date": "2026-12-01",
+          "count": 0
+        },
+        {
+          "date": "2026-12-02",
+          "count": 3
+        },
+        {
+          "date": "2026-12-03",
+          "count": 0
+        },
+        {
+          "date": "2026-12-04",
+          "count": 5
+        },
+        {
+          "date": "2026-12-05",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-12-06",
+          "count": 0
+        },
+        {
+          "date": "2026-12-07",
+          "count": 0
+        },
+        {
+          "date": "2026-12-08",
+          "count": 0
+        },
+        {
+          "date": "2026-12-09",
+          "count": 0
+        },
+        {
+          "date": "2026-12-10",
+          "count": 0
+        },
+        {
+          "date": "2026-12-11",
+          "count": 0
+        },
+        {
+          "date": "2026-12-12",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-12-13",
+          "count": 0
+        },
+        {
+          "date": "2026-12-14",
+          "count": 0
+        },
+        {
+          "date": "2026-12-15",
+          "count": 0
+        },
+        {
+          "date": "2026-12-16",
+          "count": 2
+        },
+        {
+          "date": "2026-12-17",
+          "count": 0
+        },
+        {
+          "date": "2026-12-18",
+          "count": 0
+        },
+        {
+          "date": "2026-12-19",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-12-20",
+          "count": 2
+        },
+        {
+          "date": "2026-12-21",
+          "count": 3
+        },
+        {
+          "date": "2026-12-22",
+          "count": 0
+        },
+        {
+          "date": "2026-12-23",
+          "count": 0
+        },
+        {
+          "date": "2026-12-24",
+          "count": 0
+        },
+        {
+          "date": "2026-12-25",
+          "count": 0
+        },
+        {
+          "date": "2026-12-26",
+          "count": 0
+        }
+      ],
+      [
+        {
+          "date": "2026-12-27",
+          "count": 0
+        },
+        {
+          "date": "2026-12-28",
+          "count": 0
+        },
+        {
+          "date": "2026-12-29",
+          "count": 0
+        },
+        {
+          "date": "2026-12-30",
+          "count": 0
+        },
+        {
+          "date": "2026-12-31",
+          "count": 0
+        },
+        {
+          "date": "2027-01-01",
+          "count": 0
+        },
+        {
+          "date": "2027-01-02",
+          "count": 0
+        }
+      ]
+    ]
+  },
+  "pinnedRepos": [
+    {
+      "name": "quantum-shrike",
+      "description": "a quantum chip simulation on a shrike-fi devboard with the help of web based cmd lab",
+      "url": "https://github.com/ANKITRA-J/quantum-shrike",
+      "homepage": "https://quantum-shrike.vercel.app/",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-21"
+    },
+    {
+      "name": "shrikefly",
+      "description": "fruit fly brain fiited in shrikefi dev board, and can be simulated with diffrent scenarios like predator escape, motor ability and even brain stroke. 4,800-neuron, 46,438-synapse biological circuit ",
+      "url": "https://github.com/ANKITRA-J/shrikefly",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-12-16"
+    },
+    {
+      "name": "shrike-print",
+      "description": "",
+      "url": "https://github.com/ANKITRA-J/shrike-print",
+      "homepage": "",
+      "language": "Kotlin",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-04"
+    },
+    {
+      "name": "docscan",
+      "description": "",
+      "url": "https://github.com/ANKITRA-J/docscan",
+      "homepage": "",
+      "language": "Kotlin",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-11-24"
+    },
+    {
+      "name": "radio-app",
+      "description": "",
+      "url": "https://github.com/ANKITRA-J/radio-app",
+      "homepage": "",
+      "language": "Kotlin",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-11-09"
+    },
+    {
+      "name": "dancing-crab",
+      "description": "",
+      "url": "https://github.com/ANKITRA-J/dancing-crab",
+      "homepage": "",
+      "language": "Rust",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-11-08"
+    },
+    {
+      "name": "pyrocore",
+      "description": "",
+      "url": "https://github.com/ANKITRA-J/pyrocore",
+      "homepage": "",
+      "language": "Verilog",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-11-08"
+    },
+    {
+      "name": "echocare",
+      "description": "",
+      "url": "https://github.com/ANKITRA-J/echocare",
+      "homepage": "https://echocare-pi.vercel.app",
+      "language": "TypeScript",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-11-02"
+    },
+    {
+      "name": "shrikenigma",
+      "description": "a engima engine simulator ",
+      "url": "https://github.com/ANKITRA-J/shrikenigma",
+      "homepage": "",
+      "language": "Python",
+      "stars": 2,
+      "forks": 0,
+      "pushedAt": "2026-10-29"
+    },
+    {
+      "name": "shrike-scope",
+      "description": "",
+      "url": "https://github.com/ANKITRA-J/shrike-scope",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-10-16"
+    },
+    {
+      "name": "beats-per-minute",
+      "description": "",
+      "url": "https://github.com/ANKITRA-J/beats-per-minute",
+      "homepage": "",
+      "language": "Jupyter Notebook",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2025-09-10"
+    },
+    {
+      "name": "BinaryType",
+      "description": "",
+      "url": "https://github.com/ANKITRA-J/BinaryType",
+      "homepage": "https://BinaryType.vercel.app",
+      "language": "TypeScript",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2025-06-24"
+    },
+    {
+      "name": "Berrytube",
+      "description": "",
+      "url": "https://github.com/ANKITRA-J/Berrytube",
+      "homepage": "",
+      "language": "Svelte",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2025-06-08"
+    },
+    {
+      "name": "YT-shorts-control",
+      "description": "YouTube shorts controller",
+      "url": "https://github.com/ANKITRA-J/YT-shorts-control",
+      "homepage": "",
+      "language": "JavaScript",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2024-11-14"
+    },
+    {
+      "name": "spotlight",
+      "description": "windows and android alternative of apple's center stage feature (experimental)",
+      "url": "https://github.com/ANKITRA-J/spotlight",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2024-11-13"
+    },
+    {
+      "name": "hide-youtube-control",
+      "description": "",
+      "url": "https://github.com/ANKITRA-J/hide-youtube-control",
+      "homepage": "",
+      "language": "JavaScript",
+      "stars": 2,
+      "forks": 0,
+      "pushedAt": "2024-10-25"
+    }
+  ],
+  "recentCommits": [
+    {
+      "repo": "quantum-shrike",
+      "sha": "ff5b492",
+      "date": "2026-12-21",
+      "message": "Connect hosted Studio to Shrike-Fi over Web Serial",
+      "url": "https://github.com/ANKITRA-J/quantum-shrike/commit/ff5b492b3b58b930e319a1fdf684acea66a23e22"
+    },
+    {
+      "repo": "quantum-shrike",
+      "sha": "3f9d14f",
+      "date": "2026-12-21",
+      "message": "Require a verified Shrike-Fi in Studio and ship a guided board setup and firmware kit",
+      "url": "https://github.com/ANKITRA-J/quantum-shrike/commit/3f9d14f168024527980b4079d765db51a895f6e8"
+    },
+    {
+      "repo": "quantum-shrike",
+      "sha": "b23e3f4",
+      "date": "2026-12-21",
+      "message": "Guide all 21 Studio experiments and restore the horizontal Shrike-Fi explorer",
+      "url": "https://github.com/ANKITRA-J/quantum-shrike/commit/b23e3f4c1f400fa5c9e54c8959b400aabf2d82d3"
+    },
+    {
+      "repo": "quantum-shrike",
+      "sha": "40753b1",
+      "date": "2026-12-20",
+      "message": "Verify full quantum states and speed up Shrike-Fi tiled execution",
+      "url": "https://github.com/ANKITRA-J/quantum-shrike/commit/40753b17c703eabe50d83c414c6ce16bf9c2357f"
+    },
+    {
+      "repo": "quantum-shrike",
+      "sha": "1808fda",
+      "date": "2026-12-20",
+      "message": "Add vercel.json to build static site into build/site",
+      "url": "https://github.com/ANKITRA-J/quantum-shrike/commit/1808fdad3224f65d7baff152cd13dbcccfa637c0"
+    },
+    {
+      "repo": "shrikefly",
+      "sha": "d42d601",
+      "date": "2026-12-16",
+      "message": "docs: clarify ESP32-S3 512 KiB internal SRAM and add README screenshots",
+      "url": "https://github.com/ANKITRA-J/shrikefly/commit/d42d601d0263f6eeb8853c9fccbcdddfface3ccb"
+    },
+    {
+      "repo": "shrikefly",
+      "sha": "7ee9c91",
+      "date": "2026-12-16",
+      "message": "Audit docs metrics/quantization/Vaaman-Axon scaling, smart shrikefly.sh, live README GIF",
+      "url": "https://github.com/ANKITRA-J/shrikefly/commit/7ee9c9190590396d62dc9fea698ef5cbe9963c9a"
+    },
+    {
+      "repo": "shrike-print",
+      "sha": "1b5cb2e",
+      "date": "2026-12-04",
+      "message": "Release 1.2.0-shrike-fi: lossless 8-bit grayscale PWG + ROM zlib cloud streaming & updat",
+      "url": "https://github.com/ANKITRA-J/shrike-print/commit/1b5cb2ee7b640728de9d3a74267d7e4e1350f98b"
+    },
+    {
+      "repo": "shrike-print",
+      "sha": "49ed1ab",
+      "date": "2026-12-04",
+      "message": "fix(firmware): dynamically allocate zlib inflate buffers to free 92 KB heap for TLS",
+      "url": "https://github.com/ANKITRA-J/shrike-print/commit/49ed1abeb56ebbd5df9de8b92ffc5b5f89bf4727"
+    },
+    {
+      "repo": "shrike-print",
+      "sha": "8b01857",
+      "date": "2026-12-04",
+      "message": "fix(firmware): non-blocking zlib inflate, Bulk IN throttle, and job leak cleanup",
+      "url": "https://github.com/ANKITRA-J/shrike-print/commit/8b0185751bc62bf2559b52a8dafae6562f7b7eaa"
+    },
+    {
+      "repo": "shrike-print",
+      "sha": "11d2a2a",
+      "date": "2026-12-04",
+      "message": "fix(heap): double-buffer USB OUT (2x16KB), 8KB zlib chunk, largest-first alloc",
+      "url": "https://github.com/ANKITRA-J/shrike-print/commit/11d2a2a482eefa93f0c5d9e6d07d67133bd265bf"
+    },
+    {
+      "repo": "shrike-print",
+      "sha": "a5316d9",
+      "date": "2026-12-04",
+      "message": "docs: streamline README into flash-first quickstart and clean module guide",
+      "url": "https://github.com/ANKITRA-J/shrike-print/commit/a5316d9271f8b9759c2cabb6c0b0735a55b29a9f"
+    },
+    {
+      "repo": "shrikefly",
+      "sha": "b79f2d2",
+      "date": "2026-12-02",
+      "message": "docs: refine finished Netlify blog bundle and Medium story",
+      "url": "https://github.com/ANKITRA-J/shrikefly/commit/b79f2d2429fd2e5b1030cc550e19e87654409f6c"
+    },
+    {
+      "repo": "shrikefly",
+      "sha": "657ff8f",
+      "date": "2026-12-02",
+      "message": "docs: make Netlify blog Medium-import ready with PNG architecture diagram",
+      "url": "https://github.com/ANKITRA-J/shrikefly/commit/657ff8f5a7a68ffa022abcb53707acfa03eb720c"
+    }
+  ],
+  "topLanguages": [
+    {
+      "name": "Python",
+      "bytes": 725334,
+      "share": 24.6
+    },
+    {
+      "name": "Kotlin",
+      "bytes": 721274,
+      "share": 24.5
+    },
+    {
+      "name": "C++",
+      "bytes": 511647,
+      "share": 17.4
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 493166,
+      "share": 16.7
+    },
+    {
+      "name": "Verilog",
+      "bytes": 227395,
+      "share": 7.7
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 91136,
+      "share": 3.1
+    },
+    {
+      "name": "Rust",
+      "bytes": 51851,
+      "share": 1.8
+    },
+    {
+      "name": "Shell",
+      "bytes": 35036,
+      "share": 1.2
+    }
+  ]
+}

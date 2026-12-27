@@ -1,0 +1,379 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title={`Admin Studio — ${SITE.name}`}>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+
+  <div class="admin-shell">
+    <header class="admin-header hw-panel">
+      <div>
+        <div class="mono-label">LOCAL-FIRST STUDIO · DIRECT URL ONLY</div>
+        <h1 class="admin-title">Portfolio Admin Studio</h1>
+      </div>
+      <div class="admin-header-actions">
+        <a class="btn" href="/">← View Live Site</a>
+        <button type="button" class="btn btn-quiet" id="export-all-btn">Export Backup JSON</button>
+      </div>
+    </header>
+
+    <div class="admin-note hw-panel-inset mono-data">
+      Preview-only storage in your browser’s <strong>localStorage</strong> — changes show up immediately on <strong>/</strong>. Export Markdown or JSON to commit permanently into <code>src/content/projects/</code>, <code>src/data/medium.json</code>, or <code>src/data/site.ts</code>.
+    </div>
+
+    <!-- Admin Section Tabs -->
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="a-tab is-on" data-atab="carts">Cartridges</button>
+      <button type="button" class="a-tab" data-atab="callouts">Hero Callouts</button>
+      <button type="button" class="a-tab" data-atab="comp">Kaggle & Hackathons</button>
+      <button type="button" class="a-tab" data-atab="writing">Medium & Papers</button>
+      <button type="button" class="a-tab" data-atab="backup">Backup / Reset</button>
+    </div>
+
+    <!-- TAB 1: Cartridges -->
+    <div class="admin-pane" data-apane="carts">
+      <div class="admin-grid">
+        <form class="admin-form hw-panel" id="cart-form">
+          <div class="form-row-2">
+            <label><span class="mono-label">Title *</span><input name="title" required placeholder="Pipelined RV32I Core" /></label>
+            <label><span class="mono-label">Short Title *</span><input name="shortTitle" required placeholder="RV32-Pipe" /></label>
+          </div>
+          <div class="form-row-3">
+            <label><span class="mono-label">Codename *</span><input name="codename" required placeholder="RV32-P" /></label>
+            <label><span class="mono-label">Slot</span><input name="slot" value="CART 08" /></label>
+            <label><span class="mono-label">Area</span><select name="area"><option>FPGA</option><option>CPU</option><option>GPU</option><option>AI</option><option>SYS</option></select></label>
+          </div>
+          <div class="form-row-3">
+            <label><span class="mono-label">Type</span><select name="type"><option value="video">video</option><option value="wasm">wasm</option><option value="web">web</option><option value="info">info</option></select></label>
+            <label><span class="mono-label">Shell Color</span><input type="color" name="shellColor" value="#ff5a1f" /></label>
+            <label><span class="mono-label">Label Text</span><select name="labelInk"><option value="#f6f4ef">Light</option><option value="#1f1e1c">Dark</option></select></label>
+          </div>
+          <label><span class="mono-label">One-Line Result *</span><input name="oneLineResult" required placeholder="Measured result..." /></label>
+          <div class="form-row-2">
+            <label><span class="mono-label">Video / GIF / WebP URL</span><input name="mediaUrl" placeholder="/media/demo.mp4 or https://..." /></label>
+            <label><span class="mono-label">Poster URL</span><input name="posterUrl" placeholder="/media/poster.webp" /></label>
+          </div>
+          <div class="form-row-2">
+            <label><span class="mono-label">Repo URL</span><input name="repoUrl" placeholder="https://github.com/ANKITRA-J/..." /></label>
+            <label><span class="mono-label">Tags (comma separated)</span><input name="tags" placeholder="Verilog, RV32I, C++" /></label>
+          </div>
+          <label><span class="mono-label">Measured Results (Label = Value, one per line)</span><textarea name="resultsRaw" rows="2" placeholder="Clock = 48 MHz"></textarea></label>
+          <div class="form-row-2">
+            <label><span class="mono-label">Problem</span><textarea name="problem" rows="2"></textarea></label>
+            <label><span class="mono-label">Design</span><textarea name="design" rows="2"></textarea></label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Cartridge Draft →</button>
+            <button type="button" class="btn" id="download-md-btn">Download .md</button>
+          </div>
+          <p class="mono-data status-msg" id="cart-status"></p>
+        </form>
+        <aside class="hw-panel saved-card">
+          <div class="mono-label" style="margin-bottom:10px;">Saved Cartridge Drafts</div>
+          <ul class="draft-list" id="cart-list"></ul>
+        </aside>
+      </div>
+    </div>
+
+    <!-- TAB 1b: Hero Callouts (editable experience, notes, links — live on /) -->
+    <div class="admin-pane" data-apane="callouts" hidden>
+      <div class="admin-grid">
+        <form class="admin-form hw-panel" id="callout-form">
+          <div class="form-row-2">
+            <label><span class="mono-label">Target Hero Block *</span>
+              <select name="id">
+                <option value="fpga-lut">FPGA · LUT Fabric</option>
+                <option value="fpga-fxp">FPGA · Switches & Logic</option>
+                <option value="fpga-ram">FPGA · RAM / Tile Buffer</option>
+                <option value="fpga-io">FPGA · SPI / Pmod / I/O</option>
+                <option value="cpu-pipe">CPU · RISC-V / ARM</option>
+                <option value="cpu-snn">CPU · Integer SIMD / SNN</option>
+                <option value="cpu-tcm">CPU · L1 / SRAM</option>
+                <option value="cpu-dma">CPU · USB / DMA I/O</option>
+                <option value="gpu-simt">GPU · CUDA / SIMT Cores</option>
+                <option value="gpu-vram">GPU · VRAM / Shared L1</option>
+                <option value="gpu-rast">GPU · Raster / Dual FB</option>
+                <option value="gpu-cool">GPU · PCIe / Host Link</option>
+                <option value="sw-apps">SOFTWARE · Mobile & Web Apps</option>
+                <option value="sw-desk">SOFTWARE · Desktop (macOS/Win)</option>
+                <option value="sw-ai">SOFTWARE · AI & ML Dev</option>
+                <option value="sw-kern">SOFTWARE · Kernel / Low-Level</option>
+              </select>
+            </label>
+            <label><span class="mono-label">Experience Line</span><input name="exp" placeholder="e.g. 2 yrs CUDA · custom kernels" /></label>
+          </div>
+          <label><span class="mono-label">Short Diagram Explanation</span><input name="note" placeholder="1 crisp line pointing from the arrow" /></label>
+          <div class="form-row-2">
+            <label><span class="mono-label">Link Label</span><input name="linkLabel" placeholder="SQC-1 →" /></label>
+            <label><span class="mono-label">Link Target (cart id, #sec, or URL)</span><input name="linkHref" placeholder="quantum-shrike" /></label>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Hero Callout Override →</button>
+          <p class="mono-data status-msg" id="callout-status"></p>
+        </form>
+        <aside class="hw-panel saved-card">
+          <div class="mono-label" style="margin-bottom:10px;">Active Callout Overrides</div>
+          <ul class="draft-list" id="callout-list"></ul>
+        </aside>
+      </div>
+    </div>
+
+    <!-- TAB 2: Kaggle & Hackathons -->
+    <div class="admin-pane" data-apane="comp" hidden>
+      <div class="admin-grid">
+        <form class="admin-form hw-panel" id="comp-form">
+          <div class="form-row-3">
+            <label><span class="mono-label">Category</span><select name="kind"><option value="kaggle">Kaggle</option><option value="hackathon">Hackathon</option></select></label>
+            <label><span class="mono-label">Date / Year</span><input name="date" placeholder="Dec 2026" /></label>
+            <label><span class="mono-label">Status / Rank</span><input name="status" placeholder="Top 10% / Finalist" /></label>
+          </div>
+          <div class="form-row-2">
+            <label><span class="mono-label">Title *</span><input name="title" required placeholder="Competition or project name" /></label>
+            <label><span class="mono-label">Event / Host *</span><input name="event" required placeholder="Kaggle / Smart India Hackathon" /></label>
+          </div>
+          <label><span class="mono-label">Link URL</span><input name="url" placeholder="https://www.kaggle.com/..." /></label>
+          <label><span class="mono-label">Summary *</span><textarea name="summary" rows="3" required placeholder="Approach, stack, and verified outcome..."></textarea></label>
+          <button type="submit" class="btn btn-primary">Add Competition / Hackathon →</button>
+          <p class="mono-data status-msg" id="comp-status"></p>
+        </form>
+        <aside class="hw-panel saved-card">
+          <div class="mono-label" style="margin-bottom:10px;">Saved Entries</div>
+          <ul class="draft-list" id="comp-list"></ul>
+        </aside>
+      </div>
+    </div>
+
+    <!-- TAB 3: Medium Blog & Research Papers -->
+    <div class="admin-pane" data-apane="writing" hidden>
+      <div class="admin-grid">
+        <form class="admin-form hw-panel" id="writing-form">
+          <div class="form-row-2">
+            <label><span class="mono-label">Type</span><select name="entryType"><option value="medium">Medium / Blog Link</option><option value="paper">Research Paper / Tech Report</option></select></label>
+            <label><span class="mono-label">Date</span><input name="date" placeholder="2026-12-27" /></label>
+          </div>
+          <label><span class="mono-label">Title *</span><input name="title" required placeholder="Article or paper title" /></label>
+          <label><span class="mono-label">URL *</span><input name="url" required placeholder="https://medium.com/@handle/..." /></label>
+          <label><span class="mono-label">Venue / Read Time</span><input name="meta" placeholder="6 min read · or IEEE / arXiv / GitHub" /></label>
+          <label><span class="mono-label">Summary / Snippet *</span><textarea name="summary" rows="3" required placeholder="Paste intro paragraph — tech-stack tags auto-detect on save!"></textarea></label>
+          <label><span class="mono-label">Metrics (comma separated, optional for papers)</span><input name="metrics" placeholder="8.92x speedup, 208 KiB SRAM" /></label>
+          <button type="submit" class="btn btn-primary">Save Article / Paper →</button>
+          <p class="mono-data status-msg" id="writing-status"></p>
+        </form>
+        <aside class="hw-panel saved-card">
+          <div class="mono-label" style="margin-bottom:10px;">Saved Articles & Papers</div>
+          <ul class="draft-list" id="writing-list"></ul>
+        </aside>
+      </div>
+    </div>
+
+    <!-- TAB 4: Backup / Reset -->
+    <div class="admin-pane" data-apane="backup" hidden>
+      <div class="hw-panel admin-form">
+        <p class="mono-data" style="color:var(--ink-muted);font-size:0.78rem;">
+          Local preview keys: <code>ar09-custom-projects</code>, <code>portfolio-custom-callouts</code>, <code>portfolio-custom-competitions</code>, and <code>portfolio-custom-writing</code>. For a persistent cloud DB, see <code>DEPLOY_VERCEL.md</code> &amp; <code>db/schema.sql</code> (Neon Postgres via Vercel Marketplace).
+        </p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-primary" id="backup-dl-btn">Download Full JSON Backup</button>
+          <button type="button" class="btn btn-quiet" id="clear-all-btn">Clear ALL Local Drafts</button>
+        </div>
+        <p class="mono-data status-msg" id="backup-status"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const K_CARTS = 'ar09-custom-projects';
+    const K_CALL = 'portfolio-custom-callouts';
+    const K_COMP = 'portfolio-custom-competitions';
+    const K_WRITE = 'portfolio-custom-writing';
+
+    const read = (k: string) => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
+    const write = (k: string, v: unknown) => localStorage.setItem(k, JSON.stringify(v));
+    const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `item-${Date.now()}`;
+
+    const TECH_KW: [string, RegExp][] = [
+      ['FPGA', /\bfpga\b|\bverilog\b|\bslg47910\b|\barty\b/i],
+      ['C++', /\bc\+\+\b|\bimgui\b|\bopengl\b/i],
+      ['Rust', /\brust\b|\bwasm\b/i],
+      ['ESP32-S3', /\besp32\b|\bsram\b|\bspi\b|\bdma\b/i],
+      ['SNN / AI', /\bsnn\b|\bneuron\b|\bconnectome\b|\bquantiz/i],
+      ['CUDA / GPU', /\bcuda\b|\bgpu\b|\bsimt\b/i],
+      ['RISC-V / ARM', /\brisc-v\b|\brv32\b|\barm/i],
+      ['HFT / Low-Latency', /\bhft\b|\border\s?book\b|\block-free\b|\bcache.?line\b|\blatency\b/i],
+      ['PQC / Crypto', /\bml-kem\b|\bslh-dsa\b|\bpost-quantum\b/i],
+      ['Python', /\bpython\b|\bnumpy\b/i],
+    ];
+    const autoTags = (txt: string) => {
+      const found = TECH_KW.filter(([, rx]) => rx.test(txt)).map(([l]) => l).slice(0, 5);
+      return found.length ? found : ['Engineering'];
+    };
+
+    // Tab switching
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-atab]'));
+    const panes = Array.from(document.querySelectorAll<HTMLElement>('[data-apane]'));
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      tabs.forEach((x) => x.classList.toggle('is-on', x === t));
+      panes.forEach((p) => { p.hidden = p.dataset.apane !== t.dataset.atab; });
+    }));
+
+    function renderSimpleList(key: string, elId: string, labelFn: (x: Record<string, string>) => [string, string]) {
+      const el = document.getElementById(elId)!;
+      const arr = read(key) as Record<string, string>[];
+      el.innerHTML = '';
+      if (!arr.length) { el.innerHTML = '<li class="mono-data" style="color:var(--ink-subtle);font-size:0.72rem;">None saved yet.</li>'; return; }
+      arr.forEach((item, idx) => {
+        const li = document.createElement('li'); li.className = 'draft-item hw-panel-inset';
+        const info = document.createElement('div');
+        const [a, b] = labelFn(item);
+        const st = document.createElement('strong'); st.textContent = a;
+        const sm = document.createElement('span'); sm.className = 'mono-data'; sm.textContent = b;
+        info.append(st, sm);
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'btn btn-quiet'; del.textContent = 'Delete';
+        del.onclick = () => { arr.splice(idx, 1); write(key, arr); renderAll(); };
+        li.append(info, del); el.appendChild(li);
+      });
+    }
+
+    const renderAll = () => {
+      renderSimpleList(K_CARTS, 'cart-list', (d) => [d.shortTitle || d.title, `${d.slot} · ${d.area}`]);
+      renderSimpleList(K_COMP, 'comp-list', (d) => [d.title, `${d.kind.toUpperCase()} · ${d.status}`]);
+      renderSimpleList(K_WRITE, 'writing-list', (d) => [d.title, `${d.entryType === 'paper' ? 'PAPER' : 'MEDIUM'} · ${d.date}`]);
+      const ovEl = document.getElementById('callout-list');
+      if (ovEl) {
+        let ov: Record<string, { exp?: string; note?: string }> = {};
+        try { ov = JSON.parse(localStorage.getItem(K_CALL) || '{}'); } catch {}
+        const keys = Object.keys(ov);
+        ovEl.innerHTML = '';
+        if (!keys.length) { ovEl.innerHTML = '<li class="mono-data" style="color:var(--ink-subtle);font-size:0.72rem;">Using built-in callouts.</li>'; }
+        keys.forEach((k) => {
+          const li = document.createElement('li'); li.className = 'draft-item hw-panel-inset';
+          const info = document.createElement('div');
+          const st = document.createElement('strong'); st.textContent = k;
+          const sm = document.createElement('span'); sm.className = 'mono-data'; sm.textContent = ov[k].exp || ov[k].note || 'updated';
+          info.append(st, sm);
+          const del = document.createElement('button'); del.type = 'button'; del.className = 'btn btn-quiet'; del.textContent = 'Reset';
+          del.onclick = () => { delete ov[k]; localStorage.setItem(K_CALL, JSON.stringify(ov)); renderAll(); };
+          li.append(info, del); ovEl.appendChild(li);
+        });
+      }
+    };
+
+    (document.getElementById('callout-form') as HTMLFormElement)?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget as HTMLFormElement); const g = (k: string) => String(fd.get(k) || '').trim();
+      let ov: Record<string, Record<string, string>> = {};
+      try { ov = JSON.parse(localStorage.getItem(K_CALL) || '{}'); } catch {}
+      const id = g('id');
+      const patch: Record<string, string> = {};
+      if (g('exp')) patch.exp = g('exp');
+      if (g('note')) patch.note = g('note');
+      if (g('linkLabel')) patch.linkLabel = g('linkLabel');
+      if (g('linkHref')) patch.linkHref = g('linkHref');
+      ov[id] = { ...(ov[id] || {}), ...patch };
+      localStorage.setItem(K_CALL, JSON.stringify(ov));
+      renderAll();
+      document.getElementById('callout-status')!.textContent = `Updated "${id}" — visible immediately on /!`;
+    });
+
+    const cartForm = document.getElementById('cart-form') as HTMLFormElement;
+    const readCart = () => {
+      const fd = new FormData(cartForm); const g = (k: string) => String(fd.get(k) || '').trim();
+      const title = g('title') || 'Draft Cartridge'; const shortTitle = g('shortTitle') || title.slice(0, 14);
+      const results = g('resultsRaw').split('\n').filter(Boolean).map((ln) => { const [l, ...r] = ln.split('='); return { label: l.trim(), value: r.join('=').trim() || '—' }; });
+      return {
+        id: slug(shortTitle), slot: g('slot') || 'DRAFT', title, shortTitle, codename: g('codename') || 'CUSTOM',
+        area: g('area') || 'FPGA', type: g('type') || 'video', demoId: null,
+        mediaUrl: g('mediaUrl') || null, posterUrl: g('posterUrl') || null, mediaCaption: null,
+        mediaIsVideo: /\.(mp4|webm|mov)(\?|$)/i.test(g('mediaUrl')),
+        oneLineResult: g('oneLineResult'), tags: g('tags').split(',').map((t) => t.trim()).filter(Boolean),
+        shellColor: g('shellColor') || '#ff5a1f', labelInk: g('labelInk') || '#f6f4ef', labelAccent: '#1f1e1c',
+        repoUrl: g('repoUrl') || null, liveUrl: null, updatedAt: new Date().toISOString().slice(0, 10),
+        problem: g('problem') || '—', role: '—', design: g('design') || '—',
+        results: results.length ? results : [{ label: 'Status', value: 'Local Draft' }], wouldChange: '—', hidden: false,
+      };
+    };
+    cartForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const item = readCart(); const arr = read(K_CARTS);
+      const idx = arr.findIndex((x: { id: string }) => x.id === item.id);
+      if (idx >= 0) arr[idx] = item; else arr.push(item);
+      write(K_CARTS, arr); renderAll();
+      document.getElementById('cart-status')!.textContent = `Saved "${item.shortTitle}" — visible now on /#projects`;
+    });
+    document.getElementById('download-md-btn')?.addEventListener('click', () => {
+      const p = readCart();
+      const md = `---\norder: 50\nslot: ${JSON.stringify(p.slot)}\ntitle: ${JSON.stringify(p.title)}\nshortTitle: ${JSON.stringify(p.shortTitle)}\ncodename: ${JSON.stringify(p.codename)}\narea: ${JSON.stringify(p.area)}\ntype: ${JSON.stringify(p.type)}\noneLineResult: ${JSON.stringify(p.oneLineResult)}\ntags: ${JSON.stringify(p.tags)}\nshellColor: ${JSON.stringify(p.shellColor)}\nlabelAccent: "#1f1e1c"\nlabelInk: ${JSON.stringify(p.labelInk)}\nartVariant: "fireworks"\nupdatedAt: ${JSON.stringify(p.updatedAt)}\nproblem: ${JSON.stringify(p.problem)}\nrole: "—"\ndesign: ${JSON.stringify(p.design)}\nresults:\n${p.results.map((r) => `  - label: ${JSON.stringify(r.label)}\n    value: ${JSON.stringify(r.value)}`).join('\n')}\nwouldChange: "—"\n---\n`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' })); a.download = `${p.id}.md`; a.click();
+    });
+
+    (document.getElementById('comp-form') as HTMLFormElement).addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget as HTMLFormElement); const g = (k: string) => String(fd.get(k) || '').trim();
+      const arr = read(K_COMP);
+      arr.push({ id: slug(g('title')), kind: g('kind'), title: g('title'), event: g('event'), date: g('date') || '2026', status: g('status') || 'ENTRY', url: g('url') || '', summary: g('summary') });
+      write(K_COMP, arr); renderAll();
+      document.getElementById('comp-status')!.textContent = 'Saved — visible now on /#proof';
+    });
+
+    (document.getElementById('writing-form') as HTMLFormElement).addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget as HTMLFormElement); const g = (k: string) => String(fd.get(k) || '').trim();
+      const tags = autoTags(`${g('title')} ${g('summary')}`);
+      const arr = read(K_WRITE);
+      arr.unshift({
+        entryType: g('entryType'), title: g('title'), url: g('url'),
+        date: g('date') || new Date().toISOString().slice(0, 10),
+        meta: g('meta') || (g('entryType') === 'paper' ? 'Technical Report' : 'Medium Article'),
+        summary: g('summary'),
+        metrics: g('metrics').split(',').map((m) => m.trim()).filter(Boolean),
+        tags,
+      });
+      write(K_WRITE, arr); renderAll();
+      document.getElementById('writing-status')!.textContent = `Saved with auto-detected tags: ${tags.join(', ')}`;
+    });
+
+    const downloadBackup = () => {
+      let callouts = {}; try { callouts = JSON.parse(localStorage.getItem(K_CALL) || '{}'); } catch {}
+      const data = { cartridges: read(K_CARTS), callouts, competitions: read(K_COMP), writing: read(K_WRITE) };
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = 'portfolio-admin-backup.json'; a.click();
+    };
+    document.getElementById('export-all-btn')?.addEventListener('click', downloadBackup);
+    document.getElementById('backup-dl-btn')?.addEventListener('click', downloadBackup);
+    document.getElementById('clear-all-btn')?.addEventListener('click', () => {
+      localStorage.removeItem(K_CARTS); localStorage.removeItem(K_CALL); localStorage.removeItem(K_COMP); localStorage.removeItem(K_WRITE);
+      renderAll(); document.getElementById('backup-status')!.textContent = 'All local drafts cleared.';
+    });
+
+    renderAll();
+  </script>
+</BaseLayout>
+
+<style>
+  .admin-shell { max-width: 1120px; margin: 0 auto; padding: 24px 18px 64px; display: flex; flex-direction: column; gap: 16px; }
+  .admin-header { padding: 16px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .admin-title { font-size: 1.55rem; }
+  .admin-header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .admin-note { padding: 12px 16px; font-size: 0.72rem; color: var(--ink-muted); }
+
+  .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .a-tab { padding: 7px 14px; border-radius: 6px; border: 1px solid var(--seam-strong); background: var(--panel); color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.72rem; cursor: pointer; }
+  .a-tab.is-on { background: var(--orange); border-color: var(--orange-deep); color: #fff; font-weight: 600; }
+
+  .admin-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr); gap: 18px; align-items: start; }
+  .admin-form { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .admin-form label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .admin-form input, .admin-form select, .admin-form textarea { padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--seam-strong); background: var(--shell); color: var(--ink); font-family: var(--font-body); font-size: 0.84rem; }
+  .admin-form input[type='color'] { padding: 2px; width: 46px; height: 34px; }
+  .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .form-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .status-msg { font-size: 0.7rem; color: var(--orange); min-height: 1.2em; }
+
+  .saved-card { padding: 16px; }
+  .draft-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  :global(.draft-item) { padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  :global(.draft-item strong) { display: block; font-size: 0.82rem; }
+  :global(.draft-item span) { font-size: 0.62rem; color: var(--ink-subtle); }
+
+  @media (max-width: 900px) { .admin-grid, .form-row-2, .form-row-3 { grid-template-columns: 1fr; } }
+</style>

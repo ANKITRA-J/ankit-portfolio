@@ -1,0 +1,42 @@
+---
+order: 2
+slot: "CART 02"
+title: "Quantum Shrike — SQC-1 & PQC Lab"
+shortTitle: "SQC-1"
+codename: "SQC-1"
+area: "FPGA"
+type: "web"
+demoId: "quantum-shrike"
+mediaUrl: "/media/sqc-arch.webp"
+posterUrl: "/media/shrike-fi.webp"
+mediaCaption: "SQC-1 system architecture and Vicharak Shrike-Fi hardware board"
+oneLineResult: "8.92× GHZ-10 board latency cut via tile-aware SPI scheduling"
+tags: ["ForgeFPGA", "Verilog", "PQC", "ML-KEM", "Web Serial"]
+shellColor: "#4f6b5c"
+labelAccent: "#edeae3"
+labelInk: "#1f1e1c"
+artVariant: "quantum"
+repoUrl: "https://github.com/ANKITRA-J/quantum-shrike"
+liveUrl: "https://quantum-shrike.vercel.app/"
+updatedAt: "2026-12-21"
+featuredChip: "FPGA"
+problem: "Host both a 1,024-amplitude Q2.14 quantum-state simulator and post-quantum cryptography workloads (ML-KEM and SLH-DSA-SHA2-128f) on a low-cost Vicharak Shrike-Fi board whose 20 MHz Renesas ForgeFPGA holds only 512 complex amplitudes per tile."
+role: "Designed the gate-tile scheduler, FPGA/ESP32-S3 SPI protocol, PQC hardware lab integration, Web Serial hosted Studio (21 guided experiments), and reproducible board benchmarking suite."
+design: "Grouped consecutive gates inside a local 512-amplitude tile with aligned SPI transfers over the 2.5 MHz link before flushing across tiles. Paired sqc_quantum.bin with sqc_mlkem.bin and ESP32-S3 hardware SHA-256 acceleration for SLH-DSA-SHA2-128f."
+results:
+  - label: "GHZ-10 board median"
+    value: "404.27 ms → 45.34 ms (8.92×)"
+  - label: "SPI state payload (GHZ-10)"
+    value: "76 KiB → 12 KiB (19 → 3 tiles)"
+  - label: "cross10 board median"
+    value: "195.79 ms → 127.74 ms (1.53×)"
+  - label: "GHZ-10 wall median (incl. readback)"
+    value: "797.63 ms → 440.09 ms (1.81×)"
+  - label: "FPGA compute cycles"
+    value: "66,560 cycles (unchanged)"
+  - label: "Correctness check"
+    value: "Byte-exact vs ESP32 Q2.14 ref"
+wouldChange: "Compress or stream state deltas instead of two full 512-amplitude serial readbacks, which dominated wall-clock time once SPI tile transfers dropped from 399 ms to 42 ms."
+---
+
+Inspect the interactive tile-transfer benchmark view inside the console screen, or open the live **Quantum Shrike Studio** (`quantum-shrike.vercel.app`) to connect a Shrike-Fi directly over Web Serial in Chrome or Edge.

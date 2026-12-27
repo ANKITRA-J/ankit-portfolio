@@ -1,0 +1,201 @@
+---
+import { SITE } from '../data/site';
+---
+
+<!-- Mobile intro block (replaces desktop left rail above the sticky bar) -->
+<section class="mobile-intro" aria-label="Introduction">
+  <div class="mobile-intro-head">
+    <div class="mobile-brand">
+      <span class="led" data-on="true" aria-hidden="true"></span>
+      <span class="mono-label">SYSTEMS & SILICON · {SITE.location}</span>
+    </div>
+    <p class="mobile-name">{SITE.name}</p>
+    <p class="mobile-role">{SITE.roleLine}</p>
+  </div>
+  <div class="mobile-intro-links">
+    <a class="btn btn-quiet" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+    {SITE.linkedinUrl && (
+      <a class="btn btn-quiet" href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    )}
+    <a class="btn btn-quiet" href={SITE.mediumUrl} target="_blank" rel="noopener noreferrer">Medium</a>
+    <a class="btn btn-quiet" href={SITE.kaggleUrl} target="_blank" rel="noopener noreferrer">Kaggle</a>
+    {!SITE.emailIsPlaceholder && (
+      <a class="btn btn-quiet" href={`mailto:${SITE.email}`}>Email</a>
+    )}
+    {SITE.resumeUrl ? (
+      <a class="btn btn-primary" href={SITE.resumeUrl} target="_blank" rel="noopener noreferrer">Resume PDF ↓</a>
+    ) : (
+      <a class="btn btn-primary" href="#contact">Contact →</a>
+    )}
+  </div>
+</section>
+
+<!-- Slim sticky header with menu -->
+<header class="mobile-header" id="mobile-header">
+  <a href="#hero" class="mh-title">
+    <span class="led" data-on="true" aria-hidden="true"></span>
+    <span>{SITE.name}</span>
+  </a>
+
+  <div class="mh-actions">
+    <span class="mono-data mh-stage" id="mobile-stage">FETCH</span>
+    <button class="btn btn-quiet" type="button" data-theme-toggle aria-label="Toggle color theme">
+      <span data-theme-label>Mode</span>
+    </button>
+    <button class="btn btn-quiet" type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">
+      Menu
+    </button>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav aria-label="Mobile sections">
+      <ul>
+        {SITE.nav.map((item) => (
+          <li>
+            <a href={`#${item.id}`} data-mobile-nav={item.id}>
+              <span>{item.label}</span>
+              <span class="mono-data">{item.stage}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="drawer-footer">
+      <button class="btn btn-quiet" type="button" data-sound-toggle aria-pressed="false">
+        <span data-sound-label>SFX: OFF</span>
+      </button>
+      <a class="btn btn-quiet" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">@{SITE.handle}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .mobile-intro,
+  .mobile-header {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .mobile-intro {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px 16px 16px;
+      background-color: var(--panel);
+      background-image: var(--grain-image);
+      border-bottom: 1px solid var(--seam);
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .mobile-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      margin-bottom: 6px;
+    }
+
+    .mobile-role {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .mobile-intro-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mobile-header {
+      display: flex;
+      position: sticky;
+      top: 0;
+      z-index: var(--z-header);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      height: 52px;
+      padding: 0 14px;
+      background-color: var(--panel);
+      background-image: var(--grain-image);
+      border-bottom: 1px solid var(--seam);
+      box-shadow: 0 2px 10px var(--shadow-color);
+    }
+
+    .mh-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+
+    .mh-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mh-stage {
+      font-size: 0.64rem;
+      color: var(--orange);
+      font-weight: 600;
+      padding-right: 4px;
+    }
+
+    .mobile-drawer {
+      position: absolute;
+      top: 52px;
+      left: 0;
+      right: 0;
+      background: var(--panel);
+      border-bottom: 1px solid var(--seam-strong);
+      box-shadow: 0 14px 28px var(--shadow-strong);
+      padding: 10px 14px 14px;
+    }
+
+    .mobile-drawer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 10px;
+      border: 1px solid var(--seam);
+      border-radius: var(--radius-sm);
+      background: var(--shell);
+      text-decoration: none;
+      font-size: 0.82rem;
+    }
+
+    .mobile-drawer a .mono-data {
+      font-size: 0.6rem;
+      color: var(--ink-subtle);
+    }
+
+    .drawer-footer {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--seam);
+    }
+  }
+</style>

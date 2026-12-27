@@ -1,0 +1,101 @@
+---
+import { SITE, type CompetitionEntry } from '../data/site';
+
+const competitions: readonly CompetitionEntry[] = SITE.competitions;
+const kaggleItems = competitions.filter((c) => c.kind === 'kaggle' && !c.placeholder);
+const hackItems = competitions.filter((c) => c.kind === 'hackathon' && !c.placeholder);
+---
+
+<section class="section-block" id="proof" aria-labelledby="proof-heading">
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="mono-label">Competitions · Kaggle @{SITE.kaggleHandle} & Hackathons</span>
+      </div>
+      <h2 class="section-title" id="proof-heading" data-split-heading>
+        Kaggle & hackathons.
+      </h2>
+    </div>
+    <div class="proof-tab-bar" role="tablist" aria-label="Competition category">
+      <button type="button" class="sec-tab is-active" role="tab" aria-selected="true" data-proof-tab="kaggle">
+        Kaggle
+      </button>
+      <button type="button" class="sec-tab" role="tab" aria-selected="false" data-proof-tab="hackathon">
+        Hackathons
+      </button>
+    </div>
+  </div>
+
+  <!-- Tab 1: Kaggle -->
+  <div class="proof-pane" data-proof-pane="kaggle">
+    <div class="comp-grid" id="kaggle-grid">
+      {kaggleItems.length === 0 ? (
+        <p class="mono-data comp-empty">No Kaggle entries published yet.</p>
+      ) : kaggleItems.map((item) => (
+        <div class="hw-panel comp-card reveal-fade">
+          <div class="comp-top">
+            <span class="mono-label">{item.event}</span>
+            <span class="tag">{item.status}</span>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.summary}</p>
+          <div class="comp-foot">
+            <span class="mono-data">{item.date}</span>
+            {item.url && (
+              <a class="btn btn-quiet" href={item.url} target="_blank" rel="noopener noreferrer">
+                Open Kaggle ↗
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Tab 2: Hackathons -->
+  <div class="proof-pane" data-proof-pane="hackathon" hidden>
+    <div class="comp-grid" id="hack-grid">
+      {hackItems.length === 0 ? (
+        <p class="mono-data comp-empty">No hackathon entries published yet.</p>
+      ) : hackItems.map((item) => (
+        <div class="hw-panel comp-card">
+          <div class="comp-top">
+            <span class="mono-label">{item.event}</span>
+            <span class="tag">{item.status}</span>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.summary}</p>
+          <div class="comp-foot">
+            <span class="mono-data">{item.date}</span>
+            {item.url && (
+              <a class="btn btn-quiet" href={item.url} target="_blank" rel="noopener noreferrer">
+                View ↗
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .proof-tab-bar { display: inline-flex; gap: 6px; }
+  .sec-tab {
+    padding: 6px 13px; border-radius: 6px; border: 1px solid var(--seam-strong);
+    background: var(--panel); color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.7rem; cursor: pointer;
+  }
+  .sec-tab.is-active { background: var(--ink); color: var(--shell); border-color: var(--ink); font-weight: 600; }
+
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  :global(.comp-card) { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+  :global(.comp-top) { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  :global(.comp-card h3) { font-size: 1.12rem; }
+  :global(.comp-card p) { font-size: 0.84rem; color: var(--ink-muted); margin: 0; line-height: 1.5; }
+  :global(.comp-empty) { font-size: 0.78rem; color: var(--ink-muted); padding: 18px 20px; border: 1px dashed var(--seam-strong); border-radius: var(--radius-md); }
+  :global(.comp-foot) {
+    display: flex; justify-content: space-between; align-items: center; margin-top: auto;
+    padding-top: 8px; border-top: 1px dashed var(--seam); font-size: 0.68rem; color: var(--ink-subtle);
+  }
+</style>

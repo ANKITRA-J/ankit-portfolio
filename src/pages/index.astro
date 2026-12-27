@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sidebar from '../components/Sidebar.astro';
+import MobileHeader from '../components/MobileHeader.astro';
+import CircuitBg from '../components/CircuitBg.astro';
+import SystemBusBar from '../components/SystemBusBar.astro';
+import SiliconHero from '../components/SiliconHero.astro';
+import WaveformDivider from '../components/WaveformDivider.astro';
+import CartridgeShelf from '../components/CartridgeShelf.astro';
+import SoftwareHFT from '../components/SoftwareHFT.astro';
+import WritingResearch from '../components/WritingResearch.astro';
+import GitHubActivity from '../components/GitHubActivity.astro';
+import KaggleHackathons from '../components/KaggleHackathons.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout>
+  <CircuitBg />
+
+  <div class="app-shell">
+    <Sidebar />
+
+    <div class="right-pane">
+      <MobileHeader />
+
+      <main class="main-column" id="main-content">
+        <!-- 1. Hero: 3D FPGA (Arty-style), CPU, Dual-Fan GPU, SW / HFT -->
+        <SiliconHero />
+
+        <!-- Live CPU / GPU / MEM / BUS resource strip -->
+        <SystemBusBar />
+
+        <WaveformDivider label="CH1 · CARTRIDGE BUS" mode="digital" />
+
+        <!-- 2. Projects: Cartridge Shelf ABOVE Electric Orange Deck -->
+        <CartridgeShelf />
+
+        <WaveformDivider label="CH2 · LOW-LATENCY STACK" mode="spike" />
+
+        <!-- 3. Software / HFT Systems & Batching / Cache-Line Visualizer -->
+        <SoftwareHFT />
+
+        <WaveformDivider label="CH3 · WRITING & REPORTS" mode="step" />
+
+        <!-- 4. Writing & Research (Medium RSS + Technical Reports) -->
+        <WritingResearch />
+
+        <WaveformDivider label="CH4 · COMMIT STREAM" mode="sine" />
+
+        <!-- 5. Now Building + GitHub Activity -->
+        <div class="now-banner hw-panel reveal-fade" id="now">
+          <div class="now-top">
+            <div>
+              <span class="mono-label">Now Building · Updated {SITE.nowBuilding.lastUpdated}</span>
+              <h3>{SITE.nowBuilding.project}</h3>
+            </div>
+            <a class="btn btn-quiet" href={SITE.nowBuilding.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+          <p>{SITE.nowBuilding.summary}</p>
+          <div class="now-logs-inline mono-data">
+            {SITE.nowBuilding.logs.slice(0, 2).map((l) => (
+              <span><strong>{l.date}:</strong> {l.entry}</span>
+            ))}
+          </div>
+        </div>
+
+        <GitHubActivity />
+
+        <WaveformDivider label="CH5 · COMPETITIONS" mode="digital" />
+
+        <!-- 6. Kaggle (AnkitRaj4004) & Hackathons -->
+        <KaggleHackathons />
+
+        <WaveformDivider label="CH6 · BACKGROUND & ROADMAP" mode="step" />
+
+        <!-- 7. About, Experience & Education Timeline, Up Next -->
+        <section class="section-block" id="timeline" aria-labelledby="timeline-heading">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="mono-label">About · Timeline · Up Next</span>
+              </div>
+              <h2 class="section-title" id="timeline-heading" data-split-heading>
+                Background & roadmap.
+              </h2>
+            </div>
+            <span class="section-note">Independent work & upcoming builds</span>
+          </div>
+
+          <div class="about-grid" id="about">
+            <div class="about-copy">
+              {SITE.aboutParagraphs.map((para, i) => (
+                <p class="reveal-fade" style={`--rd: ${i * 60}ms`}>{para}</p>
+              ))}
+            </div>
+            <aside class="about-spec hw-panel reveal-fade" aria-label="Focus summary">
+              <div class="spec-row"><span class="mono-label">Target Roles</span><strong>HFT · Silicon · Embedded · Console</strong></div>
+              <div class="spec-row"><span class="mono-label">Hardware Bench</span><strong class="mono-data">Shrike-Fi (ESP32-S3 + ForgeFPGA)</strong></div>
+              <div class="spec-row"><span class="mono-label">Kaggle</span><a class="mono-data" href={SITE.kaggleUrl} target="_blank" rel="noopener noreferrer">@{SITE.kaggleHandle} ↗</a></div>
+              <div class="spec-row"><span class="mono-label">Base Location</span><strong>{SITE.location}</strong></div>
+            </aside>
+          </div>
+
+          <ol class="timeline-list">
+            {SITE.timeline.filter((item) => !item.placeholder).map((item, i) => (
+              <li class="timeline-item hw-panel reveal-fade" style={`--rd: ${i * 50}ms`}>
+                <div class="tl-left mono-data">
+                  <span>{item.period}</span>
+                  <span class="tl-loc">{item.location}</span>
+                </div>
+                <div class="tl-right">
+                  <div class="tl-head">
+                    <h3>{item.role}</h3>
+                  </div>
+                  <p class="tl-org">{item.org}</p>
+                  <p class="tl-summary">{item.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div class="empty-slots-grid" id="roadmap">
+            {SITE.roadmapSlots.map((slot, i) => (
+              <div class="empty-slot reveal-fade" style={`--rd: ${i * 50}ms`}>
+                <div class="empty-slot-top mono-data"><span>{slot.slot}</span><span>{slot.area}</span></div>
+                <div class="empty-slot-cavity">
+                  <span class="mono-data">{slot.codename}</span>
+                  <div class="empty-pins" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                </div>
+                <h3 class="empty-slot-title">{slot.title}</h3>
+                <p class="empty-slot-note">{slot.note}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <WaveformDivider label="EOF · SIGNAL END" mode="sine" />
+
+        <!-- 8. Contact -->
+        <section class="section-block" id="contact" aria-labelledby="contact-heading">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="mono-label">Contact · {SITE.location}</span>
+              </div>
+              <h2 class="section-title" id="contact-heading" data-split-heading>
+                Let’s talk hardware & systems.
+              </h2>
+            </div>
+          </div>
+
+          <div class="contact-card hw-panel reveal-fade">
+            <div class="contact-copy">
+              <p>
+                Open to conversations on FPGA design, embedded firmware, GPU/console architecture, and low-latency C++/Rust engineering.
+              </p>
+              {!SITE.emailIsPlaceholder ? (
+                <div class="contact-email-row">
+                  <a class="contact-email mono-data" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                </div>
+              ) : (
+                <p class="mono-data" style="color:var(--orange);font-size:0.86rem;">Reach out via GitHub, Kaggle, or Medium while direct email is being finalized.</p>
+              )}
+              <div class="contact-actions">
+                {!SITE.emailIsPlaceholder && (
+                  <button type="button" class="btn btn-primary" id="copy-email-btn" data-email={SITE.email}>Copy email</button>
+                )}
+                <a class="btn" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="btn" href={SITE.kaggleUrl} target="_blank" rel="noopener noreferrer">Kaggle ↗</a>
+                <a class="btn" href={SITE.mediumUrl} target="_blank" rel="noopener noreferrer">Medium ↗</a>
+                {SITE.linkedinUrl && (
+                  <a class="btn" href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                )}
+              </div>
+            </div>
+            <div class="contact-badge hw-panel-inset mono-data">
+              <span>EASTER EGG: ↑↑↓↓←→←→BA</span>
+              <span>MOBILE: TAP PWR LED ×7</span>
+            </div>
+          </div>
+        </section>
+
+        <footer class="site-footer mono-data">
+          <span>© {new Date().getFullYear()} {SITE.name} · Astro + TypeScript</span>
+          <span>Static · zero tracking · prefers-reduced-motion aware</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Unmissable floating Easter Egg unlock banner (works from anywhere on the page!) -->
+  <div class="secret-banner" id="secret-banner" role="status" aria-live="polite" hidden>
+    <div class="secret-banner-info">
+      <strong class="mono-data">SECRET UNLOCKED</strong>
+      <span id="secret-banner-msg">2 hidden cartridges added to the shelf.</span>
+    </div>
+    <div class="secret-banner-actions">
+      <button type="button" class="btn btn-primary" id="play-stack16-btn">Play STACK-16 →</button>
+      <button type="button" class="btn btn-quiet" id="play-freedoom-btn" style="color:#fff;border-color:#4b5563">Play Freedoom →</button>
+      <button type="button" class="btn btn-quiet" id="close-secret-banner" aria-label="Dismiss" style="color:#9ca3af;border-color:#374151">×</button>
+    </div>
+  </div>
+
+  <script src="../scripts/portfolio.ts"></script>
+</BaseLayout>
+
+<style>
+  .right-pane { min-width: 0; }
+
+  .now-banner {
+    margin-top: 28px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 3px solid var(--orange);
+  }
+  .now-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .now-top h3 { font-size: 1.15rem; margin-top: 2px; }
+  .now-banner p { font-size: 0.86rem; color: var(--ink-muted); margin: 0; }
+  .now-logs-inline { display: flex; flex-direction: column; gap: 4px; font-size: 0.68rem; color: var(--ink-subtle); padding-top: 6px; border-top: 1px dashed var(--seam); }
+  .now-logs-inline strong { color: var(--orange); }
+
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.75fr); gap: 22px; align-items: start; margin-bottom: 20px; }
+  .about-copy { display: flex; flex-direction: column; gap: 12px; color: var(--ink-muted); max-width: 64ch; }
+  .about-spec { padding: 16px 18px; display: flex; flex-direction: column; gap: 11px; }
+  .spec-row { display: flex; flex-direction: column; gap: 2px; padding-bottom: 9px; border-bottom: 1px dashed var(--seam); }
+  .spec-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .spec-row strong, .spec-row a { font-size: 0.84rem; font-weight: 600; }
+
+  .timeline-list { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .timeline-item { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 12px 22px; padding: 16px 20px; }
+  .tl-left { display: flex; flex-direction: column; gap: 3px; font-size: 0.76rem; color: var(--orange); font-weight: 600; }
+  .tl-loc { font-size: 0.68rem; color: var(--ink-subtle); font-weight: 400; }
+  .tl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 2px; }
+  .tl-head h3 { font-size: 1.04rem; }
+  .tl-org { font-size: 0.84rem; font-weight: 500; margin-bottom: 4px; }
+  .tl-summary { font-size: 0.84rem; color: var(--ink-muted); }
+
+  .empty-slots-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .empty-slot { padding: 14px; border-radius: 10px; border: 1.5px dashed var(--seam-strong); background: var(--panel-inset); display: flex; flex-direction: column; gap: 8px; }
+  .empty-slot-top { display: flex; justify-content: space-between; font-size: 0.64rem; color: var(--ink-subtle); }
+  .empty-slot-cavity { padding: 12px 8px; border-radius: 5px; border: 1px dashed var(--seam-strong); display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--ink-subtle); font-size: 0.7rem; }
+  .empty-pins { display: flex; gap: 6px; }
+  .empty-pins span { width: 10px; height: 10px; background: var(--seam); border-radius: 2px; opacity: 0.65; }
+  .empty-slot-title { font-size: 0.96rem; line-height: 1.25; }
+  .empty-slot-note { font-size: 0.78rem; color: var(--ink-muted); }
+
+  .contact-card { padding: 22px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.7fr); gap: 22px; align-items: center; }
+  .contact-copy { display: flex; flex-direction: column; gap: 12px; }
+  .contact-copy p { color: var(--ink-muted); max-width: 56ch; }
+  .contact-email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .contact-email { font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 600; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .contact-badge { padding: 14px; display: flex; flex-direction: column; gap: 7px; font-size: 0.7rem; color: var(--ink-muted); }
+  .site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--seam); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.66rem; color: var(--ink-subtle); }
+
+  @media (max-width: 960px) {
+    .about-grid, .contact-card, .empty-slots-grid { grid-template-columns: 1fr; }
+    .timeline-item { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>

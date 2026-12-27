@@ -1,0 +1,192 @@
+---
+interface Props {
+  variant:
+    | 'neurons'
+    | 'quantum'
+    | 'fireworks'
+    | 'rotors'
+    | 'scope'
+    | 'bridge'
+    | 'crab'
+    | 'blocks'
+    | 'doom';
+  accent: string;
+  ink: string;
+}
+
+const { variant, accent, ink } = Astro.props;
+---
+
+<svg class="cart-art-svg" viewBox="0 0 180 96" role="img" aria-hidden="true">
+  <rect width="180" height="96" fill={accent} />
+  {variant === 'neurons' && (
+    <g stroke={ink} fill="none" stroke-width="2">
+      <circle cx="90" cy="48" r="24" opacity="0.35" stroke-dasharray="4 3" />
+      <line x1="28" y1="24" x2="66" y2="42" />
+      <line x1="28" y1="72" x2="66" y2="54" />
+      <line x1="66" y1="42" x2="90" y2="24" />
+      <line x1="66" y1="54" x2="90" y2="72" />
+      <line x1="90" y1="24" x2="114" y2="42" />
+      <line x1="90" y1="72" x2="114" y2="54" />
+      <line x1="114" y1="42" x2="152" y2="30" />
+      <line x1="114" y1="54" x2="152" y2="66" />
+      <line x1="66" y1="42" x2="114" y2="54" opacity="0.55" />
+      <line x1="66" y1="54" x2="114" y2="42" opacity="0.55" />
+      <g fill={ink} stroke="none">
+        <circle cx="28" cy="24" r="5" />
+        <circle cx="28" cy="72" r="5" />
+        <circle cx="66" cy="42" r="5" />
+        <circle cx="66" cy="54" r="5" />
+        <circle cx="90" cy="24" r="4.5" fill="#d97757" />
+        <circle cx="90" cy="72" r="4.5" fill="#d97757" />
+        <circle cx="114" cy="42" r="5" />
+        <circle cx="114" cy="54" r="5" />
+        <circle cx="152" cy="30" r="6" fill="#d7262b" />
+        <circle cx="152" cy="66" r="6" fill="#d7262b" />
+      </g>
+    </g>
+  )}
+  {variant === 'quantum' && (
+    <g stroke={ink} fill="none" stroke-width="2">
+      <line x1="20" y1="30" x2="160" y2="30" />
+      <line x1="20" y1="66" x2="160" y2="66" />
+      <rect x="44" y="18" width="26" height="24" fill="#d97757" stroke={ink} />
+      <text x="57" y="35" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#1f1e1c" stroke="none">H</text>
+      <line x1="100" y1="30" x2="100" y2="66" />
+      <circle cx="100" cy="30" r="5" fill={ink} stroke="none" />
+      <circle cx="100" cy="66" r="10" fill={accent} />
+      <line x1="90" y1="66" x2="110" y2="66" />
+      <line x1="100" y1="56" x2="100" y2="76" />
+      <rect x="128" y="18" width="20" height="60" fill="none" stroke="#d7262b" stroke-dasharray="4 3" />
+    </g>
+  )}
+  {variant === 'fireworks' && (
+    <g>
+      <rect x="14" y="10" width="152" height="76" fill="#1f1e1c" rx="3" />
+      <g stroke="#d97757" stroke-width="2">
+        <line x1="68" y1="44" x2="68" y2="18" />
+        <line x1="68" y1="44" x2="44" y2="26" />
+        <line x1="68" y1="44" x2="92" y2="26" />
+        <line x1="68" y1="44" x2="40" y2="52" />
+        <line x1="68" y1="44" x2="96" y2="52" />
+        <line x1="68" y1="44" x2="54" y2="70" />
+        <line x1="68" y1="44" x2="82" y2="70" />
+      </g>
+      <g fill="#edeae3">
+        <rect x="66" y="15" width="4" height="4" />
+        <rect x="40" y="23" width="4" height="4" />
+        <rect x="92" y="23" width="4" height="4" />
+        <rect x="36" y="51" width="4" height="4" />
+        <rect x="96" y="51" width="4" height="4" />
+      </g>
+      <g fill="#d7262b">
+        <rect x="128" y="34" width="4" height="4" />
+        <rect x="120" y="26" width="4" height="4" />
+        <rect x="136" y="26" width="4" height="4" />
+        <rect x="116" y="42" width="4" height="4" />
+        <rect x="140" y="42" width="4" height="4" />
+        <rect x="124" y="52" width="4" height="4" />
+        <rect x="134" y="52" width="4" height="4" />
+      </g>
+    </g>
+  )}
+  {variant === 'rotors' && (
+    <g>
+      {[36, 90, 144].map((x, idx) => (
+        <g transform={`translate(${x}, 48)`}>
+          <rect x="-18" y="-32" width="36" height="64" rx="4" fill="#1f1e1c" />
+          <line x1="-18" y1="-16" x2="18" y2="-16" stroke={accent} stroke-width="1.5" />
+          <line x1="-18" y1="16" x2="18" y2="16" stroke={accent} stroke-width="1.5" />
+          <text y="6" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#edeae3">
+            {idx === 0 ? 'I' : idx === 1 ? 'L' : 'B'}
+          </text>
+          <rect x="-21" y="-12" width="3" height="24" fill="#edeae3" />
+          <rect x="18" y="-12" width="3" height="24" fill="#edeae3" />
+        </g>
+      ))}
+    </g>
+  )}
+  {variant === 'scope' && (
+    <g>
+      <rect x="10" y="10" width="160" height="76" fill="#9ba88f" rx="2" stroke={ink} stroke-width="1.5" />
+      <g stroke="#43533d" stroke-width="0.8" opacity="0.5">
+        <line x1="50" y1="10" x2="50" y2="86" />
+        <line x1="90" y1="10" x2="90" y2="86" />
+        <line x1="130" y1="10" x2="130" y2="86" />
+        <line x1="10" y1="48" x2="170" y2="48" />
+      </g>
+      <polyline
+        points="16,66 36,66 36,28 66,28 66,66 96,66 96,28 126,28 126,66 156,66 156,28 166,28"
+        fill="none"
+        stroke="#1f2b1c"
+        stroke-width="3"
+        stroke-linejoin="miter"
+      />
+    </g>
+  )}
+  {variant === 'bridge' && (
+    <g>
+      <rect x="18" y="30" width="38" height="36" rx="4" fill="#f6f4ef" stroke={ink} stroke-width="2" />
+      <rect x="71" y="24" width="38" height="48" rx="4" fill="#1f1e1c" />
+      <rect x="124" y="30" width="38" height="36" rx="4" fill="#f6f4ef" stroke={ink} stroke-width="2" />
+      <line x1="56" y1="42" x2="71" y2="42" stroke="#f6f4ef" stroke-width="3" />
+      <line x1="56" y1="54" x2="71" y2="54" stroke="#f6f4ef" stroke-width="3" />
+      <line x1="109" y1="48" x2="124" y2="48" stroke="#f6f4ef" stroke-width="4" />
+      <text x="37" y="52" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill={ink}>APP</text>
+      <text x="90" y="52" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#edeae3">ESP32</text>
+      <text x="143" y="52" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill={ink}>PRNT</text>
+    </g>
+  )}
+  {variant === 'crab' && (
+    <g fill="#c85b3a" stroke={ink} stroke-width="1.5">
+      <rect x="14" y="10" width="152" height="76" fill="#1f1e1c" stroke="none" rx="3" />
+      <rect x="64" y="36" width="52" height="28" rx="8" />
+      <rect x="44" y="22" width="16" height="20" rx="4" />
+      <rect x="120" y="22" width="16" height="20" rx="4" />
+      <line x1="52" y1="42" x2="64" y2="44" stroke="#c85b3a" stroke-width="4" />
+      <line x1="128" y1="42" x2="116" y2="44" stroke="#c85b3a" stroke-width="4" />
+      <line x1="64" y1="58" x2="46" y2="70" stroke="#c85b3a" stroke-width="3.5" />
+      <line x1="74" y1="62" x2="62" y2="76" stroke="#c85b3a" stroke-width="3.5" />
+      <line x1="116" y1="58" x2="134" y2="70" stroke="#c85b3a" stroke-width="3.5" />
+      <line x1="106" y1="62" x2="118" y2="76" stroke="#c85b3a" stroke-width="3.5" />
+      <circle cx="79" cy="34" r="4" fill="#edeae3" stroke="none" />
+      <circle cx="101" cy="34" r="4" fill="#edeae3" stroke="none" />
+      <circle cx="79" cy="34" r="1.8" fill="#1f1e1c" stroke="none" />
+      <circle cx="101" cy="34" r="1.8" fill="#1f1e1c" stroke="none" />
+    </g>
+  )}
+  {variant === 'blocks' && (
+    <g>
+      <rect x="12" y="10" width="156" height="76" fill="#9ba88f" rx="2" />
+      <g fill="#1f2b1c">
+        <rect x="36" y="62" width="18" height="18" />
+        <rect x="56" y="62" width="18" height="18" />
+        <rect x="76" y="62" width="18" height="18" />
+        <rect x="56" y="42" width="18" height="18" />
+        <rect x="108" y="24" width="18" height="18" />
+        <rect x="108" y="44" width="18" height="18" />
+        <rect x="128" y="44" width="18" height="18" />
+        <rect x="128" y="64" width="18" height="18" />
+      </g>
+    </g>
+  )}
+  {variant === 'doom' && (
+    <g>
+      <rect x="12" y="10" width="156" height="76" fill="#1f1e1c" rx="2" />
+      <polygon points="12,10 168,10 120,34 60,34" fill="#3a332d" />
+      <polygon points="12,86 168,86 120,62 60,62" fill="#4f4338" />
+      <rect x="60" y="34" width="60" height="28" fill="#111" stroke="#d7262b" stroke-width="1.5" />
+      <rect x="84" y="42" width="12" height="12" fill="#d7262b" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .cart-art-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 3px;
+    border: 1px solid rgba(31, 30, 28, 0.25);
+  }
+</style>

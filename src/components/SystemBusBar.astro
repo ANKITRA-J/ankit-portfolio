@@ -1,0 +1,235 @@
+---
+// Live System Resource Bus — real CPU / GPU / MEM / BUS telemetry woven into the portfolio
+---
+
+<section class="sys-bus hw-panel" aria-label="Live browser hardware resources">
+  <div class="bus-top">
+    <div class="bus-title">
+      <span class="bus-dot" aria-hidden="true"></span>
+      <span class="mono-label">LIVE SYSTEM BUS · HOST TELEMETRY</span>
+    </div>
+    <div class="bus-flow mono-data" id="bus-flow">
+      <span data-bus-node="CPU">CPU</span>
+      <i>→</i>
+      <span data-bus-node="MEM">SRAM</span>
+      <i>→</i>
+      <span data-bus-node="GPU">GPU</span>
+      <i>→</i>
+      <span data-bus-node="FPGA">FPGA</span>
+      <i>→</i>
+      <span data-bus-node="IO">I/O</span>
+    </div>
+  </div>
+
+  <div class="bus-grid">
+    <div class="bus-card hw-panel-inset">
+      <div class="bus-k mono-data">
+        <span>CPU / THREAD</span>
+        <strong id="res-cpu-val">-- ms</strong>
+      </div>
+      <div class="bus-spark" id="res-cpu-spark" aria-hidden="true">
+        {Array.from({ length: 14 }).map(() => <span></span>)}
+      </div>
+      <span class="bus-sub mono-data" id="res-cpu-sub">rAF delta · main loop</span>
+    </div>
+
+    <div class="bus-card hw-panel-inset">
+      <div class="bus-k mono-data">
+        <span>GPU / COMPOSITOR</span>
+        <strong id="res-gpu-val">-- fps</strong>
+      </div>
+      <div class="bus-tiles" id="res-gpu-tiles" aria-hidden="true">
+        {Array.from({ length: 12 }).map(() => <span></span>)}
+      </div>
+      <span class="bus-sub mono-data" id="res-gpu-sub">WebGL / Canvas 2D</span>
+    </div>
+
+    <div class="bus-card hw-panel-inset">
+      <div class="bus-k mono-data">
+        <span>MEM / DOM</span>
+        <strong id="res-mem-val">--</strong>
+      </div>
+      <div class="bus-bar-track" aria-hidden="true">
+        <div class="bus-bar-fill" id="res-mem-bar"></div>
+      </div>
+      <span class="bus-sub mono-data" id="res-mem-sub">Heap / DOM nodes</span>
+    </div>
+
+    <div class="bus-card hw-panel-inset">
+      <div class="bus-k mono-data">
+        <span>BUS / DMA</span>
+        <strong id="res-bus-val">IDLE</strong>
+      </div>
+      <div class="bus-bar-track" aria-hidden="true">
+        <div class="bus-bar-fill bus-bar-orange" id="res-bus-bar"></div>
+      </div>
+      <span class="bus-sub mono-data" id="res-bus-sub">Scroll + cart stream</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sys-bus {
+    margin: 12px 0 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-color: var(--seam-strong);
+  }
+
+  .bus-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+  }
+
+  .bus-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bus-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--lcd-green);
+    box-shadow: 0 0 0 3px rgba(56, 229, 141, 0.22);
+    animation: bus-pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes bus-pulse {
+    50% { opacity: 0.45; }
+  }
+
+  .bus-flow {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.62rem;
+    color: var(--ink-subtle);
+  }
+
+  .bus-flow i {
+    font-style: normal;
+    opacity: 0.5;
+  }
+
+  .bus-flow span {
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--seam);
+    background: var(--panel-inset);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .bus-flow span.is-lit {
+    background: var(--orange);
+    color: #fff;
+    border-color: var(--orange-deep);
+  }
+
+  .bus-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .bus-card {
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .bus-k {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 0.6rem;
+    color: var(--ink-subtle);
+  }
+
+  .bus-k strong {
+    font-size: 0.78rem;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .bus-spark {
+    height: 18px;
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: 2px;
+    align-items: end;
+  }
+
+  .bus-spark span {
+    display: block;
+    background: var(--lcd-green);
+    height: 35%;
+    border-radius: 1px;
+    transition: height 0.22s ease;
+  }
+
+  .bus-tiles {
+    height: 18px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 2px;
+  }
+
+  .bus-tiles span {
+    background: var(--lcd-cyan);
+    border-radius: 1px;
+    opacity: 0.2;
+    transition: opacity 0.2s ease;
+  }
+
+  .bus-tiles span.on {
+    opacity: 0.95;
+  }
+
+  .bus-bar-track {
+    height: 10px;
+    margin: 4px 0;
+    border-radius: 2px;
+    background: var(--shell-deep);
+    border: 1px solid var(--seam);
+    overflow: hidden;
+  }
+
+  .bus-bar-fill {
+    height: 100%;
+    width: 28%;
+    background: var(--lcd-amber);
+    transform-origin: left center;
+    transition: transform 0.25s ease;
+  }
+
+  .bus-bar-orange {
+    background: var(--orange);
+    width: 100%;
+    transform: scaleX(0.08);
+  }
+
+  .bus-sub {
+    font-size: 0.58rem;
+    color: var(--ink-subtle);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (max-width: 900px) {
+    .bus-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

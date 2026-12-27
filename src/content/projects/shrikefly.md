@@ -1,0 +1,41 @@
+---
+order: 1
+slot: "CART 01"
+title: "ShrikeFly — Biological Fly Brain SNN"
+shortTitle: "ShrikeFly"
+codename: "SFLY-Q8V16"
+area: "AI"
+type: "wasm"
+demoId: "shrikefly"
+mediaUrl: "/media/shrikefly-demo.webp"
+posterUrl: "/media/shrikefly-poster.webp"
+mediaCaption: "Recorded USB capture: live Giant Fiber predator evasion running on ESP32-S3"
+oneLineResult: "4,800 neurons & 46,438 synapses quantized into 208.35 KiB SRAM"
+tags: ["SNN", "INT8/Q8V16", "ESP32-S3", "C++/ImGui", "Connectome"]
+shellColor: "#d97757"
+labelAccent: "#1f1e1c"
+labelInk: "#f6f4ef"
+artVariant: "neurons"
+repoUrl: "https://github.com/ANKITRA-J/shrikefly"
+updatedAt: "2026-12-16"
+featuredChip: "AI"
+problem: "Run a real biological neural circuit from the FlyWire FAFB v783 Drosophila connectome — covering heading compass and visual looming escape — live on an ESP32-S3FN8 microcontroller with zero PSRAM and zero cloud or GPU dependency."
+role: "Sole author: connectome extraction & quantization pipeline (Python), ESP32-S3 fixed-point firmware (C/C++), binary COBS/CRC-32 telemetry protocol, and native 1.35 MB OpenGL/ImGui host viewer."
+design: "Pruned with salience-preserving core retention (min_syn=10 with core >= 3) down to 14,427 core + 46,438 directed edges, normalized per neuron (E=7.2, I=6.5), and quantized via P99 symmetric INT8 weights, INT16 voltages, INT32 accumulators, and Q15 leak (alpha=29648/32768). Core 1 executes spikes using bitset __builtin_ctz while Core 0 streams telemetry over USB."
+results:
+  - label: "FP32 → Q8V16 SRAM"
+    value: "528.5 KiB → 208.35 KiB (2.54×)"
+  - label: "Circuit size"
+    value: "4,800 neurons / 46,438 synapses"
+  - label: "Free heap (UART / USB CDC)"
+    value: "~92.4 KiB / ~79.2 KiB"
+  - label: "Held-out heading error"
+    value: "4.32° MAE (vs 49.24° uniform prune)"
+  - label: "Parity verification"
+    value: "57/57 bit-exact (Py / C++ / ESP32)"
+  - label: "Desktop control binary"
+    value: "1.35 MB (1.29 MiB) C++/OpenGL"
+wouldChange: "Move synaptic accumulator updates onto a custom FPGA accelerator on the SLG47910 fabric to free ESP32 cycles for larger sensorimotor loops, and ship a compiled WebAssembly port of the exact C++ Q8V16 kernel instead of the lightweight JS surrogate shown in the cartridge preview."
+---
+
+The interactive cartridge preview runs a **compact in-browser spiking visualization** modeled after ShrikeFly's two core circuits — the `EPG` heading compass ring and the `LPLC2 → GF` looming predator escape reflex — using the real `Q8V16` quantization numbers recorded in the repository. It is a **lightweight browser simulation**, not the live 4,800-neuron USB hardware feed.

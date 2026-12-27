@@ -1,0 +1,61 @@
+{
+  "fetchedAt": "2026-12-27",
+  "handle": "@ankitoffical24",
+  "source": "medium-rss",
+  "articles": [
+    {
+      "title": "Making a USB-Only Canon Printer Work Wirelessly by Vicharak shrikefi esp32 dev board",
+      "url": "https://medium.com/@ankitoffical24/making-a-usb-only-canon-printer-work-wirelessly-by-vicharak-shrikefi-esp32-dev-board-64985704cf0c?source=rss-35921b747a6c------2",
+      "date": "2026-12-11",
+      "readTime": "7 min read",
+      "snippet": "Every bug I hit turning my USB-only Canon PIXMA G2770 into a direct USB-C OTG and standalone Wi-Fi printer — from dead USB ports caused by an inward board diode, to ESP-IDF silently dropping hubs, to Android ki…",
+      "tags": [
+        "C++",
+        "ESP32-S3",
+        "Python"
+      ],
+      "source": "medium-rss"
+    },
+    {
+      "title": "PyroCore: Building an FPGA Fireworks Graphics Accelerator on Shrike-Fi by Vicharak",
+      "url": "https://medium.com/@ankitoffical24/pyrocore-building-an-fpga-fireworks-graphics-accelerator-on-shrike-fi-by-vicharak-301df87f90d7?source=rss-35921b747a6c------2",
+      "date": "2026-11-26",
+      "readTime": "8 min read",
+      "snippet": "Choose Sodium , select Pistil , and launch a firework. Yellow sparks spread outward while a smaller group of white sparks forms the core. Their heads and short trails glitter as they move. The desktop window is…",
+      "tags": [
+        "FPGA",
+        "ESP32-S3",
+        "CUDA / GPU",
+        "Python"
+      ],
+      "source": "medium-rss"
+    },
+    {
+      "title": "ShrikEnigma: Rebuilding Enigma on the Shrike Fi FPGA dev board by Vicharak",
+      "url": "https://medium.com/@ankitoffical24/shrikenigma-rebuilding-enigma-on-the-shrike-fi-fpga-dev-board-by-vicharak-35e239396309?source=rss-35921b747a6c------2",
+      "date": "2026-11-04",
+      "readTime": "11 min read",
+      "snippet": "How I turned a historical rotor cipher into a working system of Verilog, embedded C++, and Python-with the rotor engine running in hardware. Set rotors I-II-III, rings AAA, starting windows AAA, and no plugboar…",
+      "tags": [
+        "FPGA",
+        "ESP32-S3",
+        "PQC / Crypto",
+        "Python"
+      ],
+      "source": "medium-rss"
+    },
+    {
+      "title": "Vicharak SHRIKE-SCOPE",
+      "url": "https://medium.com/@ankitoffical24/shrike-scope-a85a4e051f95?source=rss-35921b747a6c------2",
+      "date": "2026-10-23",
+      "readTime": "8 min read",
+      "snippet": "A oscilloscope made using the Vicharak Shrike-Fi Abstract Shrike-Scope converts a low-voltage electrical signal into a waveform displayed on a laptop. The ESP32-S3 samples its GPIO1 analog input and transmits t…",
+      "tags": [
+        "ESP32-S3",
+        "HFT / Low-Latency",
+        "Python"
+      ],
+      "source": "medium-rss"
+    }
+  ]
+}

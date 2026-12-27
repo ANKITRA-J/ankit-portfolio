@@ -1,0 +1,20 @@
+---
+// Live interactive PCB background grid — subtle depth traces that pulse toward scroll & cursor
+---
+<canvas class="circuit-bg" id="circuit-bg" aria-hidden="true"></canvas>
+
+<style>
+  .circuit-bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: var(--z-bg);
+    opacity: 0.42;
+  }
+
+  :global([data-theme='light']) .circuit-bg {
+    opacity: 0.34;
+  }
+</style>
