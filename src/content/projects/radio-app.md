@@ -16,7 +16,7 @@ repoUrl: "https://github.com/ANKITRA-J/radio-app"
 updatedAt: "2026-11-09"
 problem: "Deliver a zero-ad, high-contrast Android radio player for Akashvani Patna that stays usable on low-end phones and recovers cleanly from flaky cellular streams."
 role: "Authored the single-screen Kotlin Activity, Media3 ExoPlayer HLS integration, audio-focus and wake-lock lifecycle handling, retry logic, and Lottie antenna indicator."
-design: "Built around two large PLAY/STOP controls (Android API 24–34) backed by Media3 ExoPlayer 1.2.0 (`media3-exoplayer-hls`). Configures `AudioFocusRequest`, `WAKE_LOCK`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, screen-on behavior during playback, automatic retry up to 5 attempts on failure, and dynamic stream-URL lookup with fallbacks."
+design: "Built around two large PLAY/STOP controls (Android API 24–34) backed by Media3 ExoPlayer 1.2.0 (`media3-exoplayer-hls`). Configures `AudioFocusRequest`, `WAKE_LOCK`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, screen-on behavior during playback, automatic retry up to 5 attempts on failure, and dynamic stream-URL lookup with backup URLs."
 results:
   - label: "Media stack"
     value: "AndroidX Media3 ExoPlayer 1.2.0 (HLS)"
@@ -26,7 +26,7 @@ results:
     value: "Auto-reconnect up to 5 attempts"
   - label: "Codebase footprint"
     value: "Kotlin (27.4 KB) · 2-button UI"
-wouldChange: "Move playback into a full MediaSessionService so notification controls persist across background process kills, externalize the release signing keystore out of Git, and validate the live HLS endpoint via CI."
+wouldChange: "Move playback to a MediaSessionService for persistent notification controls and validate the live HLS endpoint in CI."
 ---
 
 Minimal, ad-free **Android HLS radio player** built with **Media3 ExoPlayer 1.2.0** for accessibility and low-end hardware — single-screen PLAY/STOP UI with audio focus, wake lock, and automatic reconnect retries.

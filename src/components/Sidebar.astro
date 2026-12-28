@@ -10,9 +10,9 @@ import { SITE } from '../data/site';
         <span class="mono-label">SYSTEMS & SILICON · {SITE.location}</span>
       </div>
 
-      <h1 class="rail-name">
+      <p class="rail-name">
         <a href="#hero">{SITE.name}</a>
-      </h1>
+      </p>
       <p class="rail-role">{SITE.roleLine}</p>
 
       <div class="rail-links">
@@ -58,7 +58,7 @@ import { SITE } from '../data/site';
     <!-- Pipeline-mapped section nav -->
     <nav class="rail-nav" aria-label="Sections">
       <div class="rail-nav-head">
-        <span class="mono-label">Pipeline Nav</span>
+        <span class="mono-label">Pipeline</span>
         <span class="mono-data stage-readout" id="rail-stage">FETCH</span>
       </div>
       <ul>
@@ -98,7 +98,7 @@ import { SITE } from '../data/site';
         </button>
       </div>
 
-      <div class="perf-strip mono-data" title="Live frame delta measured in your browser via requestAnimationFrame">
+      <div class="perf-strip mono-data" title="Frame time (ms / fps)">
         <span>FT <strong id="ft-ms">--.-</strong> ms</span>
         <span>·</span>
         <span><strong id="ft-fps">--</strong> fps</span>

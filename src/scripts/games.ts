@@ -140,7 +140,10 @@ export function mountStack16(mount: HTMLElement): DemoHandle {
     nextP.m.forEach((row, ry) => row.forEach((val, rx) => { if (val) ctx.fillRect(214 + rx * 10, 142 + ry * 10, 8, 8); }));
     ctx.fillStyle = DIM;
     ctx.font = '8px "IBM Plex Mono", monospace';
-    ctx.fillText('A:ROT', 12, 180); ctx.fillText('B:DROP', 12, 194); ctx.fillText('ENT:PAUSE', 12, 208);
+    ctx.fillText('←/→:MOVE', 10, 174);
+    ctx.fillText('↑/X:ROT', 10, 188);
+    ctx.fillText('SPC:DROP', 10, 202);
+    ctx.fillText('ENT:PAUSE', 10, 216);
 
     if (paused || gameOver) {
       ctx.fillStyle = 'rgba(13, 20, 29, 0.92)';
@@ -151,9 +154,9 @@ export function mountStack16(mount: HTMLElement): DemoHandle {
       ctx.font = 'bold 10px "Silkscreen", monospace';
       ctx.textAlign = 'center';
       ctx.fillText(gameOver ? 'GAME OVER' : 'PAUSED', OX + (COLS * CELL) / 2, 106);
-      ctx.font = '7px "IBM Plex Mono", monospace';
+      ctx.font = '8px "IBM Plex Mono", monospace';
       ctx.fillStyle = '#38bdf8';
-      ctx.fillText(gameOver ? 'PRESS A / START' : 'PRESS START', OX + (COLS * CELL) / 2, 122);
+      ctx.fillText(gameOver ? 'ENTER / START' : 'ENTER TO RESUME', OX + (COLS * CELL) / 2, 122);
       ctx.textAlign = 'left';
     }
   }
@@ -176,7 +179,7 @@ export function mountStack16(mount: HTMLElement): DemoHandle {
   };
 }
 
-/* Secret 2: Freedoom Slot — Full-Color Mini Raycaster Fallback */
+/* Bonus 2: RAY-80 — 80-Ray 2D Grid Raycaster */
 export function mountFreedoom(mount: HTMLElement): DemoHandle {
   mount.innerHTML = '';
   const canvas = document.createElement('canvas');
@@ -196,7 +199,7 @@ export function mountFreedoom(mount: HTMLElement): DemoHandle {
     '1000000201',
     '1111111111',
   ];
-  let px = 1.5, py = 1.5, pa = 0.25, status = 'BUILT-IN RAYCASTER DEMO · WASD / A / B', raf = 0;
+  let px = 1.5, py = 1.5, pa = 0.25, raf = 0, dirty = true;
 
   const hit = (x: number, y: number) => {
     const mx = Math.floor(x), my = Math.floor(y);
@@ -205,12 +208,18 @@ export function mountFreedoom(mount: HTMLElement): DemoHandle {
   };
 
   function stepMove(dist: number) {
-    if (!hit(px + Math.cos(pa) * dist, py)) px += Math.cos(pa) * dist;
-    if (!hit(px, py + Math.sin(pa) * dist)) py += Math.sin(pa) * dist;
+    const pad = 0.14;
+    const nx = px + Math.cos(pa) * dist;
+    const ny = py + Math.sin(pa) * dist;
+    if (!hit(nx + Math.sign(Math.cos(pa) * dist) * pad, py)) px = nx;
+    if (!hit(px, ny + Math.sign(Math.sin(pa) * dist) * pad)) py = ny;
+    dirty = true;
   }
 
   function draw() {
     raf = requestAnimationFrame(draw);
+    if (!dirty) return;
+    dirty = false;
     ctx.fillStyle = '#18141c';
     ctx.fillRect(0, 0, 320, 120);
     ctx.fillStyle = '#252124';
@@ -221,7 +230,7 @@ export function mountFreedoom(mount: HTMLElement): DemoHandle {
       const ra = pa - FOV / 2 + (i / RAYS) * FOV;
       const dx = Math.cos(ra), dy = Math.sin(ra);
       let d = 0.05, cell = '';
-      while (d < 10 && !(cell = hit(px + dx * d, py + dy * d))) d += 0.06;
+      while (d < 12 && !(cell = hit(px + dx * d, py + dy * d))) d += 0.03;
       const corr = d * Math.cos(ra - pa);
       const h = Math.min(220, 165 / Math.max(0.25, corr));
       const f = Math.max(0.22, 1 - corr / 7.5);
@@ -229,7 +238,7 @@ export function mountFreedoom(mount: HTMLElement): DemoHandle {
       const g = cell === '2' ? Math.round(98 * f) : Math.round(122 * f);
       const b = cell === '2' ? Math.round(45 * f) : Math.round(108 * f);
       ctx.fillStyle = `rgb(${r},${g},${b})`;
-      ctx.fillRect(i * colW, 120 - h / 2, colW + 0.5, h);
+      ctx.fillRect(i * colW, 120 - h / 2, Math.ceil(colW), h);
     }
 
     const ms = 5;
@@ -247,10 +256,10 @@ export function mountFreedoom(mount: HTMLElement): DemoHandle {
     ctx.fillRect(0, 218, 320, 22);
     ctx.fillStyle = '#ff6b2b';
     ctx.font = 'bold 8px "Silkscreen", monospace';
-    ctx.fillText('SECTOR RAYCASTER', 8, 13);
+    ctx.fillText('RAY-80 · GRID RAYCASTER', 8, 13);
     ctx.fillStyle = '#38bdf8';
     ctx.font = '8px "IBM Plex Mono", monospace';
-    ctx.fillText(status, 8, 232);
+    ctx.fillText('WASD / ARROWS · MOVE & TURN', 8, 232);
   }
   raf = requestAnimationFrame(draw);
 
@@ -258,8 +267,8 @@ export function mountFreedoom(mount: HTMLElement): DemoHandle {
     onPad(btn: PadButton) {
       if (btn === 'up' || btn === 'a') stepMove(0.28);
       else if (btn === 'down' || btn === 'b') stepMove(-0.22);
-      else if (btn === 'left') pa -= 0.24;
-      else if (btn === 'right') pa += 0.24;
+      else if (btn === 'left') { pa -= 0.24; dirty = true; }
+      else if (btn === 'right') { pa += 0.24; dirty = true; }
     },
     destroy() { cancelAnimationFrame(raf); mount.innerHTML = ''; },
   };

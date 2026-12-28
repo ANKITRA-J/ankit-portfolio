@@ -1,31 +1,31 @@
 ---
 order: 99
-slot: "SECRET 02"
-title: "DOOM (Freedoom Slot)"
-shortTitle: "Freedoom"
-codename: "FDM-WASM"
+slot: "BONUS 02"
+title: "RAY-80 — 3D Grid Raycaster"
+shortTitle: "RAY-80"
+codename: "RAY-80"
 area: "CPU"
-type: "wasm"
+type: "sim"
 demoId: "freedoom"
-oneLineResult: "Lazy-loaded WASM port hook for Freedoom (BSD-licensed assets)"
-tags: ["Hidden", "WASM", "Freedoom", "BSD License"]
+oneLineResult: "80-ray 320×240 corridor raycaster with live minimap"
+tags: ["Game", "Raycaster", "Canvas", "Zero-Deps"]
 shellColor: "#752626"
 labelAccent: "#edeae3"
 labelInk: "#1f1e1c"
 artVariant: "doom"
-updatedAt: "2026-12-27"
+updatedAt: "2026-12-28"
 hidden: true
-problem: "Provide a lightweight, license-compliant classic FPS showcase using Freedoom (BSD-licensed assets) — loaded strictly on demand so the main portfolio stays fast."
-role: "Lazy-load slot architecture, license compliance notice, and built-in original raycaster demo inside the console screen."
-design: "No multi-MB binaries are preloaded on initial page load. When Freedoom assets are available under /wasm/freedoom/, the slot mounts them on demand; otherwise it launches a built-in original corridor raycaster demo immediately with full keyboard and on-screen controls."
+problem: "Render a first-person corridor scene directly on the 320×240 canvas using distance-shaded raycasting and zero external textures or binaries."
+role: "Grid raycaster, fisheye correction, wall collision, top-down minimap, and keyboard/D-pad controls."
+design: "Casts 80 columns across a 10×8 tile map with cosine fisheye correction, depth-based shading, collision padding, and a live 2D minimap."
 results:
-  - label: "Asset policy"
-    value: "Freedoom BSD (0 MB preloaded)"
-  - label: "Boot fallback"
-    value: "Built-in corridor raycaster"
+  - label: "Renderer"
+    value: "80-ray 2D grid raycaster"
+  - label: "External assets"
+    value: "0 bytes (procedural)"
   - label: "Controls"
-    value: "WASD / Arrows + A/B"
-wouldChange: "Host the compiled PrBoom/Chocolate Doom WASM module and Freedoom WAD on a dedicated static route with COOP/COEP headers isolated from third-party embeds."
+    value: "W/S Move · A/D Turn · Arrows"
+wouldChange: "Upgrade from fixed-step marching to Amanatides–Woo DDA traversal with textured walls."
 ---
 
-License note: **Freedoom** assets are released under a modified BSD license (freedoom.github.io); **DOOM** engine source ports are GPL-2.0. To keep initial page loads lean, zero multi-megabyte WAD binaries are bundled — inserting this cartridge runs an original lightweight corridor raycaster inside the color display.
+80-ray corridor raycaster at 320×240. **W / ↑** forward · **S / ↓** back · **A / D / ← / →** turn.

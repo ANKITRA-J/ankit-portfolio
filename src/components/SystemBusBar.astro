@@ -2,51 +2,47 @@
 // Live System Resource Bus — real CPU / GPU / MEM / BUS telemetry woven into the portfolio
 ---
 
-<section class="sys-bus hw-panel" aria-label="Live browser hardware resources">
+<section class="sys-bus hw-panel" aria-label="Browser runtime diagnostics">
   <div class="bus-top">
     <div class="bus-title">
       <span class="bus-dot" aria-hidden="true"></span>
-      <span class="mono-label">LIVE SYSTEM BUS · HOST TELEMETRY</span>
+      <span class="mono-label">BROWSER RUNTIME · DIAGNOSTICS</span>
     </div>
     <div class="bus-flow mono-data" id="bus-flow">
-      <span data-bus-node="CPU">CPU</span>
+      <span data-bus-node="LOOP">LOOP</span>
       <i>→</i>
-      <span data-bus-node="MEM">SRAM</span>
+      <span data-bus-node="DOM">DOM</span>
       <i>→</i>
-      <span data-bus-node="GPU">GPU</span>
-      <i>→</i>
-      <span data-bus-node="FPGA">FPGA</span>
-      <i>→</i>
-      <span data-bus-node="IO">I/O</span>
+      <span data-bus-node="DECK">DECK</span>
     </div>
   </div>
 
   <div class="bus-grid">
     <div class="bus-card hw-panel-inset">
       <div class="bus-k mono-data">
-        <span>CPU / THREAD</span>
+        <span>FRAME PERIOD</span>
         <strong id="res-cpu-val">-- ms</strong>
       </div>
       <div class="bus-spark" id="res-cpu-spark" aria-hidden="true">
         {Array.from({ length: 14 }).map(() => <span></span>)}
       </div>
-      <span class="bus-sub mono-data" id="res-cpu-sub">rAF delta · main loop</span>
+      <span class="bus-sub mono-data" id="res-cpu-sub">rAF frame interval</span>
     </div>
 
     <div class="bus-card hw-panel-inset">
       <div class="bus-k mono-data">
-        <span>GPU / COMPOSITOR</span>
+        <span>EST. REFRESH</span>
         <strong id="res-gpu-val">-- fps</strong>
       </div>
-      <div class="bus-tiles" id="res-gpu-tiles" aria-hidden="true">
-        {Array.from({ length: 12 }).map(() => <span></span>)}
+      <div class="bus-bar-track" aria-hidden="true">
+        <div class="bus-bar-fill" id="res-fps-bar" style="background:var(--lcd-cyan);width:100%;transform:scaleX(0.5)"></div>
       </div>
       <span class="bus-sub mono-data" id="res-gpu-sub">WebGL / Canvas 2D</span>
     </div>
 
     <div class="bus-card hw-panel-inset">
       <div class="bus-k mono-data">
-        <span>MEM / DOM</span>
+        <span>JS HEAP / DOM</span>
         <strong id="res-mem-val">--</strong>
       </div>
       <div class="bus-bar-track" aria-hidden="true">
@@ -57,13 +53,13 @@
 
     <div class="bus-card hw-panel-inset">
       <div class="bus-k mono-data">
-        <span>BUS / DMA</span>
+        <span>DECK STATE</span>
         <strong id="res-bus-val">IDLE</strong>
       </div>
       <div class="bus-bar-track" aria-hidden="true">
         <div class="bus-bar-fill bus-bar-orange" id="res-bus-bar"></div>
       </div>
-      <span class="bus-sub mono-data" id="res-bus-sub">Scroll + cart stream</span>
+      <span class="bus-sub mono-data" id="res-bus-sub">Cartridge activity</span>
     </div>
   </div>
 </section>
@@ -98,11 +94,6 @@
     border-radius: 50%;
     background: var(--lcd-green);
     box-shadow: 0 0 0 3px rgba(56, 229, 141, 0.22);
-    animation: bus-pulse 1.8s ease-in-out infinite;
-  }
-
-  @keyframes bus-pulse {
-    50% { opacity: 0.45; }
   }
 
   .bus-flow {

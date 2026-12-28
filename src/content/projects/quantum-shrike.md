@@ -39,4 +39,4 @@ results:
 wouldChange: "Compress or stream state deltas instead of two full 512-amplitude serial readbacks, which dominated wall-clock time once SPI tile transfers dropped from 399 ms to 42 ms."
 ---
 
-Inspect the interactive tile-transfer benchmark view inside the console screen, or open the live **Quantum Shrike Studio** (`quantum-shrike.vercel.app`) to connect a Shrike-Fi directly over Web Serial in Chrome or Edge.
+Interactive tile-transfer benchmark on-screen. Connect a Shrike-Fi over Web Serial at **quantum-shrike.vercel.app** (Chrome/Edge).

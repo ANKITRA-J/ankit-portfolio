@@ -26,7 +26,7 @@ results:
     value: "AES-128 encrypt/unlock (PdfSecurityTest)"
   - label: "Checked-in releases"
     value: "APK v1.0.0 & v1.1.0"
-wouldChange: "Move signing credentials strictly to CI environment variables with no fallback literal, refresh the repository documentation for CameraX/iText, and add automatic edge detection."
+wouldChange: "Move signing credentials strictly to CI environment variables and add automatic edge detection."
 ---
 
 Native Android document scanner written in **Kotlin + Jetpack Compose** with multi-page capture, 4-corner perspective crop, five enhancement filters, disk-streamed PDF generation, and **AES-128 encryption** tested via JUnit.

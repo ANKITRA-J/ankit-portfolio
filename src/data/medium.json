@@ -25,7 +25,7 @@
       "tags": [
         "FPGA",
         "ESP32-S3",
-        "CUDA / GPU",
+        "Graphics",
         "Python"
       ],
       "source": "medium-rss"
@@ -39,7 +39,7 @@
       "tags": [
         "FPGA",
         "ESP32-S3",
-        "PQC / Crypto",
+        "Cipher",
         "Python"
       ],
       "source": "medium-rss"
@@ -49,10 +49,10 @@
       "url": "https://medium.com/@ankitoffical24/shrike-scope-a85a4e051f95?source=rss-35921b747a6c------2",
       "date": "2026-10-23",
       "readTime": "8 min read",
-      "snippet": "A oscilloscope made using the Vicharak Shrike-Fi Abstract Shrike-Scope converts a low-voltage electrical signal into a waveform displayed on a laptop. The ESP32-S3 samples its GPIO1 analog input and transmits t…",
+      "snippet": "An oscilloscope built on Vicharak Shrike-Fi: the ESP32-S3 samples GPIO1 analog input and streams timestamped voltage frames to a laptop waveform viewer…",
       "tags": [
         "ESP32-S3",
-        "HFT / Low-Latency",
+        "ADC",
         "Python"
       ],
       "source": "medium-rss"

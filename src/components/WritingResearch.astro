@@ -8,7 +8,7 @@ import { SITE } from '../data/site';
     <div>
       <div class="section-kicker">
         <span class="dot" aria-hidden="true"></span>
-        <span class="mono-label">External Medium Feed + Technical Reports</span>
+        <span class="mono-label">Articles & Technical Reports</span>
       </div>
       <h2 class="section-title" id="writing-heading" data-split-heading>
         Writing & research.
@@ -16,7 +16,7 @@ import { SITE } from '../data/site';
     </div>
     <div class="section-tab-bar" role="tablist" aria-label="Writing category">
       <button type="button" class="sec-tab is-active" role="tab" aria-selected="true" data-writing-tab="blog">
-        Medium / Blog
+        Articles
       </button>
       <button type="button" class="sec-tab" role="tab" aria-selected="false" data-writing-tab="papers">
         Papers & Reports
@@ -38,12 +38,12 @@ import { SITE } from '../data/site';
           <div class="art-tags">
             {art.tags.map((t) => <span class="tag">{t}</span>)}
           </div>
-          <span class="art-link mono-data">Read external article ↗</span>
+          <span class="art-link mono-data">Read on Medium ↗</span>
         </a>
       ))}
     </div>
     <p class="writing-foot mono-data">
-      Synced from <a href={SITE.mediumUrl} target="_blank" rel="noopener noreferrer">medium.com/@ankitoffical24 ↗</a> · Last updated {mediumData.fetchedAt}.
+      Published on <a href={SITE.mediumUrl} target="_blank" rel="noopener noreferrer">medium.com/@ankitoffical24 ↗</a> · {mediumData.fetchedAt}
     </p>
   </div>
 

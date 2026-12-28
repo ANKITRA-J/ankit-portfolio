@@ -42,13 +42,13 @@ const clientProjects = allProjects.map((p) => ({
     <div>
       <div class="section-kicker">
         <span class="dot" aria-hidden="true"></span>
-        <span class="mono-label">Interactive Demo Deck · Real Hardware Captures + Color TFT Sims</span>
+        <span class="mono-label">Hardware Captures & Interactive Views</span>
       </div>
       <h2 class="section-title" id="projects-heading" data-split-heading>
         Insert a cartridge to inspect.
       </h2>
     </div>
-    <span class="section-note">Select above or drag down into slot</span>
+    <span class="section-note">Click or drag into slot</span>
   </div>
 
   <!-- Horizontal Cartridge Shelf PINNED ABOVE deck so info panel NEVER pushes cartridges down -->
@@ -88,7 +88,7 @@ const clientProjects = allProjects.map((p) => ({
           <span class="cart-label-box">
             <span class="cart-meta-row">
               <span class="mono-data">{project.data.slot}</span>
-              <span class="mono-data">{project.data.mediaUrl ? '● REAL' : project.data.area}</span>
+              <span class="mono-data">{project.data.mediaUrl ? '● CAPTURE' : project.data.area}</span>
             </span>
             <span class="cart-thumb-wrap">
               {project.data.posterUrl ? (
@@ -126,7 +126,7 @@ const clientProjects = allProjects.map((p) => ({
             <div class="inserted-tab" id="inserted-tab" hidden>
               <span class="mono-data" id="inserted-tab-label">EMPTY</span>
             </div>
-            <span class="slot-hint mono-data" id="slot-hint">▼ DROP OR TAP CARTRIDGE</span>
+            <span class="slot-hint mono-data" id="slot-hint">▼ INSERT CARTRIDGE</span>
           </div>
         </div>
 
@@ -147,8 +147,8 @@ const clientProjects = allProjects.map((p) => ({
           </div>
 
           <div class="display-mode-row" id="display-mode-row" hidden>
-            <button type="button" class="disp-tab is-on" id="mode-real-btn">▶ Real Capture</button>
-            <button type="button" class="disp-tab" id="mode-sim-btn">◆ Interactive Sim</button>
+            <button type="button" class="disp-tab is-on" id="mode-real-btn">▶ Capture</button>
+            <button type="button" class="disp-tab" id="mode-sim-btn">◆ Interactive</button>
           </div>
 
           <div class="screen-viewport" id="screen-viewport" data-state="idle">
@@ -162,7 +162,7 @@ const clientProjects = allProjects.map((p) => ({
                 <span style="background:#38bdf8"></span>
                 <span style="background:#ff453a"></span>
               </div>
-              <div class="idle-px-blink">▲ PICK CARTRIDGE ABOVE</div>
+              <div class="idle-px-blink">▲ SELECT CARTRIDGE</div>
             </div>
 
             <div class="screen-loading" id="screen-loading" hidden>
@@ -177,7 +177,7 @@ const clientProjects = allProjects.map((p) => ({
 
             <div class="screen-error" id="screen-error" hidden>
               <div class="idle-px-title">READ ERR</div>
-              <p class="idle-px-sub" id="screen-error-msg">Could not boot demo module.</p>
+              <p class="idle-px-sub" id="screen-error-msg">Module failed to load.</p>
               <button type="button" class="screen-inline-btn" id="retry-boot-btn">RETRY</button>
             </div>
 
@@ -224,9 +224,7 @@ const clientProjects = allProjects.map((p) => ({
 
         <div class="console-lower-trim" aria-hidden="true">
           <div class="screw" style="--screw-rot: 22deg"></div>
-          <div class="orange-speaker">
-            <span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
+          <div class="orange-speaker"></div>
           <span class="mono-data unlock-toast" id="unlock-toast"></span>
           <div class="screw" style="--screw-rot: -36deg"></div>
         </div>
@@ -241,7 +239,6 @@ const clientProjects = allProjects.map((p) => ({
             <span class="mono-label" id="spec-slot">{firstProject.data.slot}</span>
             <span class="tag" id="spec-area">{firstProject.data.area}</span>
             <span class="tag" id="spec-type">{firstProject.data.type.toUpperCase()}</span>
-            <span class="placeholder-mark" id="spec-draft-badge" hidden>PREVIEW</span>
           </div>
           <h3 class="spec-title" id="spec-title">{firstProject.data.title}</h3>
           <p class="spec-result" id="spec-result">{firstProject.data.oneLineResult}</p>
@@ -307,11 +304,11 @@ const clientProjects = allProjects.map((p) => ({
 
           <dl class="spec-pane spec-dl" data-spec-pane="notes" hidden>
             <div>
-              <dt class="mono-label">My Role</dt>
+              <dt class="mono-label">Role</dt>
               <dd id="spec-role">{firstProject.data.role}</dd>
             </div>
             <div>
-              <dt class="mono-label">What I Would Change</dt>
+              <dt class="mono-label">Next Revision</dt>
               <dd id="spec-change">{firstProject.data.wouldChange}</dd>
             </div>
           </dl>
@@ -518,13 +515,13 @@ const clientProjects = allProjects.map((p) => ({
 
   .console-bezel { background: #17181c; border-radius: 14px 14px 26px 14px; padding: 10px 12px 11px; border: 2px solid #0b0c0f; }
   .bezel-status-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; color: #c7d0dc; }
-  .led-button { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px; border: 0; background: transparent; color: #c7d0dc; font-size: 0.56rem; cursor: pointer; }
+  .led-button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; min-height: 32px; border: 0; background: transparent; color: #c7d0dc; font-size: 0.62rem; cursor: pointer; }
   .bezel-model { font-size: 0.52rem; letter-spacing: 0.07em; color: #939faf; }
   .bezel-cart-name { font-size: 0.54rem; color: var(--lcd-green); font-weight: 600; }
 
   .display-mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 6px; }
   .disp-tab { padding: 4px 6px; border-radius: 4px; border: 1px solid #323a46; background: #10141a; color: #9fb0c4; font-family: var(--font-mono); font-size: 0.58rem; cursor: pointer; }
-  .disp-tab.is-on { background: var(--orange); border-color: var(--orange); color: #fff; font-weight: 600; }
+  .disp-tab.is-on { background: var(--orange); border-color: var(--orange); color: #1b0c06; font-weight: 700; }
 
   .screen-viewport {
     position: relative; width: 100%; aspect-ratio: 4 / 3; min-height: 224px; background: var(--lcd-bg); color: var(--lcd-ink);
@@ -574,7 +571,7 @@ const clientProjects = allProjects.map((p) => ({
   .deck-center-controls { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .pill-pair { display: flex; gap: 8px; }
   .pill-btn { padding: 4px 10px; border-radius: 99px; border: 1px solid #0e0e10; background: #242429; color: #eef0f3; font-family: var(--font-mono); font-size: 0.54rem; font-weight: 600; transform: rotate(-14deg); cursor: pointer; box-shadow: 0 2px 0 #0a0a0c; }
-  .deck-key-hint { font-size: 0.52rem; color: rgba(255, 244, 236, 0.9); text-align: center; }
+  .deck-key-hint { font-size: 0.6rem; color: var(--hw-muted); font-weight: 600; text-align: center; }
   .ab-group { position: relative; width: 88px; height: 70px; border-radius: 18px; background: rgba(90, 20, 4, 0.24); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.42); }
   .round-btn {
     position: absolute; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #0d0d10;
@@ -594,7 +591,7 @@ const clientProjects = allProjects.map((p) => ({
     background-position: 2px 2px;
   }
   .orange-speaker span { display: none; }
-  .unlock-toast { font-size: 0.56rem; color: #fff; font-weight: 600; }
+  .unlock-toast { font-size: 0.6rem; color: var(--hw-ink); font-weight: 700; }
 
   /* Height-locked Tabbed Project Spec Panel */
   .spec-anchor {
@@ -623,7 +620,7 @@ const clientProjects = allProjects.map((p) => ({
 
   .spec-meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 6px; }
   .spec-title { font-size: clamp(1.22rem, 1.8vw, 1.5rem); margin-bottom: 4px; }
-  .spec-result { font-size: 0.88rem; color: var(--orange); font-weight: 500; }
+  .spec-result { font-size: 0.88rem; color: var(--accent-text); font-weight: 500; }
   .spec-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
   .spec-tabs {
@@ -668,7 +665,7 @@ const clientProjects = allProjects.map((p) => ({
   .spec-tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid var(--seam); }
 
   /* Fullscreen Modal */
-  .screen-modal { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; background: rgba(12, 13, 16, 0.86); padding: 16px; }
+  .screen-modal { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; background: rgba(12, 13, 16, 0.86); padding: 16px; overflow-y: auto; }
   .screen-modal-frame { width: min(96vw, 800px); background: #17181c; border: 2px solid var(--orange); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
   .screen-modal-top { display: flex; justify-content: space-between; align-items: center; color: #efede7; }
   .modal-actions { display: flex; gap: 8px; }
@@ -681,7 +678,7 @@ const clientProjects = allProjects.map((p) => ({
 
   @media (max-width: 1080px) {
     .deck-layout { grid-template-columns: 1fr; }
-    .project-spec { position: static; height: 490px; }
+    .project-spec { position: static; height: auto; }
   }
 
   @media (max-width: 760px) {

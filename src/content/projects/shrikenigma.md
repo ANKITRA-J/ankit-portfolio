@@ -5,7 +5,7 @@ title: "ShrikeEnigma — FPGA Cipher Engine"
 shortTitle: "ShrikeEnigma"
 codename: "ENIG-03"
 area: "FPGA"
-type: "wasm"
+type: "sim"
 demoId: "shrikenigma"
 oneLineResult: "Symmetric hardware Enigma bitstream on SLG47910 + tactile GUI"
 tags: ["Verilog", "FPGA", "ESP32-S3", "Python", "Crypto"]
@@ -22,8 +22,8 @@ design: "Stores the prebuilt FPGA bitstream inside the ESP32-S3 filesystem so th
 results:
   - label: "Known-answer test"
     value: "HELLOWORLD ↔ ILBDAAMTAZ"
-  - label: "Repo HDL weight"
-    value: "94.3 KB Verilog + 43.6 KB C++"
+  - label: "Cipher core"
+    value: "Rotors I–II–III · Reflector B"
   - label: "Bitstream deployment"
     value: "Self-flashed via ESP32-S3 FS"
   - label: "Target silicon"
@@ -31,4 +31,4 @@ results:
 wouldChange: "Add a Verilator-to-WASM build step directly in CI so the exact Verilog rotor core drives the browser cartridge alongside live stepping-carry waveforms."
 ---
 
-Insert this cartridge to test a **live 3-rotor Enigma I simulator** inside the color TFT display (Rotors I–II–III, Reflector B, default key `AAA`). Type letters or use the buttons to verify `HELLOWORLD` → `ILBDAAMTAZ`.
+3-rotor Enigma I simulator (Rotors I–II–III, Reflector B, key `AAA`). Type A–Z or press **A** to verify `HELLOWORLD` → `ILBDAAMTAZ`.

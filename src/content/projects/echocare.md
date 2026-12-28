@@ -16,8 +16,8 @@ repoUrl: "https://github.com/ANKITRA-J/echocare"
 liveUrl: "https://echocare-pi.vercel.app"
 updatedAt: "2026-11-02"
 problem: "Explore a full-stack web application prototype combining memory library management, guided onboarding, voice setup, avatar video generation, and subscription billing in a single React + Supabase workflow."
-role: "Built and wired the frontend routes, Supabase auth and schema migrations, Edge Functions for Stripe checkout/webhooks and Tavus avatar requests, and client-side prototype hooks."
-design: "React 18 + TypeScript + Vite SPA styled with Tailwind CSS, Framer Motion, Recharts, and react-dropzone. Backend relies on Supabase Auth, five SQL migrations, and three Deno Edge Functions (stripe-checkout, stripe-webhook, tavus-avatar), while Algorand wallet/consent NFT flows are mocked client-side."
+role: "Built and wired the frontend routes, Supabase auth and schema migrations, Edge Functions for Stripe checkout/webhooks and Tavus avatar requests, and simulated Algorand wallet hook."
+design: "React 18 + TypeScript + Vite SPA styled with Tailwind CSS, Framer Motion, Recharts, and react-dropzone. Backend relies on Supabase Auth, five SQL migrations, and three Deno Edge Functions (stripe-checkout, stripe-webhook, tavus-avatar), with Algorand wallet/consent NFT flows simulated client-side."
 results:
   - label: "Codebase footprint"
     value: "59 files · TypeScript (271 KB)"
@@ -25,9 +25,9 @@ results:
     value: "3 Supabase Edge Functions + 5 migrations"
   - label: "App routes"
     value: "12 public & protected SPA pages"
-  - label: "Consent wallet status"
-    value: "Simulated client-side mock (useAlgorand)"
-wouldChange: "Move all third-party API credentials strictly into Supabase secrets, replace the simulated Algorand consent hook with real testnet signing, and complete production environment hardening."
+  - label: "Consent wallet"
+    value: "Simulated client-side (useAlgorand)"
+wouldChange: "Replace the simulated Algorand consent hook with testnet signing and complete production hardening."
 ---
 
-Full-stack web prototype deployed at **echocare-pi.vercel.app**. Source includes Supabase auth, memory-library UI, voice/avatar setup pages, and Stripe subscription wiring — with blockchain consent flows intentionally noted as client-side mocks.
+Deployed at **echocare-pi.vercel.app**. Includes Supabase auth, memory library, voice/avatar setup, and Stripe billing; Algorand consent flows are simulated client-side.

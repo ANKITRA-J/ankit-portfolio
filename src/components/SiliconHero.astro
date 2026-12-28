@@ -54,8 +54,8 @@ const TABS: HeroTab[] = [
         pin: 2,
         title: 'Switches & Logic',
         tag: 'Verilog',
-        exp: '94.3 KB Verilog · ShrikeEnigma',
-        note: 'Hardware Enigma rotors & fixed-point particle state machines.',
+        exp: 'Rotors I–III · Reflector B',
+        note: 'Hardware Enigma I engine & fixed-point particle state machines.',
         matchTags: ['Verilog', 'Fixed-Point', 'Crypto'],
         matchAreas: ['FPGA'],
         side: 'left',
@@ -85,11 +85,11 @@ const TABS: HeroTab[] = [
         id: 'fpga-io',
         pin: 4,
         title: 'SPI / Pmod / I/O',
-        tag: '2.5 MHz',
-        exp: 'CRC-8 link checks',
-        note: 'Aligned SPI transfers and dual 64×64×3-bit framebuffers (~29.4 FPS).',
+        tag: '2.5 MHz · CRC-8',
+        exp: 'Board-to-host links',
+        note: 'Aligned SPI tile transfers (SQC-1) & UART/USB telemetry.',
         matchTags: ['CRC-8', 'Web Serial', 'ADC', 'Serial CSV', 'USB Host'],
-        matchAreas: ['SYS', 'FPGA'],
+        matchAreas: ['FPGA'],
         side: 'right',
         slot: 1,
         traceIdx: 3,
@@ -109,11 +109,11 @@ const TABS: HeroTab[] = [
         id: 'cpu-pipe',
         pin: 1,
         title: 'RISC-V / ARM',
-        tag: 'Pipelines',
-        exp: 'Architecture & ISA exploration',
-        note: 'Minimal cores & static recomp study (mini-rv32ima, macIV).',
-        matchTags: ['Binary', 'Rust', 'Verilog'],
-        matchAreas: ['CPU'],
+        tag: 'STUDY',
+        exp: 'ISA & pipeline exploration',
+        note: 'Planned minimal pipelined RV32 core with live waveforms.',
+        matchTags: ['RISC-V', 'Verilog'],
+        matchAreas: [],
         side: 'left',
         slot: 0,
         traceIdx: 0,
@@ -124,7 +124,7 @@ const TABS: HeroTab[] = [
       {
         id: 'cpu-snn',
         pin: 2,
-        title: 'Integer SIMD / SNN',
+        title: 'Fixed-Point SNN',
         tag: 'Q8V16',
         exp: '57/57 bit-exact parity',
         note: '4,800 neurons quantized 528.5 → 208.35 KiB (4.32° MAE).',
@@ -140,12 +140,12 @@ const TABS: HeroTab[] = [
       {
         id: 'cpu-tcm',
         pin: 3,
-        title: 'L1 / SRAM',
+        title: 'Internal SRAM',
         tag: '512 KiB',
         exp: 'Zero-PSRAM execution',
-        note: 'Fits inside ESP32-S3 boot DRAM (280.64 KiB) with ~92 KiB free.',
+        note: '208.35 KiB Q8V16 state; ~92.4 KiB free heap (UART build).',
         matchTags: ['ESP32-S3', 'ADC', 'zlib'],
-        matchAreas: ['SYS', 'AI'],
+        matchAreas: ['AI'],
         side: 'right',
         slot: 0,
         traceIdx: 1,
@@ -156,12 +156,12 @@ const TABS: HeroTab[] = [
       {
         id: 'cpu-dma',
         pin: 4,
-        title: 'USB / DMA I/O',
-        tag: '2×16 KB',
+        title: 'USB / Host I/O',
+        tag: '2×16 KiB',
         exp: 'Embedded host drivers',
-        note: 'Double-buffered USB OUT + COBS/CRC-32 streaming to host apps.',
-        matchTags: ['USB Host', 'ESP32-S3', 'Serial CSV', 'zlib'],
-        matchAreas: ['SYS'],
+        note: 'Double-buffered USB Bulk OUT + COBS/CRC-32 streaming.',
+        matchTags: ['USB Host', 'Serial CSV', 'zlib'],
+        matchAreas: [],
         side: 'right',
         slot: 1,
         traceIdx: 3,
@@ -180,11 +180,11 @@ const TABS: HeroTab[] = [
       {
         id: 'gpu-simt',
         pin: 1,
-        title: 'CUDA / SIMT Cores',
-        tag: 'GPU',
-        exp: 'Parallel compute & FPGA mini-GPU',
-        note: 'CUDA/SIMT study plus PyroCore — a fixed-function FPGA mini-GPU.',
-        matchTags: ['3D Math', 'Framebuffer', 'ASCII', 'OpenCV'],
+        title: 'PyroCore / Mini-GPU',
+        tag: 'FPGA GPU',
+        exp: 'Fixed-function graphics',
+        note: 'Particle ALU & dual 64×64×3-bit FBs. CUDA/SIMT under Exploring.',
+        matchTags: ['3D Math', 'Framebuffer', 'ASCII'],
         matchAreas: ['GPU'],
         side: 'left',
         slot: 0,
@@ -196,9 +196,9 @@ const TABS: HeroTab[] = [
       {
         id: 'gpu-vram',
         pin: 2,
-        title: 'VRAM / Shared L1',
+        title: 'On-Chip Tile Buffer',
         tag: 'Memory',
-        exp: 'Tile & scratchpad locality',
+        exp: 'Scratchpad locality',
         note: 'Minimizing off-chip traffic via fixed-size on-chip tile buffers.',
         matchTags: ['Framebuffer', 'ForgeFPGA', 'CRC-8'],
         matchAreas: ['GPU', 'FPGA'],
@@ -215,7 +215,7 @@ const TABS: HeroTab[] = [
         title: 'Raster / Dual FB',
         tag: 'PyroCore GPU',
         exp: '~29.4 FPS FPGA mini-GPU',
-        note: 'PyroCore acts like a mini-GPU: dual 1,536 B framebuffers & particle ALU.',
+        note: 'Dual 1,536 B framebuffers & fixed-point particle ALU.',
         matchTags: ['Framebuffer', 'ASCII', 'Unicode Braille', '3D Math'],
         matchAreas: ['GPU'],
         side: 'right',
@@ -228,8 +228,8 @@ const TABS: HeroTab[] = [
       {
         id: 'gpu-cool',
         pin: 4,
-        title: 'PCIe / Host Link',
-        tag: '8-Pin / CRC',
+        title: 'Host Link · CRC-8',
+        tag: 'USB / CRC-8',
         exp: 'Board-to-host graphics',
         note: 'CRC-8 per frame with 30 / 18 / 7 / 5 FPS presets over USB.',
         matchTags: ['CRC-8', 'Verilog', 'C++/ImGui', 'OpenGL'],
@@ -252,8 +252,8 @@ const TABS: HeroTab[] = [
       {
         id: 'sw-apps',
         pin: 1,
-        title: 'Mobile & Web Apps',
-        tag: 'iOS / Android',
+        title: 'Android & Web Apps',
+        tag: 'Kotlin / TS',
         exp: 'Kotlin, TypeScript, Web Serial',
         note: 'shrike-print (Android OTG), docscan, radio-app, echocare, BinaryType.',
         matchTags: ['Kotlin', 'Android OTG', 'TypeScript', 'React', 'Web Serial', 'Jetpack Compose', 'CameraX', 'Media3', 'HLS', 'Supabase'],
@@ -289,7 +289,7 @@ const TABS: HeroTab[] = [
         exp: 'Quantization & competitions',
         note: 'FlyWire FP32→INT8 connectome compiler + Kaggle @AnkitRaj4004.',
         matchTags: ['SNN', 'INT8/Q8V16', 'Connectome', 'OpenCV', 'Python'],
-        matchAreas: ['AI'],
+        matchAreas: [],
         side: 'right',
         slot: 0,
         traceIdx: 2,
@@ -300,17 +300,17 @@ const TABS: HeroTab[] = [
       {
         id: 'sw-kern',
         pin: 4,
-        title: 'Kernel / Low-Level',
-        tag: 'C++ / Rust / HFT',
-        exp: 'Firmware, DMA, cache-lines',
-        note: 'ESP32-S3 USB-Host, SPI batching (8.92×), Rust 3D, lock-free study.',
+        title: 'Embedded / Systems',
+        tag: 'C++ / Rust',
+        exp: 'Firmware, USB-Host, SPI',
+        note: 'ESP32-S3 USB-Host, SPI batching (8.92×), Rust 3D rendering.',
         matchTags: ['ESP32-S3', 'Rust', 'USB Host', 'zlib', 'Verilog', 'ADC', 'CRC-8'],
-        matchAreas: ['SYS', 'CPU', 'FPGA'],
+        matchAreas: ['FPGA'],
         side: 'right',
         slot: 1,
         traceIdx: 3,
         accent: '#ff6b2b',
-        linkLabel: 'SW / HFT →',
+        linkLabel: 'Systems →',
         linkHref: '#systems',
       },
     ],
@@ -326,9 +326,9 @@ const TABS: HeroTab[] = [
     </div>
     <div class="hero-top-split">
       <div>
-        <h2 class="hero-heading" data-split-heading>
+        <h1 class="hero-heading" data-split-heading>
           Hardware built down to the kilobyte.
-        </h2>
+        </h1>
         <p class="hero-statement reveal-fade">{SITE.heroStatement}</p>
       </div>
       <div class="hero-cta-col reveal-fade" style="--rd: 80ms">
@@ -475,19 +475,19 @@ const TABS: HeroTab[] = [
             <div class="die-wafer">
               <div class="cpu-floorplan">
                 <button type="button" class="macro-block is-hot" style="grid-area:a; --m-col:#fbbf24" data-die-block="cpu-pipe" data-target="#roadmap">
-                  <span class="macro-short">RV32 / ARM</span><span class="macro-sub">CORES</span>
+                  <span class="macro-short">RV32 / ARM</span><span class="macro-sub">STUDY</span>
                   <span class="die-anchor anchor-l" data-anchor-for="cpu-pipe"></span>
                 </button>
                 <button type="button" class="macro-block" style="grid-area:b; --m-col:#38e58d" data-die-block="cpu-tcm" data-target="shrikefly">
-                  <span class="macro-short">L1 / SRAM</span><span class="macro-sub">512 KiB</span>
+                  <span class="macro-short">SRAM</span><span class="macro-sub">512 KiB</span>
                   <span class="die-anchor anchor-r" data-anchor-for="cpu-tcm"></span>
                 </button>
                 <button type="button" class="macro-block" style="grid-area:c; --m-col:#ff6b2b" data-die-block="cpu-snn" data-target="shrikefly">
-                  <span class="macro-short">INT8 SNN ALU</span><span class="macro-sub">Q8V16</span>
+                  <span class="macro-short">BITSET SNN</span><span class="macro-sub">Q8V16</span>
                   <span class="die-anchor anchor-l" data-anchor-for="cpu-snn"></span>
                 </button>
                 <button type="button" class="macro-block" style="grid-area:d; --m-col:#38bdf8" data-die-block="cpu-dma" data-target="shrike-print">
-                  <span class="macro-short">USB / DMA</span><span class="macro-sub">2×16 KB</span>
+                  <span class="macro-short">USB HOST</span><span class="macro-sub">2×16 KiB</span>
                   <span class="die-anchor anchor-r" data-anchor-for="cpu-dma"></span>
                 </button>
               </div>
@@ -523,11 +523,11 @@ const TABS: HeroTab[] = [
                 <span></span><span></span><span></span><span></span><span></span><span></span>
               </div>
               <button type="button" class="gpu-die-chip macro-block is-hot" style="--m-col:#38bdf8" data-die-block="gpu-simt" data-target="#systems">
-                <strong>CUDA</strong><span>SIMT CORES</span>
+                <strong>PYRO</strong><span>MINI-GPU</span>
                 <span class="die-anchor anchor-l" data-anchor-for="gpu-simt"></span>
               </button>
               <button type="button" class="gpu-vram-btn macro-block" style="--m-col:#fbbf24" data-die-block="gpu-vram" data-target="quantum-shrike">
-                <span>VRAM / L1</span>
+                <span>TILE BUF</span>
                 <span class="die-anchor anchor-l" data-anchor-for="gpu-vram"></span>
               </button>
               <button type="button" class="gpu-rast-btn macro-block" style="--m-col:#38e58d" data-die-block="gpu-rast" data-target="pyrocore">
@@ -535,7 +535,7 @@ const TABS: HeroTab[] = [
                 <span class="die-anchor anchor-r" data-anchor-for="gpu-rast"></span>
               </button>
               <button type="button" class="gpu-pwr-btn macro-block" style="--m-col:#ff6b2b" data-die-block="gpu-cool" data-target="pyrocore">
-                <span>8-PIN</span>
+                <span>HOST</span>
                 <span class="die-anchor anchor-r" data-anchor-for="gpu-cool"></span>
               </button>
             </div>
@@ -588,11 +588,11 @@ const TABS: HeroTab[] = [
           <div class="slayer sw-l4">
             <button type="button" class="sw-slab macro-block" style="--m-col:#ff6b2b" data-die-block="sw-kern" data-target="#systems">
               <div class="spec-sheen" aria-hidden="true"></div>
-              <strong>KERNEL / LOW-LEVEL</strong>
-              <span>ESP32-S3 · DMA · SPI · Rust · HFT</span>
+              <strong>EMBEDDED / SYSTEMS</strong>
+              <span>ESP32-S3 · SPI · USB · Rust</span>
               <span class="die-anchor anchor-r" data-anchor-for="sw-kern"></span>
             </button>
-            <span class="layer-chip-tag mono-data">L4 · KERNEL</span>
+            <span class="layer-chip-tag mono-data">L4 · SYSTEMS</span>
           </div>
           <div class="slayer sw-l3">
             <button type="button" class="sw-slab macro-block" style="--m-col:#38e58d" data-die-block="sw-ai" data-target="#proof">
@@ -642,7 +642,7 @@ const TABS: HeroTab[] = [
   <div class="bucket-drawer hw-panel" id="bucket-drawer" hidden aria-live="polite">
     <div class="bucket-drawer-head">
       <div>
-        <span class="mono-label" id="bd-kicker">CAPABILITY BUCKET</span>
+        <span class="mono-label" id="bd-kicker">PROJECTS</span>
         <h3 id="bd-title">Projects</h3>
       </div>
       <div class="bucket-drawer-actions">

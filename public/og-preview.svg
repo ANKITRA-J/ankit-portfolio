@@ -2,8 +2,8 @@
   <rect width="1200" height="630" fill="#141518"/>
   <rect x="36" y="36" width="1128" height="558" rx="22" fill="#1D1F24" stroke="#30343C" stroke-width="2"/>
   <circle cx="108" cy="176" r="7" fill="#FF5A1F"/>
-  <text x="128" y="182" font-family="monospace" font-size="20" font-weight="600" fill="#8D8C84" letter-spacing="2">SILICON // FPGA // SYSTEMS PORTFOLIO</text>
-  <text x="100" y="276" font-family="system-ui, sans-serif" font-size="76" font-weight="700" fill="#F2F0EA" letter-spacing="-2">Ankit Rajput</text>
+  <text x="128" y="182" font-family="monospace" font-size="20" font-weight="600" fill="#8D8C84" letter-spacing="2">SILICON // FPGA // SYSTEMS</text>
+  <text x="100" y="276" font-family="system-ui, sans-serif" font-size="76" font-weight="700" fill="#F2F0EA" letter-spacing="-2">Ankit Raj</text>
   <text x="100" y="340" font-family="system-ui, sans-serif" font-size="28" fill="#B5B2A8">Low-level systems, FPGA, embedded</text>
   <text x="100" y="380" font-family="system-ui, sans-serif" font-size="28" fill="#B5B2A8">&amp; quantized AI hardware.</text>
   <g font-family="monospace" font-size="18" fill="#F2F0EA">

@@ -29,4 +29,4 @@ results:
 wouldChange: "Wire the detected frames into pyvirtualcam (already listed in requirements.txt) to expose a real virtual webcam device, swap Haar cascades for MediaPipe face detection, and hide the green debug box behind a toggle."
 ---
 
-Compact experimental **Python + OpenCV + PyQt5** prototype inspired by Center Stage — tracks the largest face in real time, smooths crop motion via linear interpolation, and renders a live auto-framed preview window.
+**Python + OpenCV + PyQt5** auto-framing prototype — Haar face tracking, lerped crop motion, and live 640×480 preview.

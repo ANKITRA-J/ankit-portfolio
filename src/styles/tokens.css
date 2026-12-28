@@ -13,6 +13,8 @@
   --orange: #ff5a1f;
   --orange-deep: #c43608;
   --orange-soft: #ff8a5b;
+  --accent-text: #c43608;
+  --green-text: #0f6e3f;
   --screen: #0d141d;
 
   /* Derived light surface tones */
@@ -96,6 +98,8 @@
   --ink: #f2f0ea;
   --ink-muted: #b5b2a8;
   --ink-subtle: #8d8c84;
+  --accent-text: #ff8a5b;
+  --green-text: #38e58d;
   --shadow-color: rgba(0, 0, 0, 0.5);
   --shadow-strong: rgba(0, 0, 0, 0.72);
   --highlight-edge: rgba(255, 255, 255, 0.08);
@@ -120,6 +124,8 @@
     --ink: #f2f0ea;
     --ink-muted: #b5b2a8;
     --ink-subtle: #8d8c84;
+    --accent-text: #ff8a5b;
+    --green-text: #38e58d;
     --shadow-color: rgba(0, 0, 0, 0.5);
     --shadow-strong: rgba(0, 0, 0, 0.72);
     --highlight-edge: rgba(255, 255, 255, 0.08);

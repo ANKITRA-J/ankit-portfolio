@@ -5,7 +5,7 @@ title: "Dancing Crab — Rust 3D Terminal Renderer"
 shortTitle: "Dancing Crab"
 codename: "CRAB-RS"
 area: "GPU"
-type: "wasm"
+type: "sim"
 demoId: "dancing-crab"
 mediaUrl: "/media/crab-demo.webp"
 posterUrl: "/media/crab-demo.webp"
@@ -26,11 +26,11 @@ results:
     value: "21 × 10 cells (resizable)"
   - label: "Sub-pixel density (Smooth)"
     value: "2×4 dots per cell (Braille)"
-  - label: "Language footprint"
-    value: "46.8 KB pure Rust"
+  - label: "Dependencies"
+    value: "Zero graphics crates (pure Rust)"
   - label: "Display modes"
     value: "ASCII / Smooth Braille"
-wouldChange: "Compile the original Rust crate to wasm32-unknown-unknown with a thin canvas bridge so the exact Rust binary runs inside this console instead of the JS port."
+wouldChange: "Compile the Rust crate directly to wasm32-unknown-unknown with a canvas bridge."
 ---
 
-Insert this cartridge to run a **live port of the ASCII / Braille crab renderer** right inside the color TFT display! Press **M** (or button **B**) to toggle ASCII ↔ Braille, and **Space / A** to pause or resume.
+2D SDF ASCII / Braille crab renderer in the 320×240 display. **M / B** toggle mode · **Space / A** pause.

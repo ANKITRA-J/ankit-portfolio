@@ -15,7 +15,7 @@ function level(count: number): number {
     <div>
       <div class="section-kicker">
         <span class="dot" aria-hidden="true"></span>
-        <span class="mono-label">GitHub · @{github.username} · Updated {github.fetchedAt}</span>
+        <span class="mono-label">GitHub · @{github.username} · {github.fetchedAt}</span>
       </div>
       <h2 class="section-title" id="github-heading" data-split-heading>
         GitHub activity.
@@ -32,7 +32,7 @@ function level(count: number): number {
       <span class="mono-label">
         {github.calendarSource === 'graphql'
           ? `${github.calendar.total} contributions (last year)`
-          : `${github.calendar.total} recent commits across original repositories`}
+          : `${github.calendar.total} commits · original repos`}
       </span>
       <div class="gh-legend mono-data" aria-hidden="true">
         <span>Less</span>
@@ -59,12 +59,6 @@ function level(count: number): number {
         ))}
       </div>
     </div>
-
-    {github.calendarSource !== 'graphql' && (
-      <p class="gh-note mono-data">
-        Showing recent commit activity across original repositories.
-      </p>
-    )}
   </div>
 
   <!-- Languages bar + pinned repos + recent commits -->
@@ -87,10 +81,10 @@ function level(count: number): number {
               <strong>{repo.name}</strong>
               <span class="tag">{repo.language}</span>
             </div>
-            <p>{repo.description || 'Open-source repository on GitHub.'}</p>
+            {repo.description && <p>{repo.description}</p>}
             <div class="pinned-foot mono-data">
               <span>★ {repo.stars}</span>
-              <span>updated {repo.pushedAt}</span>
+              <span>{repo.pushedAt}</span>
             </div>
           </a>
         ))}
@@ -105,7 +99,7 @@ function level(count: number): number {
     <div class="gh-right-stack">
       <div class="gh-card hw-panel reveal-fade">
         <div class="gh-sub-head">
-          <span class="mono-label">Language Share</span>
+          <span class="mono-label">Language Share (bytes, excl. HTML/CSS)</span>
         </div>
         <div class="lang-bar" aria-hidden="true">
           {github.topLanguages.map((l, idx) => (

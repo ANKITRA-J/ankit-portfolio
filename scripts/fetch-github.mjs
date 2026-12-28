@@ -93,13 +93,17 @@ async function main() {
         const list = await ghFetch(
           `https://api.github.com/repos/${USER}/${repo.name}/commits?per_page=5`
         );
-        return list.map((c) => ({
-          repo: repo.name,
-          sha: c.sha.slice(0, 7),
-          date: c.commit.author.date.slice(0, 10),
-          message: c.commit.message.split('\n')[0].slice(0, 88),
-          url: c.html_url,
-        }));
+        return list.map((c) => {
+          const firstLine = c.commit.message.split('\n')[0].trim();
+          return {
+            repo: repo.name,
+            sha: c.sha.slice(0, 7),
+            date: c.commit.author.date.slice(0, 10),
+            iso: c.commit.author.date,
+            message: firstLine.length > 88 ? firstLine.slice(0, 85).replace(/\s+\S*$/, '') + '…' : firstLine,
+            url: c.html_url,
+          };
+        });
       } catch {
         return [];
       }
@@ -108,8 +112,9 @@ async function main() {
 
   const recentCommits = commitBuckets
     .flat()
-    .sort((a, b) => (a.date < b.date ? 1 : -1))
-    .slice(0, 14);
+    .sort((a, b) => (a.iso < b.iso ? 1 : -1))
+    .slice(0, 14)
+    .map(({ iso, ...rest }) => rest);
 
   // Language byte summary across tracked non-HTML repos (strip HTML bytes too)
   const langBytes = {};
@@ -174,8 +179,8 @@ async function main() {
   const payload = {
     fetchedAt: new Date().toISOString().slice(0, 10),
     username: profile.login,
-    name: profile.name || USER,
-    location: profile.location || '',
+    name: 'Ankit Raj',
+    location: (profile.location || '').trim(),
     profileUrl: profile.html_url,
     publicRepos: profile.public_repos,
     originalRepos: trackedRepos.length,

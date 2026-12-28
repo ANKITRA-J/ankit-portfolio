@@ -11,7 +11,7 @@ const hackItems = competitions.filter((c) => c.kind === 'hackathon' && !c.placeh
     <div>
       <div class="section-kicker">
         <span class="dot" aria-hidden="true"></span>
-        <span class="mono-label">Competitions · Kaggle @{SITE.kaggleHandle} & Hackathons</span>
+        <span class="mono-label">Kaggle @{SITE.kaggleHandle} & Hackathons</span>
       </div>
       <h2 class="section-title" id="proof-heading" data-split-heading>
         Kaggle & hackathons.
@@ -31,7 +31,7 @@ const hackItems = competitions.filter((c) => c.kind === 'hackathon' && !c.placeh
   <div class="proof-pane" data-proof-pane="kaggle">
     <div class="comp-grid" id="kaggle-grid">
       {kaggleItems.length === 0 ? (
-        <p class="mono-data comp-empty">No Kaggle entries published yet.</p>
+        <p class="mono-data comp-empty">No entries yet.</p>
       ) : kaggleItems.map((item) => (
         <div class="hw-panel comp-card reveal-fade">
           <div class="comp-top">
@@ -57,7 +57,7 @@ const hackItems = competitions.filter((c) => c.kind === 'hackathon' && !c.placeh
   <div class="proof-pane" data-proof-pane="hackathon" hidden>
     <div class="comp-grid" id="hack-grid">
       {hackItems.length === 0 ? (
-        <p class="mono-data comp-empty">No hackathon entries published yet.</p>
+        <p class="mono-data comp-empty">No entries yet.</p>
       ) : hackItems.map((item) => (
         <div class="hw-panel comp-card">
           <div class="comp-top">

@@ -191,10 +191,10 @@ function initSystemBus() {
   const cpuSpark = Array.from(document.querySelectorAll<HTMLElement>('#res-cpu-spark span'));
   const gpuVal = document.getElementById('res-gpu-val');
   const gpuSub = document.getElementById('res-gpu-sub');
-  const gpuTiles = Array.from(document.querySelectorAll<HTMLElement>('#res-gpu-tiles span'));
   const memVal = document.getElementById('res-mem-val');
   const memBar = document.getElementById('res-mem-bar');
   const memSub = document.getElementById('res-mem-sub');
+  const fpsBar = document.getElementById('res-fps-bar');
   const busVal = document.getElementById('res-bus-val');
   const busBar = document.getElementById('res-bus-bar');
   const busNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-bus-node]'));
@@ -208,6 +208,7 @@ function initSystemBus() {
         const rawName = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : 'WebGL Active';
         const inner = rawName.match(/ANGLE Renderer:\s*([^,)]+)/i)?.[1] || rawName.replace(/ANGLE \(|\)/g, '');
         gpuSub.textContent = inner.split(',')[0].trim().slice(0, 26) || 'WebGL Compositor';
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
       } else {
         gpuSub.textContent = 'CSS3D + Canvas 2D';
       }
@@ -224,22 +225,24 @@ function initSystemBus() {
   }, { passive: true });
 
   const history = new Array(cpuSpark.length).fill(16.7);
-  let prev = performance.now(), sum = 0, count = 0, lastPaint = prev, tilePhase = 0;
+  let prev = performance.now(), sum = 0, count = 0, lastPaint = prev, raf = 0;
 
   function sample(now: number) {
+    if (document.hidden) { raf = 0; return; }
     const dt = now - prev;
     prev = now;
     if (dt > 0 && dt < 200) { sum += dt; count++; }
     scrollVel *= 0.94;
 
-    if (now - lastPaint > 380 && count > 0) {
+    if (now - lastPaint > 420 && count > 0) {
       const avg = sum / count;
       const fps = Math.min(240, Math.round(1000 / avg));
       if (msEl) msEl.textContent = avg.toFixed(1);
       if (fpsEl) fpsEl.textContent = String(fps);
       if (cpuVal) cpuVal.textContent = `${avg.toFixed(1)} ms`;
-      if (cpuSub) cpuSub.textContent = `${navigator.hardwareConcurrency || '?'} cores · rAF loop`;
+      if (cpuSub) cpuSub.textContent = `${navigator.hardwareConcurrency || '—'} threads`;
       if (gpuVal) gpuVal.textContent = `${fps} fps`;
+      if (fpsBar) fpsBar.style.transform = `scaleX(${Math.max(0.08, Math.min(1, fps / 120)).toFixed(2)})`;
 
       history.shift();
       history.push(avg);
@@ -249,34 +252,43 @@ function initSystemBus() {
         bar.style.background = history[i] > 28 ? '#fbbf24' : '#38e58d';
       });
 
-      tilePhase = (tilePhase + 1) % 6;
-      gpuTiles.forEach((tile, i) => tile.classList.toggle('on', ((i + tilePhase) % 3) !== 0));
-
       const perfMem = (performance as unknown as { memory?: { usedJSHeapSize: number; jsHeapSizeLimit: number } }).memory;
       if (perfMem && memVal && memBar && memSub) {
         const mb = perfMem.usedJSHeapSize / (1024 * 1024);
         memVal.textContent = `${mb.toFixed(1)} MB`;
         memBar.style.transform = `scaleX(${Math.min(1, perfMem.usedJSHeapSize / Math.max(1, perfMem.jsHeapSizeLimit * 0.2)).toFixed(2)})`;
-        memSub.textContent = 'Live JS heap';
+        memSub.textContent = 'JS heap';
       } else if (memVal && memBar && memSub) {
         const nodes = document.querySelectorAll('*').length;
         memVal.textContent = `${nodes} DOM`;
         memBar.style.transform = `scaleX(${Math.min(1, nodes / 1800).toFixed(2)})`;
-        memSub.textContent = 'Live DOM nodes';
+        memSub.textContent = 'DOM nodes';
       }
 
       const busAmt = Math.max(busDmaLevel, scrollVel);
-      if (busVal) busVal.textContent = busDmaState !== 'IDLE' ? busDmaState : scrollVel > 0.1 ? 'SCROLL IO' : 'IDLE';
+      if (busVal) busVal.textContent = busDmaState !== 'IDLE' ? busDmaState : scrollVel > 0.1 ? 'ACTIVE' : 'IDLE';
       if (busBar) busBar.style.transform = `scaleX(${Math.max(0.08, Math.min(1, busAmt)).toFixed(2)})`;
 
-      const litIdx = busDmaState !== 'IDLE' ? 3 : scrollVel > 0.1 ? 2 : tilePhase % busNodes.length;
+      const litIdx = busDmaState !== 'IDLE' ? 2 : scrollVel > 0.1 ? 1 : 0;
       busNodes.forEach((n, i) => n.classList.toggle('is-lit', i === litIdx));
 
       sum = 0; count = 0; lastPaint = now;
     }
-    requestAnimationFrame(sample);
+    raf = requestAnimationFrame(sample);
   }
-  requestAnimationFrame(sample);
+  if (!reducedMotion()) {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !raf) { prev = performance.now(); raf = requestAnimationFrame(sample); }
+    });
+    raf = requestAnimationFrame(sample);
+  } else {
+    const nodes = document.querySelectorAll('*').length;
+    if (memVal) memVal.textContent = `${nodes} DOM`;
+    if (memBar) memBar.style.transform = `scaleX(${Math.min(1, nodes / 1800).toFixed(2)})`;
+    if (cpuVal) cpuVal.textContent = 'STATIC';
+    if (gpuVal) gpuVal.textContent = 'STATIC';
+    busNodes.forEach((n, i) => n.classList.toggle('is-lit', i === 0));
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -748,10 +760,10 @@ function initSystemsViz() {
       const m = btn.dataset.batchMode;
       batchBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
       if (m === 'batched') {
-        setT('bs-ms', '45.34 ms'); setT('bs-tiles', '3 tiles'); setT('bs-kib', '12 KiB'); setT('bs-gain', '8.92×');
+        setT('bs-ms', '45.34 ms'); setT('bs-tiles', '3 swaps'); setT('bs-kib', '12 KiB'); setT('bs-gain', '8.92×');
         cells.forEach((c, i) => { c.className = `bt-cell ${i < 3 ? 'is-active' : 'is-saved'}`; });
       } else {
-        setT('bs-ms', '404.27 ms'); setT('bs-tiles', '19 tiles'); setT('bs-kib', '76 KiB'); setT('bs-gain', '1.00×');
+        setT('bs-ms', '404.27 ms'); setT('bs-tiles', '19 swaps'); setT('bs-kib', '76 KiB'); setT('bs-gain', '1.00×');
         cells.forEach((c) => { c.className = 'bt-cell is-unbatched'; });
       }
       playClick();
@@ -766,11 +778,11 @@ function initSystemsViz() {
       layoutBtns.forEach((b) => b.classList.toggle('is-on', b === btn));
       if (m === 'soa') {
         slots.forEach((s, i) => { s.textContent = `px[${i}]`; s.className = 'cl-slot is-hot'; });
-        setT('cl-note', 'SoA packs 8 contiguous hot price/signal fields per 64 B line (zero cold-field waste).');
+        setT('cl-note', 'SoA packs 8 contiguous 8 B price fields per 64 B line.');
       } else {
-        const aos = ['px[0]', 'pad', 'meta', 'id', 'px[1]', 'pad', 'meta', 'id'];
+        const aos = ['px[0]', 'qty[0]', 'meta', 'id', 'px[1]', 'qty[1]', 'meta', 'id'];
         slots.forEach((s, i) => { s.textContent = aos[i]; s.className = `cl-slot ${i % 4 === 0 ? 'is-hot' : 'is-cold'}`; });
-        setT('cl-note', 'AoS interleaves cold metadata into the same 64 B line, pulling 4× fewer hot fields per fetch.');
+        setT('cl-note', 'AoS mixes cold metadata into the 64 B line, pulling 2 hot fields instead of 8.');
       }
       playClick();
     });
@@ -825,7 +837,7 @@ function initTabsAndCustomContent() {
           const p = document.createElement('p'); p.textContent = w.summary;
           const tg = document.createElement('div'); tg.className = 'art-tags';
           (w.tags || []).forEach((t) => { const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; tg.appendChild(s); });
-          const ln = document.createElement('span'); ln.className = 'art-link mono-data'; ln.textContent = 'Read external article ↗';
+          const ln = document.createElement('span'); ln.className = 'art-link mono-data'; ln.textContent = 'Read on Medium ↗';
           a.append(m, h, p, tg, ln); blogGrid.prepend(a);
         }
       });
@@ -1215,23 +1227,59 @@ function initCartridgeSystem() {
       case 'shrike-scope': activeDemo = demos.mountShrikeScope(runtimeEl); break;
       case 'shrike-print': activeDemo = demos.mountShrikePrint(runtimeEl); break;
       case 'dancing-crab': activeDemo = demos.mountDancingCrab(runtimeEl); break;
-      default:
-        runtimeEl.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:18px;text-align:center;font-family:'IBM Plex Mono',monospace;color:#f4f7fb;font-size:11px;gap:8px;background:radial-gradient(circle at 50% 40%,#172434,#0b1119 72%);"><div><strong style="color:#ff6b2b;display:block;font-size:14px;margin-bottom:6px;letter-spacing:0.06em;">${p.codename}</strong><div style="color:#cbd5e1;font-size:10px;line-height:1.45;margin-bottom:10px;">${p.oneLineResult}</div>${p.liveUrl ? `<a href="${p.liveUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:5px 11px;border:1.5px solid #38bdf8;color:#38bdf8;text-decoration:none;border-radius:4px;font-size:10px;">Open Live Site ↗</a>` : p.repoUrl ? `<a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:5px 11px;border:1.5px solid #38e58d;color:#38e58d;text-decoration:none;border-radius:4px;font-size:10px;">Open Source ↗</a>` : ''}</div></div>`;
+      default: {
+        runtimeEl.innerHTML = '';
+        const box = document.createElement('div');
+        box.style.cssText = 'height:100%;display:grid;place-items:center;padding:18px;text-align:center;font-family:"IBM Plex Mono",monospace;color:#f4f7fb;font-size:11px;gap:8px;background:radial-gradient(circle at 50% 40%,#172434,#0b1119 72%);';
+        const inner = document.createElement('div');
+        const cn = document.createElement('strong');
+        cn.style.cssText = 'color:#ff6b2b;display:block;font-size:14px;margin-bottom:6px;letter-spacing:0.06em;';
+        cn.textContent = p.codename;
+        const res = document.createElement('div');
+        res.style.cssText = 'color:#cbd5e1;font-size:10px;line-height:1.45;margin-bottom:10px;';
+        res.textContent = p.oneLineResult;
+        inner.append(cn, res);
+        const safeUrl = (u: string | null) => u && /^(https?:\/\/|\/)/i.test(u) ? u : '';
+        const linkUrl = safeUrl(p.liveUrl) || safeUrl(p.repoUrl);
+        if (linkUrl) {
+          const a = document.createElement('a');
+          a.href = linkUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          const isLive = Boolean(safeUrl(p.liveUrl));
+          a.style.cssText = `display:inline-block;padding:5px 11px;border:1.5px solid ${isLive ? '#38bdf8' : '#38e58d'};color:${isLive ? '#38bdf8' : '#38e58d'};text-decoration:none;border-radius:4px;font-size:10px;`;
+          a.textContent = isLive ? 'Live site ↗' : 'Source ↗';
+          inner.appendChild(a);
+        }
+        box.appendChild(inner);
+        runtimeEl.appendChild(box);
+      }
     }
   }
 
   function showRealMedia(p: ProjectMeta) {
     if (!mediaEl || !runtimeEl || !errEl || !p.mediaUrl) return;
+    if (!/^(https?:\/\/|\/)/i.test(p.mediaUrl)) return;
     if (activeDemo) { try { activeDemo.destroy(); } catch {} activeDemo = null; }
     runtimeEl.hidden = true;
     errEl.hidden = true;
     mediaEl.hidden = false;
-    busDmaState = 'VIDEO IO'; busDmaLevel = 0.56;
+    busDmaState = 'MEDIA'; busDmaLevel = 0.56;
 
     const isVideo = p.mediaIsVideo || /\.(mp4|webm|mov)(\?|$)/i.test(p.mediaUrl);
-    mediaEl.innerHTML = isVideo
-      ? `<video src="${p.mediaUrl}" ${p.posterUrl ? `poster="${p.posterUrl}"` : ''} autoplay loop muted playsinline controls></video>`
-      : `<img src="${p.mediaUrl}" alt="${p.mediaCaption || p.title}" />`;
+    mediaEl.innerHTML = '';
+    if (isVideo) {
+      const vid = document.createElement('video');
+      vid.src = p.mediaUrl;
+      if (p.posterUrl && /^(https?:\/\/|\/)/i.test(p.posterUrl)) vid.poster = p.posterUrl;
+      vid.autoplay = true; vid.loop = true; vid.muted = true; vid.playsInline = true; vid.controls = true;
+      mediaEl.appendChild(vid);
+    } else {
+      const img = document.createElement('img');
+      img.src = p.mediaUrl;
+      img.alt = p.mediaCaption || p.title;
+      mediaEl.appendChild(img);
+    }
     if (p.mediaCaption) {
       const cap = document.createElement('div');
       cap.className = 'screen-media-caption';
@@ -1280,6 +1328,7 @@ function initCartridgeSystem() {
     const slotRect = slotLip.getBoundingClientRect();
     const srcRect = sourceBtn.getBoundingClientRect();
     const ghost = sourceBtn.cloneNode(true) as HTMLElement;
+    ghost.setAttribute('aria-hidden', 'true');
     const targetLeft = slotRect.left + (slotRect.width - srcRect.width * 0.9) / 2;
     const startTop = slotRect.top - srcRect.height * 0.72;
     ghost.style.cssText = `position:fixed;left:${targetLeft}px;top:${startTop}px;width:${srcRect.width * 0.9}px;height:${srcRect.height * 0.9}px;pointer-events:none;z-index:70;margin:0;transform-origin:center bottom;--cart-color:${sourceBtn.style.getPropertyValue('--cart-color')};--cart-ink:${sourceBtn.style.getPropertyValue('--cart-ink')};box-shadow:0 22px 44px rgba(0,0,0,0.5);`;
@@ -1336,8 +1385,8 @@ function initCartridgeSystem() {
       if (btnFullscreen) btnFullscreen.disabled = false;
       if (specInsertBtn) specInsertBtn.textContent = 'Eject Cartridge ⏏';
       playCartridgeClick();
-      if (loadingEl) { loadingEl.hidden = false; if (loadTitle) loadTitle.textContent = `DMA ${p.codename}...`; }
-      const delay = reducedMotion() ? 40 : 480;
+      if (loadingEl) { loadingEl.hidden = false; if (loadTitle) loadTitle.textContent = `LOADING ${p.codename}...`; }
+      const delay = reducedMotion() ? 20 : 180;
       bootTimer = window.setTimeout(() => finishBoot(p), delay);
     });
   }
@@ -1464,6 +1513,14 @@ function initCartridgeSystem() {
   const secretBanner = document.getElementById('secret-banner');
   const secretBannerMsg = document.getElementById('secret-banner-msg');
 
+  let toastClearTimer: number | null = null;
+  function flashToast(txt: string, ms = 2400) {
+    if (!toastEl) return;
+    toastEl.textContent = txt;
+    if (toastClearTimer) clearTimeout(toastClearTimer);
+    toastClearTimer = window.setTimeout(() => { if (toastEl) toastEl.textContent = ''; }, ms);
+  }
+
   function unlockSecrets() {
     if (secretsUnlocked) {
       if (secretBanner) secretBanner.hidden = false;
@@ -1472,24 +1529,23 @@ function initCartridgeSystem() {
     secretsUnlocked = true;
     cartBtns.forEach((b) => { if (b.dataset.cartHidden === 'true') b.hidden = false; });
     const note = document.getElementById('secret-status-note');
-    if (note) note.textContent = ' · 2 HIDDEN CARTRIDGES UNLOCKED';
-    if (toastEl) toastEl.textContent = 'SECRET UNLOCKED!';
+    if (note) note.textContent = ' · +2 BONUS';
+    flashToast('UNLOCKED', 2600);
     if (secretBanner && secretBannerMsg) {
-      secretBannerMsg.textContent = 'STACK-16 & Freedoom are now on the cartridge shelf!';
+      secretBannerMsg.textContent = 'STACK-16 (block puzzle) and RAY-80 (3D raycaster) added.';
       secretBanner.hidden = false;
     }
     playUnlock();
-    cartBtns.find((b) => b.dataset.cartHidden === 'true')?.scrollIntoView({ behavior: 'smooth', inline: 'end', block: 'nearest' });
   }
 
   document.getElementById('play-stack16-btn')?.addEventListener('click', () => {
     if (secretBanner) secretBanner.hidden = true;
-    document.getElementById('projects')?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' });
     insertCartridge('stack16');
   });
   document.getElementById('play-freedoom-btn')?.addEventListener('click', () => {
     if (secretBanner) secretBanner.hidden = true;
-    document.getElementById('projects')?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth' });
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' });
     insertCartridge('freedoom');
   });
   document.getElementById('close-secret-banner')?.addEventListener('click', () => {
@@ -1500,7 +1556,7 @@ function initCartridgeSystem() {
     ledTaps++;
     if (ledTimer) clearTimeout(ledTimer);
     ledTimer = window.setTimeout(() => { ledTaps = 0; }, 3000);
-    if (toastEl && !secretsUnlocked) toastEl.textContent = `${ledTaps}/7 TAPS`;
+    if (!secretsUnlocked && ledTaps >= 4 && ledTaps < 7) flashToast(`${ledTaps}/7`, 1400);
     if (ledTaps >= 7) {
       unlockSecrets();
       ledTaps = 0;
@@ -1521,18 +1577,28 @@ function initCartridgeSystem() {
       return;
     }
     if (insertedId === 'shrikenigma' && activeDemo?.onKey && /^[a-zA-Z]$/.test(e.key)) { activeDemo.onKey(e.key); return; }
-    if (activeDemo?.onKey && (e.key === 'm' || e.key === 'M' || e.key === 'Backspace')) activeDemo.onKey(e.key);
+    if (activeDemo?.onKey && (e.key === 'm' || e.key === 'M' || e.key === 'Backspace')) { activeDemo.onKey(e.key); return; }
+    if (e.key === ' ' && insertedId && activeDisplayMode === 'sim') {
+      e.preventDefault();
+      if (activeDemo?.onKey && insertedId === 'dancing-crab') { activeDemo.onKey(' '); return; }
+      const targetPad: PadButton = insertedId === 'pyrocore' ? 'a' : 'b';
+      document.querySelectorAll(`[data-pad="${targetPad}"]`).forEach((b) => b.classList.add('is-pressed'));
+      triggerPad(targetPad);
+      return;
+    }
 
     const pad = KEY_TO_PAD[e.key];
     if (pad) {
       document.querySelectorAll(`[data-pad="${pad}"]`).forEach((b) => b.classList.add('is-pressed'));
-      if (insertedId && (e.key.startsWith('Arrow') || e.key === ' ')) e.preventDefault();
+      if (insertedId && e.key.startsWith('Arrow')) e.preventDefault();
       if (insertedId && activeDisplayMode === 'sim') activeDemo?.onPad(pad);
     }
-    if (e.key === ' ' && insertedId && activeDisplayMode === 'sim') { e.preventDefault(); activeDemo?.onPad('b'); }
   });
 
   window.addEventListener('keyup', (e) => {
+    if (e.key === ' ') {
+      document.querySelectorAll('[data-pad="a"], [data-pad="b"]').forEach((b) => b.classList.remove('is-pressed'));
+    }
     const pad = KEY_TO_PAD[e.key];
     if (pad) document.querySelectorAll(`[data-pad="${pad}"]`).forEach((b) => b.classList.remove('is-pressed'));
   });

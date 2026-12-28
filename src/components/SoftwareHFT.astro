@@ -9,13 +9,13 @@
     <div>
       <div class="section-kicker">
         <span class="dot" aria-hidden="true"></span>
-        <span class="mono-label">Low-Latency Software · C++ · Rust · Memory Hierarchy</span>
+        <span class="mono-label">Low-Latency Systems · C++ · Rust · Memory Hierarchy</span>
       </div>
       <h2 class="section-title" id="systems-heading" data-split-heading>
         Software built like hardware.
       </h2>
     </div>
-    <span class="section-note">Measured benchmarks & memory layout models</span>
+    <span class="section-note">Benchmarks & memory layout</span>
   </div>
 
   <div class="sys-grid">
@@ -23,7 +23,7 @@
     <div class="hw-panel sys-viz-card reveal-fade">
       <div class="viz-head">
         <div>
-          <span class="mono-label">SQC-1 Measured Transfer Batching</span>
+          <span class="mono-label">SQC-1 Transfer Batching · GHZ-10</span>
           <h3 class="viz-title">Cut round-trips before chasing GHz.</h3>
         </div>
         <div class="viz-toggle" role="group" aria-label="Batching mode">
@@ -34,9 +34,9 @@
 
       <div class="batch-stats mono-data">
         <div><span class="mono-label">Board Median</span><strong id="bs-ms">45.34 ms</strong></div>
-        <div><span class="mono-label">Tile Swaps</span><strong id="bs-tiles">3 tiles</strong></div>
+        <div><span class="mono-label">Tile Swaps</span><strong id="bs-tiles">3 swaps</strong></div>
         <div><span class="mono-label">SPI Payload</span><strong id="bs-kib">12 KiB</strong></div>
-        <div><span class="mono-label">Speedup</span><strong id="bs-gain" style="color:var(--lcd-green)">8.92×</strong></div>
+        <div><span class="mono-label">Speedup</span><strong id="bs-gain" style="color:var(--green-text)">8.92×</strong></div>
       </div>
 
       <div class="batch-track hw-panel-inset" id="batch-track" aria-label="Tile transfer packets">
@@ -45,19 +45,19 @@
         ))}
       </div>
       <p class="viz-note mono-data" id="bs-note">
-        Same 66,560 FPGA compute cycles — byte-exact vs ESP32 Q2.14 reference.
+        66,560 cycles @ 20 MHz (3.33 ms compute) · 1.81× e2e wall (797.63 → 440.09 ms) · cross10: 1.53×.
       </p>
 
       <div class="cache-divider"></div>
 
       <div class="viz-head">
         <div>
-          <span class="mono-label">Conceptual Model · 64-Byte Cache Line</span>
+          <span class="mono-label">64-Byte Cache Line Layout (8 B fields)</span>
           <h4 class="viz-sub">Data-oriented memory layout</h4>
         </div>
         <div class="viz-toggle" role="group" aria-label="Memory layout mode">
-          <button type="button" class="viz-btn is-on" data-layout-mode="soa">SoA (Hot)</button>
-          <button type="button" class="viz-btn" data-layout-mode="aos">AoS (Cold)</button>
+          <button type="button" class="viz-btn is-on" data-layout-mode="soa">SoA (8/8 hot)</button>
+          <button type="button" class="viz-btn" data-layout-mode="aos">AoS (2/8 hot)</button>
         </div>
       </div>
 
@@ -85,21 +85,21 @@
         </article>
         <article class="hw-panel-inset proof-card reveal-fade">
           <div class="pc-head"><strong>Native Host Tooling</strong><span class="tag">1.35 MB</span></div>
-          <p>Replaced a heavy Python/Ursina prototype with a <strong>1.35 MB</strong> native C++/OpenGL/ImGui Control Center receiving framed <strong>COBS + CRC-32</strong> USB streams.</p>
+          <p>1.35 MB native C++/OpenGL/ImGui Control Center replacing Python/Ursina, fed by <strong>COBS + CRC-32</strong> USB streams.</p>
         </article>
         <article class="hw-panel-inset proof-card reveal-fade">
-          <div class="pc-head"><strong>Double-Buffered Streaming</strong><span class="tag">2×16 KB</span></div>
-          <p>Shrike-Print uses largest-first allocation, <strong>2×16 KB</strong> USB OUT ping-pong buffers, and <strong>8 KB</strong> non-blocking zlib inflate to avoid stalling on constrained RAM.</p>
+          <div class="pc-head"><strong>Double-Buffered Streaming</strong><span class="tag">2×16 KiB</span></div>
+          <p>Shrike-Print uses largest-first allocation, <strong>2×16 KiB</strong> USB OUT ping-pong buffers, and <strong>8 KiB</strong> non-blocking zlib inflate chunks.</p>
         </article>
         <article class="hw-panel-inset proof-card reveal-fade">
           <div class="pc-head"><strong>Zero-GPU Rust Renderer</strong><span class="tag">Rust</span></div>
-          <p>Dancing Crab implements real-time 3D shading and 2×4 Unicode Braille sub-pixel packing in <strong>46.8 KB</strong> pure Rust with zero graphics dependencies.</p>
+          <p>Dancing Crab renders 3D shading and 2×4 Unicode Braille sub-pixel packing in pure Rust with zero graphics dependencies.</p>
         </article>
       </div>
 
       <div class="hw-panel stack-card reveal-fade">
         <div class="stack-row">
-          <span class="mono-label">Shipped in Repos</span>
+          <span class="mono-label">Shipped</span>
           <div class="stack-tags">
             <span class="tag">C / C++</span>
             <span class="tag">Rust</span>
@@ -112,7 +112,7 @@
           </div>
         </div>
         <div class="stack-row">
-          <span class="mono-label">Studying / Focus</span>
+          <span class="mono-label">Exploring</span>
           <div class="stack-tags">
             <span class="tag tag-dashed">CUDA / SIMT</span>
             <span class="tag tag-dashed">RISC-V / ARM</span>
@@ -157,7 +157,7 @@
     padding: 4px 10px; border-radius: 4px; border: 1px solid var(--seam-strong);
     background: var(--shell); color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.62rem; cursor: pointer;
   }
-  .viz-btn.is-on { background: var(--orange); border-color: var(--orange-deep); color: #fff; font-weight: 600; }
+  .viz-btn.is-on { background: var(--orange); border-color: var(--orange-deep); color: #1b0c06; font-weight: 700; }
 
   .batch-stats {
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;

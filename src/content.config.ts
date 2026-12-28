@@ -10,7 +10,7 @@ const projects = defineCollection({
     shortTitle: z.string(),
     codename: z.string(),
     area: z.enum(['FPGA', 'CPU', 'GPU', 'AI', 'SYS']),
-    type: z.enum(['wasm', 'video', 'web', 'info']),
+    type: z.enum(['wasm', 'sim', 'video', 'web', 'info']),
     demoId: z
       .enum([
         'pyrocore',

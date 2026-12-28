@@ -95,7 +95,7 @@ import { SITE } from '../data/site';
               ))}
             </div>
             <aside class="about-spec hw-panel reveal-fade" aria-label="Focus summary">
-              <div class="spec-row"><span class="mono-label">Target Roles</span><strong>HFT · Silicon · Embedded · Console</strong></div>
+              <div class="spec-row"><span class="mono-label">Focus</span><strong>Silicon · Embedded · Systems · Console</strong></div>
               <div class="spec-row"><span class="mono-label">Hardware Bench</span><strong class="mono-data">Shrike-Fi (ESP32-S3 + ForgeFPGA)</strong></div>
               <div class="spec-row"><span class="mono-label">Kaggle</span><a class="mono-data" href={SITE.kaggleUrl} target="_blank" rel="noopener noreferrer">@{SITE.kaggleHandle} ↗</a></div>
               <div class="spec-row"><span class="mono-label">Base Location</span><strong>{SITE.location}</strong></div>
@@ -161,7 +161,7 @@ import { SITE } from '../data/site';
                   <a class="contact-email mono-data" href={`mailto:${SITE.email}`}>{SITE.email}</a>
                 </div>
               ) : (
-                <p class="mono-data" style="color:var(--orange);font-size:0.86rem;">Reach out via GitHub, Kaggle, or Medium while direct email is being finalized.</p>
+                <p class="mono-data" style="color:var(--accent-text);font-size:0.86rem;">Reach out via GitHub, Kaggle, or Medium.</p>
               )}
               <div class="contact-actions">
                 {!SITE.emailIsPlaceholder && (
@@ -176,30 +176,29 @@ import { SITE } from '../data/site';
               </div>
             </div>
             <div class="contact-badge hw-panel-inset mono-data">
-              <span>EASTER EGG: ↑↑↓↓←→←→BA</span>
-              <span>MOBILE: TAP PWR LED ×7</span>
+              <span>BASE: {SITE.location}</span>
+              <span>GITHUB: @{SITE.handle}</span>
             </div>
           </div>
         </section>
 
         <footer class="site-footer mono-data">
-          <span>© {new Date().getFullYear()} {SITE.name} · Astro + TypeScript</span>
-          <span>Static · zero tracking · prefers-reduced-motion aware</span>
+          <span>© {new Date().getFullYear()} {SITE.name}</span>
+          <span>{SITE.location}</span>
         </footer>
       </main>
     </div>
   </div>
 
-  <!-- Unmissable floating Easter Egg unlock banner (works from anywhere on the page!) -->
   <div class="secret-banner" id="secret-banner" role="status" aria-live="polite" hidden>
     <div class="secret-banner-info">
-      <strong class="mono-data">SECRET UNLOCKED</strong>
-      <span id="secret-banner-msg">2 hidden cartridges added to the shelf.</span>
+      <strong class="mono-data">BONUS UNLOCKED</strong>
+      <span id="secret-banner-msg">Choose a game to load on the deck.</span>
     </div>
     <div class="secret-banner-actions">
-      <button type="button" class="btn btn-primary" id="play-stack16-btn">Play STACK-16 →</button>
-      <button type="button" class="btn btn-quiet" id="play-freedoom-btn" style="color:#fff;border-color:#4b5563">Play Freedoom →</button>
-      <button type="button" class="btn btn-quiet" id="close-secret-banner" aria-label="Dismiss" style="color:#9ca3af;border-color:#374151">×</button>
+      <button type="button" class="btn btn-primary" id="play-stack16-btn">Block Puzzle (STACK-16) →</button>
+      <button type="button" class="btn" id="play-freedoom-btn">3D Raycaster (RAY-80) →</button>
+      <button type="button" class="btn btn-quiet" id="close-secret-banner" aria-label="Dismiss" style="color:#b5b2a8;border-color:#464c58">×</button>
     </div>
   </div>
 
@@ -221,7 +220,7 @@ import { SITE } from '../data/site';
   .now-top h3 { font-size: 1.15rem; margin-top: 2px; }
   .now-banner p { font-size: 0.86rem; color: var(--ink-muted); margin: 0; }
   .now-logs-inline { display: flex; flex-direction: column; gap: 4px; font-size: 0.68rem; color: var(--ink-subtle); padding-top: 6px; border-top: 1px dashed var(--seam); }
-  .now-logs-inline strong { color: var(--orange); }
+  .now-logs-inline strong { color: var(--accent-text); }
 
   .about-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.75fr); gap: 22px; align-items: start; margin-bottom: 20px; }
   .about-copy { display: flex; flex-direction: column; gap: 12px; color: var(--ink-muted); max-width: 64ch; }
@@ -232,7 +231,7 @@ import { SITE } from '../data/site';
 
   .timeline-list { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
   .timeline-item { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 12px 22px; padding: 16px 20px; }
-  .tl-left { display: flex; flex-direction: column; gap: 3px; font-size: 0.76rem; color: var(--orange); font-weight: 600; }
+  .tl-left { display: flex; flex-direction: column; gap: 3px; font-size: 0.76rem; color: var(--accent-text); font-weight: 600; }
   .tl-loc { font-size: 0.68rem; color: var(--ink-subtle); font-weight: 400; }
   .tl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 2px; }
   .tl-head h3 { font-size: 1.04rem; }

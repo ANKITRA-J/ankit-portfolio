@@ -5,7 +5,7 @@ title: "ShrikeFly — Biological Fly Brain SNN"
 shortTitle: "ShrikeFly"
 codename: "SFLY-Q8V16"
 area: "AI"
-type: "wasm"
+type: "sim"
 demoId: "shrikefly"
 mediaUrl: "/media/shrikefly-demo.webp"
 posterUrl: "/media/shrikefly-poster.webp"
@@ -35,7 +35,7 @@ results:
     value: "57/57 bit-exact (Py / C++ / ESP32)"
   - label: "Desktop control binary"
     value: "1.35 MB (1.29 MiB) C++/OpenGL"
-wouldChange: "Move synaptic accumulator updates onto a custom FPGA accelerator on the SLG47910 fabric to free ESP32 cycles for larger sensorimotor loops, and ship a compiled WebAssembly port of the exact C++ Q8V16 kernel instead of the lightweight JS surrogate shown in the cartridge preview."
+wouldChange: "Offload synaptic accumulator updates to the SLG47910 FPGA fabric and compile the C++ Q8V16 kernel to WebAssembly for direct in-browser execution."
 ---
 
-The interactive cartridge preview runs a **compact in-browser spiking visualization** modeled after ShrikeFly's two core circuits — the `EPG` heading compass ring and the `LPLC2 → GF` looming predator escape reflex — using the real `Q8V16` quantization numbers recorded in the repository. It is a **lightweight browser simulation**, not the live 4,800-neuron USB hardware feed.
+Browser simulation of the `EPG` heading compass and `LPLC2 → GF` looming escape reflex using recorded `Q8V16` metrics (default view plays the ESP32-S3 USB capture).

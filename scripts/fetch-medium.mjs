@@ -10,10 +10,10 @@ const TECH_KEYWORDS = [
   ['Rust', /\brust\b|\bcargo\b|\bwasm\b/i],
   ['ESP32-S3', /\besp32\b|\bsram\b|\buart\b|\bspi\b|\bdma\b/i],
   ['SNN / AI', /\bsnn\b|\bneuron\b|\bsynapse\b|\bconnectome\b|\bquantiz/i],
-  ['CUDA / GPU', /\bcuda\b|\bgpu\b|\bsimt\b|\bframebuffer\b|\bshader\b/i],
+  ['CUDA / GPU', /\bcuda\b|\bsimt\b|\bwgpu\b|\bshader\b/i],
   ['RISC-V / ARM', /\brisc-v\b|\brv32\b|\barm64?\b/i],
-  ['HFT / Low-Latency', /\bhft\b|\border\s?book\b|\block-free\b|\bcache.?line\b|\blatency\b/i],
-  ['PQC / Crypto', /\bml-kem\b|\bslh-dsa\b|\bpost-quantum\b|\benigma\b|\bsha-256\b/i],
+  ['HFT / Low-Latency', /\bhft\b|\border\s?book\b|\block-free\b|\bkernel.?bypass\b/i],
+  ['PQC / Crypto', /\bml-kem\b|\bslh-dsa\b|\bpost-quantum\b|\bsha-256\b/i],
   ['Python', /\bpython\b|\bpytest\b|\bnumpy\b/i],
 ];
 

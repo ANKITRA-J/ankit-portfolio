@@ -104,11 +104,11 @@ export function mountPyroCore(mount: HTMLElement): DemoHandle {
     ctx.fillText(`PYROCORE  ${patterns[patIdx]}`, 10, 15);
     ctx.fillStyle = GREEN;
     ctx.font = '9px "IBM Plex Mono", monospace';
-    ctx.fillText(`FB:${front === 0 ? 'A' : 'B'}  CRC8:0x${crcByte.toString(16).toUpperCase().padStart(2, '0')}  29.4 FPS`, 10, 28);
+    ctx.fillText(`FB:${front === 0 ? 'A' : 'B'}  CHK:0x${crcByte.toString(16).toUpperCase().padStart(2, '0')}  SIM`, 10, 28);
 
     const fbDraw = front === 0 ? fbA : fbB;
-    const scale = 2.4;
-    const ox = 10, oy = 35;
+    const scale = 2;
+    const ox = 16, oy = 40;
     ctx.fillStyle = '#253242';
     ctx.fillRect(ox - 1, oy - 1, FB_SIZE * scale + 2, FB_SIZE * scale + 2);
     ctx.fillStyle = PALETTE[0];
@@ -125,24 +125,24 @@ export function mountPyroCore(mount: HTMLElement): DemoHandle {
 
     ctx.fillStyle = ORANGE;
     ctx.font = 'bold 9px "IBM Plex Mono", monospace';
-    ctx.fillText('COLOR SIM FB', 176, 48);
+    ctx.fillText('DUAL FB (SIM)', 168, 52);
     ctx.fillStyle = DIM;
     ctx.font = '9px "IBM Plex Mono", monospace';
-    ctx.fillText('SLG47910 3-BIT', 176, 62);
-    ctx.fillText('2x1536 B RAM', 176, 76);
+    ctx.fillText('SLG47910 3-BIT', 168, 66);
+    ctx.fillText('2x1536 B RAM', 168, 80);
     ctx.fillStyle = AMBER;
-    ctx.fillText(`PTS: ${particles.length}/8`, 176, 94);
+    ctx.fillText(`PTS: ${particles.length}`, 168, 98);
     ctx.fillStyle = CYAN;
-    ctx.fillText('A: LAUNCH', 176, 122);
-    ctx.fillText('B: PATTERN', 176, 136);
-    ctx.fillText('SEL: CLEAR', 176, 150);
+    ctx.fillText('A/X: LAUNCH', 168, 126);
+    ctx.fillText('B/Z: PATTERN', 168, 140);
+    ctx.fillText('SEL: CLEAR', 168, 154);
 
     const wy = 198;
     const sigs = [
       { n: 'CLK', c: CYAN },
-      { n: 'HSYNC', c: AMBER },
+      { n: 'FRAME', c: AMBER },
       { n: 'SWAP', c: ORANGE },
-      { n: 'CRC', c: GREEN },
+      { n: 'CHK', c: GREEN },
     ];
     sigs.forEach((s, row) => {
       const yBase = wy + 8 + row * 9;
@@ -419,7 +419,7 @@ export function mountShrikeEnigma(mount: HTMLElement): DemoHandle {
       </div>
       <div style="display:flex;gap:6px;font-size:9px;color:#7e93aa;justify-content:space-between;">
         <span>A: HELLOWORLD</span>
-        <span>B: DECRYPT</span>
+        <span>B: ILBDAAMTAZ</span>
         <span>SEL: RESET</span>
       </div>
     `;
@@ -491,7 +491,7 @@ export function mountShrikeScope(mount: HTMLElement): DemoHandle {
 
     ctx.fillStyle = INK;
     ctx.font = '8px "IBM Plex Mono", monospace';
-    ctx.fillText(`0 - 3.1 V  |  TB: ${timebase.toFixed(1)}x  |  SELF-TEST SIM`, 10, 212);
+    ctx.fillText(`0–3.1 V  |  TB: ${timebase.toFixed(1)}x  |  LOOPBACK SIM`, 10, 212);
     ctx.fillStyle = DIM;
     ctx.fillText('A: WAVE  B: HOLD  U/D: TIMEBASE', 10, 228);
   }
@@ -528,7 +528,7 @@ export function mountShrikePrint(mount: HTMLElement): DemoHandle {
 
     const blocks = [
       { x: 14, y: 66, w: 74, h: 66, t: 'CLIENT', s: mode === 2 ? 'Android' : 'App/Web', c: CYAN },
-      { x: 118, y: 56, w: 84, h: 86, t: 'ESP32-S3', s: '2x16KB OUT\n8KB zlib', c: ORANGE },
+      { x: 118, y: 56, w: 84, h: 86, t: 'ESP32-S3', s: '2x16KiB OUT\n8KiB zlib', c: ORANGE },
       { x: 232, y: 66, w: 74, h: 66, t: 'PRINTER', s: '04a9:18f5', c: GREEN },
     ];
     blocks.forEach((b) => {
@@ -583,6 +583,9 @@ export function mountDancingCrab(mount: HTMLElement): DemoHandle {
     'width:100%;height:100%;background:#0d141d;color:#ff6b2b;display:flex;flex-direction:column;justify-content:space-between;padding:8px 10px;box-sizing:border-box;';
   const head = document.createElement('div');
   head.style.cssText = 'font-family:"Silkscreen",monospace;font-size:9px;display:flex;justify-content:space-between;color:#38bdf8;';
+  const h1 = document.createElement('span');
+  const h2 = document.createElement('span');
+  head.append(h1, h2);
   const pre = document.createElement('pre');
   pre.style.cssText =
     'margin:0;font-family:"IBM Plex Mono",monospace;font-size:10px;line-height:1.08;text-align:center;font-weight:700;white-space:pre;overflow:hidden;color:#ff6b2b;';
@@ -628,13 +631,9 @@ export function mountDancingCrab(mount: HTMLElement): DemoHandle {
     last = now;
     if (!paused) t += 0.07;
 
-    head.innerHTML = '';
-    const h1 = document.createElement('span');
     h1.textContent = `CRAB-RS [${smooth ? 'BRAILLE' : 'ASCII'}]`;
-    const h2 = document.createElement('span');
     h2.textContent = paused ? 'PAUSED' : 'RUN';
     h2.style.color = paused ? '#fbbf24' : '#38e58d';
-    head.append(h1, h2);
 
     const cols = 38, rows = 15;
     let out = '';

@@ -5,7 +5,7 @@ title: "PyroCore — FPGA Mini-GPU & Firework Accelerator"
 shortTitle: "PyroCore GPU"
 codename: "PYRO-64"
 area: "GPU"
-type: "wasm"
+type: "sim"
 demoId: "pyrocore"
 mediaUrl: "/media/pyrocore-demo.webp"
 posterUrl: "/media/pyrocore-poster.webp"
@@ -36,4 +36,4 @@ results:
 wouldChange: "Generalize the fixed firework drawing unit into a minimal command-driven line/span rasterizer so the same dual framebuffer core can draw arbitrary primitives from the ESP32 host."
 ---
 
-The console runs a **faithful 64×64×3-bit dual-buffered pixel simulation** of PyroCore's patterns (Radial, Ring, Willow, Pistil) alongside a **live simulated signal waveform strip** (`CLK`, `HSYNC`, `FB_SWAP`, `CRC8_OK`). Press **A / Space** to launch a burst, **B** to cycle pattern, or **Clear** to reset the framebuffer.
+64×64×3-bit dual-buffered simulation of Radial, Ring, Willow, and Pistil bursts with simulated signal traces (`CLK`, `FRAME`, `FB_SWAP`, `CHK`). **A / X** launch · **B / Z** pattern · **Select** clear.
