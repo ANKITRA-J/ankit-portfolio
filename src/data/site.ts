@@ -120,6 +120,17 @@ export const SITE = {
       url: 'https://www.kaggle.com/AnkitRaj4004',
       placeholder: false,
     },
+    {
+      id: 'dtu-seva-mask-grid',
+      kind: 'hackathon',
+      title: 'MASK-Grid — Microgrid Control Software',
+      event: 'DTU Seva Hackathon',
+      date: 'Dec 2026',
+      status: 'IN PROGRESS',
+      summary:
+        'Microgrid control software designed to detect network outages, auto-manage loads, and auto-correct faults when the grid drops.',
+      placeholder: false,
+    },
   ] satisfies CompetitionEntry[],
   roadmapSlots: [
     {
