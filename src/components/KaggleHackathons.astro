@@ -33,7 +33,7 @@ const hackItems = competitions.filter((c) => c.kind === 'hackathon' && !c.placeh
       {kaggleItems.length === 0 ? (
         <p class="mono-data comp-empty">No entries yet.</p>
       ) : kaggleItems.map((item) => (
-        <div class="hw-panel comp-card reveal-fade">
+        <div class="hw-panel comp-card reveal-fade" data-comp-id={item.id}>
           <div class="comp-top">
             <span class="mono-label">{item.event}</span>
             <span class="tag">{item.status}</span>
@@ -59,7 +59,7 @@ const hackItems = competitions.filter((c) => c.kind === 'hackathon' && !c.placeh
       {hackItems.length === 0 ? (
         <p class="mono-data comp-empty">No entries yet.</p>
       ) : hackItems.map((item) => (
-        <div class="hw-panel comp-card">
+        <div class="hw-panel comp-card" data-comp-id={item.id}>
           <div class="comp-top">
             <span class="mono-label">{item.event}</span>
             <span class="tag">{item.status}</span>

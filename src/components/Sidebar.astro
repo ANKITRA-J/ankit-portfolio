@@ -44,11 +44,11 @@ import { SITE } from '../data/site';
 
       <div class="rail-resume">
         {SITE.resumeUrl ? (
-          <a class="btn btn-primary rail-resume-btn" href={SITE.resumeUrl} target="_blank" rel="noopener">
+          <a class="btn btn-primary rail-resume-btn" data-resume-cta href={SITE.resumeUrl} target="_blank" rel="noopener">
             Resume PDF ↓
           </a>
         ) : (
-          <a class="btn btn-primary rail-resume-btn" href="#contact">
+          <a class="btn btn-primary rail-resume-btn" data-resume-cta href="#contact">
             Contact →
           </a>
         )}

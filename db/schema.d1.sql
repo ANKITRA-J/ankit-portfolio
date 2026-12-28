@@ -10,7 +10,7 @@ CREATE TABLE IF NOT EXISTS projects (
   short_title       TEXT NOT NULL,
   codename          TEXT NOT NULL,
   area              TEXT NOT NULL CHECK (area IN ('FPGA', 'CPU', 'GPU', 'AI', 'SYS')),
-  type              TEXT NOT NULL CHECK (type IN ('wasm', 'video', 'web', 'info')),
+  type              TEXT NOT NULL CHECK (type IN ('sim', 'wasm', 'video', 'web', 'info')),
   demo_id           TEXT,
   media_url         TEXT,
   poster_url        TEXT,

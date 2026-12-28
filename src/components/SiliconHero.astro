@@ -1190,7 +1190,7 @@ const TABS: HeroTab[] = [
     gap: 14px;
     align-items: center;
     padding: 20px 16px;
-    min-height: 404px;
+    min-height: 444px;
     overflow: hidden;
   }
   .silicon-stage[data-layout='wide'][data-chip-layout='SW'] {
@@ -1261,7 +1261,7 @@ const TABS: HeroTab[] = [
 
   /* 3D viewport + AO shadow */
   .die-viewport {
-    position: relative; display: grid; place-items: center; min-height: 356px;
+    position: relative; display: grid; place-items: center; min-height: 392px;
     perspective: 1200px; cursor: grab; user-select: none; touch-action: pan-y; z-index: 2;
   }
   .die-viewport:active { cursor: grabbing; }
@@ -1374,9 +1374,9 @@ const TABS: HeroTab[] = [
   .gpu-sink, .gpu-shroud { width: 312px; height: 146px; }
   .gpu-pcb-layer { width: 320px; height: 165px; }
 
-  .rig-3d[data-mode='explode'] .gpu-shroud { transform: translateZ(56px) translateY(-74px) scale(0.84); opacity: 0.94; pointer-events: none; }
-  .rig-3d[data-mode='explode'] .gpu-sink { transform: translateZ(-2px) translateY(-16px) scale(0.92); opacity: 0.24; pointer-events: none; }
-  .rig-3d[data-mode='explode'] .gpu-pcb-layer { transform: translateZ(20px) translateY(34px); }
+  .rig-3d[data-mode='explode'] .gpu-shroud { transform: translateZ(62px) translateY(-108px) scale(0.76); opacity: 0.96; pointer-events: none; }
+  .rig-3d[data-mode='explode'] .gpu-sink { transform: translateZ(-2px) translateY(-28px) scale(0.84); opacity: 0.14; pointer-events: none; }
+  .rig-3d[data-mode='explode'] .gpu-pcb-layer { transform: translateZ(18px) translateY(52px); }
 
   .rig-3d[data-mode='die'] .gpu-shroud { opacity: 0; pointer-events: none; }
   .rig-3d[data-mode='die'] .gpu-sink { opacity: 0; pointer-events: none; }

@@ -57,8 +57,18 @@ interface HeroTabDef {
   callouts: DieBlock[];
 }
 
-const CUSTOM_STORE_KEY = 'ar09-custom-projects';
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const safeHref = (raw: string | null | undefined): string => {
+  if (!raw) return '';
+  const s = raw.trim();
+  if (s.startsWith('/') || s.startsWith('#')) return s;
+  try {
+    const u = new URL(s);
+    return u.protocol === 'https:' || u.protocol === 'http:' ? s : '';
+  } catch {
+    return '';
+  }
+};
 
 let busDmaState = 'IDLE';
 let busDmaLevel = 0.08;
@@ -363,13 +373,12 @@ function initSiliconHero() {
   if (!dataEl || !stage || !viewport || !rig || !leftCol || !rightCol || !mobileCol || !svg) return;
 
   const tabs: HeroTabDef[] = JSON.parse(dataEl.textContent || '[]');
-  // Load full project catalog (built-in + /admin local drafts) so pointing buckets auto-scale forever!
+  // Built-in catalog; refreshed live when Cloudflare D1 /api/content responds.
   let allCatalog: ProjectMeta[] = [];
   try {
     const pEl = document.getElementById('projects-data');
     const builtIn: ProjectMeta[] = pEl ? JSON.parse(pEl.textContent || '[]') : [];
-    const custom: ProjectMeta[] = JSON.parse(localStorage.getItem(CUSTOM_STORE_KEY) || '[]');
-    allCatalog = [...builtIn, ...custom].filter((p) => !p.hidden);
+    allCatalog = builtIn.filter((p) => !p.hidden);
   } catch {}
 
   const bucketDrawer = document.getElementById('bucket-drawer');
@@ -417,16 +426,39 @@ function initSiliconHero() {
     bucketDrawer.hidden = false;
   }
 
-  // Apply optional /admin overrides to hero callouts (exp, note, linkLabel, linkHref)
-  try {
-    const rawOv = localStorage.getItem('portfolio-custom-callouts');
-    if (rawOv) {
-      const ov = JSON.parse(rawOv) as Record<string, Partial<DieBlock>>;
-      tabs.forEach((t) => t.callouts.forEach((c) => {
-        if (ov[c.id]) Object.assign(c, ov[c.id]);
-      }));
-    }
-  } catch {}
+  // Live Cloudflare D1 hero callout & catalog sync
+  window.addEventListener('portfolio:d1-callouts', (e) => {
+    const rows = (e as CustomEvent<{ id: string; title?: string; tag?: string; exp?: string; note?: string; linkLabel?: string; linkHref?: string; isActive?: boolean }[]>).detail || [];
+    if (!rows.length) return;
+    const byKey = new Map(rows.map((r) => [r.id, r]));
+    tabs.forEach((t) => t.callouts.forEach((c) => {
+      const ov = byKey.get(c.id);
+      if (!ov) return;
+      if (ov.title) c.title = ov.title;
+      if (ov.tag) c.tag = ov.tag;
+      if (ov.exp) c.exp = ov.exp;
+      if (ov.note) c.note = ov.note;
+      if (ov.linkLabel) c.linkLabel = ov.linkLabel;
+      if (ov.linkHref) c.linkHref = ov.linkHref;
+    }));
+    renderCallouts();
+    setHotBlock(activeBlockId);
+    animateLeadersFor(260);
+  });
+
+  window.addEventListener('portfolio:d1-projects', (e) => {
+    const list = (e as CustomEvent<ProjectMeta[]>).detail || [];
+    if (!list.length) return;
+    const merged = new Map(allCatalog.map((p) => [p.id, p]));
+    list.forEach((p) => {
+      if (p.hidden) merged.delete(p.id);
+      else merged.set(p.id, p);
+    });
+    allCatalog = Array.from(merged.values());
+    renderCallouts();
+    setHotBlock(activeBlockId);
+    animateLeadersFor(200);
+  });
 
   const chipTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-silicon-tab]'));
   const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-3d-mode]'));
@@ -623,6 +655,11 @@ function initSiliconHero() {
 
     const boardEl = activeModel.querySelector<HTMLElement>('.cad-board, .die-wafer');
     const boardR = boardEl ? boardEl.getBoundingClientRect() : activeModel.getBoundingClientRect();
+    const shroudEl =
+      activeTab.id === 'GPU' && rig!.getAttribute('data-mode') === 'explode'
+        ? activeModel.querySelector<HTMLElement>('.shroud-shell')
+        : null;
+    const shroudR = shroudEl ? shroudEl.getBoundingClientRect() : null;
     const parts: string[] = [defs];
     activeTab.callouts.forEach((b) => {
       const anchor = activeModel.querySelector<HTMLElement>(`[data-anchor-for="${b.id}"]`);
@@ -648,8 +685,13 @@ function initSiliconHero() {
 
       let pts: string;
       if (layoutMode === 'wide' && b.route === 'over') {
-        // Route cleanly ABOVE the entire board silhouette so lines never cross chips or sibling wires
-        const railY = Math.max(14, boardR.top - sRect.top - 10);
+        let railY = Math.max(14, boardR.top - sRect.top - 10);
+        if (shroudR) {
+          // GPU Exploded: route cleanly through the open gap BELOW the spinning fan shroud, never over the fans
+          const shroudBot = shroudR.bottom - sRect.top;
+          const boardTop = boardR.top - sRect.top;
+          railY = Math.min(boardTop + 2, Math.max(shroudBot + 5, (shroudBot + boardTop) / 2));
+        }
         pts = `${cx.toFixed(1)},${cy.toFixed(1)} ${kneeX.toFixed(1)},${cy.toFixed(1)} ${kneeX.toFixed(1)},${railY.toFixed(1)} ${ax.toFixed(1)},${railY.toFixed(1)} ${ax.toFixed(1)},${ay.toFixed(1)}`;
       } else {
         pts = `${cx.toFixed(1)},${cy.toFixed(1)} ${kneeX.toFixed(1)},${cy.toFixed(1)} ${kneeX.toFixed(1)},${ay.toFixed(1)} ${ax.toFixed(1)},${ay.toFixed(1)}`;
@@ -834,20 +876,43 @@ function initTabsAndCustomContent() {
   };
   bindTabs('[data-writing-tab]', 'writing-pane');
   bindTabs('[data-proof-tab]', 'proof-pane');
+}
 
-  // Merge custom /admin Medium articles & papers
+async function initLiveD1Sync() {
   try {
-    const rawW = localStorage.getItem('portfolio-custom-writing');
-    if (rawW) {
-      const list = JSON.parse(rawW) as { entryType: string; title: string; url: string; date: string; meta: string; summary: string; metrics?: string[]; tags?: string[] }[];
+    const res = await fetch('/api/content', { headers: { Accept: 'application/json' } });
+    if (!res.ok) return;
+    const data = (await res.json()) as {
+      projects?: ProjectMeta[];
+      hero_callouts?: { id: string; title?: string; tag?: string; exp?: string; note?: string; linkLabel?: string; linkHref?: string; isActive?: boolean }[];
+      competitions?: { id: string; kind: string; title: string; event: string; date: string; status: string; summary: string; url?: string; hidden?: boolean }[];
+      writing_entries?: { id: string; entryType: string; title: string; url: string; date: string; meta: string; summary: string; metrics?: string[]; tags?: string[] }[];
+      site_settings?: { key: string; value: unknown }[];
+    };
+
+    if (Array.isArray(data.hero_callouts) && data.hero_callouts.length) {
+      window.dispatchEvent(new CustomEvent('portfolio:d1-callouts', { detail: data.hero_callouts }));
+    }
+
+    if (Array.isArray(data.projects) && data.projects.length) {
+      window.dispatchEvent(new CustomEvent('portfolio:d1-projects', { detail: data.projects }));
+    }
+
+    if (Array.isArray(data.writing_entries) && data.writing_entries.length) {
       const blogGrid = document.getElementById('medium-articles-grid');
       const paperList = document.getElementById('research-papers-list');
-      list.forEach((w) => {
+      data.writing_entries.forEach((w) => {
+        const href = safeHref(w.url);
+        if (!href) return;
+        const existing = document.querySelector<HTMLElement>(`[data-writing-id="${CSS.escape(w.id)}"], [data-writing-id="${CSS.escape(w.url)}"]`);
         if (w.entryType === 'paper' && paperList) {
-          const a = document.createElement('a'); a.className = 'hw-panel paper-card'; a.href = w.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          const a = document.createElement('a');
+          a.className = 'hw-panel paper-card';
+          a.dataset.writingId = w.id;
+          a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
           const top = document.createElement('div'); top.className = 'paper-top';
-          const v = document.createElement('span'); v.className = 'mono-label'; v.textContent = w.meta;
-          const d = document.createElement('span'); d.className = 'mono-data paper-date'; d.textContent = w.date;
+          const v = document.createElement('span'); v.className = 'mono-label'; v.textContent = w.meta || 'Technical Report';
+          const d = document.createElement('span'); d.className = 'mono-data paper-date'; d.textContent = w.date || '';
           top.append(v, d);
           const h = document.createElement('h3'); h.textContent = w.title;
           const p = document.createElement('p'); p.textContent = w.summary;
@@ -855,35 +920,40 @@ function initTabsAndCustomContent() {
           (w.metrics || []).forEach((m) => { const s = document.createElement('span'); s.className = 'metric-pill mono-data'; s.textContent = m; mp.appendChild(s); });
           const tg = document.createElement('div'); tg.className = 'art-tags';
           (w.tags || []).forEach((t) => { const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; tg.appendChild(s); });
-          a.append(top, h, p, mp, tg); paperList.prepend(a);
+          a.append(top, h, p, mp, tg);
+          if (existing) existing.replaceWith(a); else paperList.prepend(a);
         } else if (blogGrid) {
-          const a = document.createElement('a'); a.className = 'hw-panel article-card'; a.href = w.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          const a = document.createElement('a');
+          a.className = 'hw-panel article-card';
+          a.dataset.writingId = w.id;
+          a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
           const m = document.createElement('div'); m.className = 'art-meta mono-data';
           const s1 = document.createElement('span'); s1.textContent = 'MEDIUM';
-          const s2 = document.createElement('span'); s2.textContent = `${w.date} · ${w.meta}`;
+          const s2 = document.createElement('span'); s2.textContent = `${w.date || ''}${w.meta ? ` · ${w.meta}` : ''}`;
           m.append(s1, s2);
           const h = document.createElement('h3'); h.textContent = w.title;
           const p = document.createElement('p'); p.textContent = w.summary;
           const tg = document.createElement('div'); tg.className = 'art-tags';
           (w.tags || []).forEach((t) => { const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; tg.appendChild(s); });
           const ln = document.createElement('span'); ln.className = 'art-link mono-data'; ln.textContent = 'Read on Medium ↗';
-          a.append(m, h, p, tg, ln); blogGrid.prepend(a);
+          a.append(m, h, p, tg, ln);
+          if (existing) existing.replaceWith(a); else blogGrid.prepend(a);
         }
       });
     }
-  } catch {}
 
-  // Merge custom /admin Kaggle & Hackathon entries
-  try {
-    const rawC = localStorage.getItem('portfolio-custom-competitions');
-    if (rawC) {
-      const list = JSON.parse(rawC) as { kind: string; title: string; event: string; date: string; status: string; summary: string; url?: string }[];
+    if (Array.isArray(data.competitions) && data.competitions.length) {
       const kg = document.getElementById('kaggle-grid');
       const hg = document.getElementById('hack-grid');
-      list.forEach((c) => {
+      data.competitions.forEach((c) => {
         const host = c.kind === 'hackathon' ? hg : kg;
         if (!host) return;
-        const card = document.createElement('div'); card.className = 'hw-panel comp-card';
+        const existing = document.querySelector<HTMLElement>(`[data-comp-id="${CSS.escape(c.id)}"]`);
+        if (c.hidden) { existing?.remove(); return; }
+        host.querySelector('.comp-empty')?.remove();
+        const card = document.createElement('div');
+        card.className = 'hw-panel comp-card';
+        card.dataset.compId = c.id;
         const top = document.createElement('div'); top.className = 'comp-top';
         const ev = document.createElement('span'); ev.className = 'mono-label'; ev.textContent = c.event;
         const st = document.createElement('span'); st.className = 'tag'; st.textContent = c.status;
@@ -893,15 +963,52 @@ function initTabsAndCustomContent() {
         const ft = document.createElement('div'); ft.className = 'comp-foot';
         const dt = document.createElement('span'); dt.className = 'mono-data'; dt.textContent = c.date;
         ft.appendChild(dt);
-        if (c.url) {
-          const a = document.createElement('a'); a.className = 'btn btn-quiet'; a.href = c.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'View ↗';
+        const href = safeHref(c.url);
+        if (href) {
+          const a = document.createElement('a'); a.className = 'btn btn-quiet'; a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.textContent = c.kind === 'kaggle' ? 'Open Kaggle ↗' : 'View ↗';
           ft.appendChild(a);
         }
         card.append(top, h, p, ft);
-        host.prepend(card);
+        if (existing) existing.replaceWith(card); else host.prepend(card);
       });
     }
-  } catch {}
+
+    if (Array.isArray(data.site_settings)) {
+      data.site_settings.forEach((s) => {
+        if (s.key === 'resume_url' && typeof s.value === 'string') {
+          const href = safeHref(s.value);
+          if (href) {
+            document.querySelectorAll<HTMLAnchorElement>('[data-resume-cta]').forEach((a) => {
+              a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Resume PDF ↓';
+            });
+          }
+        }
+        if (s.key === 'now_building' && s.value && typeof s.value === 'object') {
+          const nb = s.value as { project?: string; lastUpdated?: string; repoUrl?: string; summary?: string; log?: string };
+          const lbl = document.getElementById('nb-label');
+          const prj = document.getElementById('nb-project');
+          const repo = document.getElementById('nb-repo') as HTMLAnchorElement | null;
+          const sum = document.getElementById('nb-summary');
+          const logs = document.getElementById('nb-logs');
+          if (lbl && nb.lastUpdated) lbl.textContent = `Now Building · Updated ${nb.lastUpdated}`;
+          if (prj && nb.project) prj.textContent = nb.project;
+          if (repo && nb.repoUrl) { const href = safeHref(nb.repoUrl); if (href) repo.href = href; }
+          if (sum && nb.summary) sum.textContent = nb.summary;
+          if (logs && nb.log) {
+            const sp = document.createElement('span');
+            const st = document.createElement('strong');
+            st.textContent = `${nb.lastUpdated || 'Latest'}: `;
+            sp.append(st, document.createTextNode(nb.log));
+            logs.prepend(sp);
+            while (logs.children.length > 2) logs.lastElementChild?.remove();
+          }
+        }
+      });
+    }
+  } catch {
+    // Graceful fallback to static Astro content when offline
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1040,26 +1147,17 @@ function initCartridgeSystem() {
   if (!dataEl || !shelf) return;
 
   const builtInProjects: ProjectMeta[] = JSON.parse(dataEl.textContent || '[]');
-  let customProjects: ProjectMeta[] = [];
-  try {
-    const raw = localStorage.getItem(CUSTOM_STORE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) customProjects = parsed.map((p: ProjectMeta) => ({ ...p, isLocalDraft: true, hidden: false }));
-    }
-  } catch {}
-
-  const projects: ProjectMeta[] = [...builtInProjects, ...customProjects];
+  const projects: ProjectMeta[] = [...builtInProjects];
   const byId = new Map(projects.map((p) => [p.id, p]));
 
-  customProjects.forEach((p) => {
+  const buildCartButton = (p: ProjectMeta): HTMLButtonElement => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cartridge';
     btn.setAttribute('role', 'option');
     btn.setAttribute('aria-selected', 'false');
     btn.dataset.cartId = p.id;
-    btn.dataset.cartHidden = 'false';
+    btn.dataset.cartHidden = p.hidden ? 'true' : 'false';
     btn.style.setProperty('--cart-color', p.shellColor || '#ff5a1f');
     btn.style.setProperty('--cart-ink', p.labelInk || '#f6f4ef');
 
@@ -1079,9 +1177,10 @@ function initCartridgeSystem() {
 
     const thumbWrap = document.createElement('span');
     thumbWrap.className = 'cart-thumb-wrap';
-    if (p.mediaUrl || p.posterUrl) {
+    const media = safeHref(p.posterUrl || p.mediaUrl);
+    if (media) {
       const img = document.createElement('img');
-      img.src = p.posterUrl || p.mediaUrl || '';
+      img.src = media;
       img.alt = '';
       img.className = 'cart-thumb';
       img.loading = 'lazy';
@@ -1102,8 +1201,8 @@ function initCartridgeSystem() {
     for (let i = 0; i < 6; i++) pins.appendChild(document.createElement('span'));
 
     btn.append(ribs, box, grip, pins);
-    shelf.appendChild(btn);
-  });
+    return btn;
+  };
 
   // Tabbed spec sheet switching
   const specTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-spec-tab]'));
@@ -1717,6 +1816,32 @@ function initCartridgeSystem() {
     }
   });
 
+  window.addEventListener('portfolio:d1-projects', (e) => {
+    const list = (e as CustomEvent<ProjectMeta[]>).detail || [];
+    list.forEach((p) => {
+      const existing = shelf.querySelector<HTMLButtonElement>(`[data-cart-id="${CSS.escape(p.id)}"]`);
+      byId.set(p.id, p);
+      if (p.hidden) {
+        if (existing) existing.hidden = true;
+        return;
+      }
+      if (existing) {
+        existing.hidden = false;
+        existing.style.setProperty('--cart-color', p.shellColor || '#ff5a1f');
+        existing.style.setProperty('--cart-ink', p.labelInk || '#f6f4ef');
+        const t = existing.querySelector('.cart-title'); if (t) t.textContent = p.shortTitle || p.title;
+        const r = existing.querySelector('.cart-result'); if (r) r.textContent = p.oneLineResult || '';
+      } else {
+        const btn = buildCartButton(p);
+        btn.addEventListener('click', () => {
+          selectCartridge(p.id);
+          playClick();
+        });
+        shelf.appendChild(btn);
+      }
+    });
+  });
+
   window.addEventListener('portfolio:insert-cart', (e) => {
     const id = (e as CustomEvent<{ id: string }>).detail?.id;
     if (id && byId.has(id)) {
@@ -1765,3 +1890,4 @@ initGithubRepoToggle();
 initPipelineNav();
 initWaveDividers();
 initCartridgeSystem();
+initLiveD1Sync();

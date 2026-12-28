@@ -3,193 +3,326 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/site';
 ---
 
-<BaseLayout title={`Admin Studio — ${SITE.name}`}>
+<BaseLayout title={`Admin Console — ${SITE.name}`}>
   <meta slot="head" name="robots" content="noindex, nofollow" />
 
   <div class="admin-shell">
+    <!-- Top bar (always visible) -->
     <header class="admin-header hw-panel">
-      <div>
-        <div class="mono-label">LOCAL-FIRST STUDIO · DIRECT URL ONLY</div>
-        <h1 class="admin-title">Portfolio Admin Studio</h1>
+      <div class="brand-lockup">
+        <span class="status-led" id="conn-led" aria-hidden="true"></span>
+        <div>
+          <div class="mono-label" id="conn-status">CHECKING CLOUDFLARE D1...</div>
+          <h1 class="admin-title">Portfolio Admin Console</h1>
+        </div>
       </div>
       <div class="admin-header-actions">
-        <a class="btn" href="/">← View Live Site</a>
-        <button type="button" class="btn btn-quiet" id="export-all-btn">Export Backup JSON</button>
+        <a class="btn" href="/" target="_blank" rel="noopener noreferrer">View Live Site ↗</a>
+        <button type="button" class="btn btn-quiet" id="export-all-btn" hidden>Export JSON</button>
+        <button type="button" class="btn btn-quiet" id="logout-btn" hidden>Lock & Sign Out</button>
       </div>
     </header>
 
-    <div class="admin-note hw-panel-inset mono-data">
-      Preview-only storage in your browser’s <strong>localStorage</strong> — changes show up immediately on <strong>/</strong>. Export Markdown or JSON to commit permanently into <code>src/content/projects/</code>, <code>src/data/medium.json</code>, or <code>src/data/site.ts</code>.
-    </div>
-
-    <!-- Admin Section Tabs -->
-    <div class="admin-tabs" role="tablist">
-      <button type="button" class="a-tab is-on" data-atab="carts">Cartridges</button>
-      <button type="button" class="a-tab" data-atab="callouts">Hero Callouts</button>
-      <button type="button" class="a-tab" data-atab="comp">Kaggle & Hackathons</button>
-      <button type="button" class="a-tab" data-atab="writing">Medium & Papers</button>
-      <button type="button" class="a-tab" data-atab="backup">Backup / Reset</button>
-    </div>
-
-    <!-- TAB 1: Cartridges -->
-    <div class="admin-pane" data-apane="carts">
-      <div class="admin-grid">
-        <form class="admin-form hw-panel" id="cart-form">
-          <div class="form-row-2">
-            <label><span class="mono-label">Title *</span><input name="title" required placeholder="Pipelined RV32I Core" /></label>
-            <label><span class="mono-label">Short Title *</span><input name="shortTitle" required placeholder="RV32-Pipe" /></label>
-          </div>
-          <div class="form-row-3">
-            <label><span class="mono-label">Codename *</span><input name="codename" required placeholder="RV32-P" /></label>
-            <label><span class="mono-label">Slot</span><input name="slot" value="CART 08" /></label>
-            <label><span class="mono-label">Area</span><select name="area"><option>FPGA</option><option>CPU</option><option>GPU</option><option>AI</option><option>SYS</option></select></label>
-          </div>
-          <div class="form-row-3">
-            <label><span class="mono-label">Type</span><select name="type"><option value="video">video</option><option value="wasm">wasm</option><option value="web">web</option><option value="info">info</option></select></label>
-            <label><span class="mono-label">Shell Color</span><input type="color" name="shellColor" value="#ff5a1f" /></label>
-            <label><span class="mono-label">Label Text</span><select name="labelInk"><option value="#f6f4ef">Light</option><option value="#1f1e1c">Dark</option></select></label>
-          </div>
-          <label><span class="mono-label">One-Line Result *</span><input name="oneLineResult" required placeholder="Measured result..." /></label>
-          <div class="form-row-2">
-            <label><span class="mono-label">Video / GIF / WebP URL</span><input name="mediaUrl" placeholder="/media/demo.mp4 or https://..." /></label>
-            <label><span class="mono-label">Poster URL</span><input name="posterUrl" placeholder="/media/poster.webp" /></label>
-          </div>
-          <div class="form-row-2">
-            <label><span class="mono-label">Repo URL</span><input name="repoUrl" placeholder="https://github.com/ANKITRA-J/..." /></label>
-            <label><span class="mono-label">Tags (comma separated)</span><input name="tags" placeholder="Verilog, RV32I, C++" /></label>
-          </div>
-          <label><span class="mono-label">Measured Results (Label = Value, one per line)</span><textarea name="resultsRaw" rows="2" placeholder="Clock = 48 MHz"></textarea></label>
-          <div class="form-row-2">
-            <label><span class="mono-label">Problem</span><textarea name="problem" rows="2"></textarea></label>
-            <label><span class="mono-label">Design</span><textarea name="design" rows="2"></textarea></label>
-          </div>
-          <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Save Cartridge Draft →</button>
-            <button type="button" class="btn" id="download-md-btn">Download .md</button>
-          </div>
-          <p class="mono-data status-msg" id="cart-status"></p>
-        </form>
-        <aside class="hw-panel saved-card">
-          <div class="mono-label" style="margin-bottom:10px;">Saved Cartridge Drafts</div>
-          <ul class="draft-list" id="cart-list"></ul>
-        </aside>
-      </div>
-    </div>
-
-    <!-- TAB 1b: Hero Callouts (editable experience, notes, links — live on /) -->
-    <div class="admin-pane" data-apane="callouts" hidden>
-      <div class="admin-grid">
-        <form class="admin-form hw-panel" id="callout-form">
-          <div class="form-row-2">
-            <label><span class="mono-label">Target Hero Block *</span>
-              <select name="id">
-                <option value="fpga-lut">FPGA · LUT Fabric</option>
-                <option value="fpga-fxp">FPGA · Switches & Logic</option>
-                <option value="fpga-ram">FPGA · RAM / Tile Buffer</option>
-                <option value="fpga-io">FPGA · SPI / Pmod / I/O</option>
-                <option value="cpu-pipe">CPU · RISC-V / ARM</option>
-                <option value="cpu-snn">CPU · Integer SIMD / SNN</option>
-                <option value="cpu-tcm">CPU · L1 / SRAM</option>
-                <option value="cpu-dma">CPU · USB / DMA I/O</option>
-                <option value="gpu-simt">GPU · CUDA / SIMT Cores</option>
-                <option value="gpu-vram">GPU · VRAM / Shared L1</option>
-                <option value="gpu-rast">GPU · Raster / Dual FB</option>
-                <option value="gpu-cool">GPU · PCIe / Host Link</option>
-                <option value="sw-apps">SOFTWARE · Mobile & Web Apps</option>
-                <option value="sw-desk">SOFTWARE · Desktop (macOS/Win)</option>
-                <option value="sw-ai">SOFTWARE · AI & ML Dev</option>
-                <option value="sw-kern">SOFTWARE · Kernel / Low-Level</option>
-              </select>
-            </label>
-            <label><span class="mono-label">Experience Line</span><input name="exp" placeholder="e.g. 2 yrs CUDA · custom kernels" /></label>
-          </div>
-          <label><span class="mono-label">Short Diagram Explanation</span><input name="note" placeholder="1 crisp line pointing from the arrow" /></label>
-          <div class="form-row-2">
-            <label><span class="mono-label">Link Label</span><input name="linkLabel" placeholder="SQC-1 →" /></label>
-            <label><span class="mono-label">Link Target (cart id, #sec, or URL)</span><input name="linkHref" placeholder="quantum-shrike" /></label>
-          </div>
-          <button type="submit" class="btn btn-primary">Save Hero Callout Override →</button>
-          <p class="mono-data status-msg" id="callout-status"></p>
-        </form>
-        <aside class="hw-panel saved-card">
-          <div class="mono-label" style="margin-bottom:10px;">Active Callout Overrides</div>
-          <ul class="draft-list" id="callout-list"></ul>
-        </aside>
-      </div>
-    </div>
-
-    <!-- TAB 2: Kaggle & Hackathons -->
-    <div class="admin-pane" data-apane="comp" hidden>
-      <div class="admin-grid">
-        <form class="admin-form hw-panel" id="comp-form">
-          <div class="form-row-3">
-            <label><span class="mono-label">Category</span><select name="kind"><option value="kaggle">Kaggle</option><option value="hackathon">Hackathon</option></select></label>
-            <label><span class="mono-label">Date / Year</span><input name="date" placeholder="Dec 2026" /></label>
-            <label><span class="mono-label">Status / Rank</span><input name="status" placeholder="Top 10% / Finalist" /></label>
-          </div>
-          <div class="form-row-2">
-            <label><span class="mono-label">Title *</span><input name="title" required placeholder="Competition or project name" /></label>
-            <label><span class="mono-label">Event / Host *</span><input name="event" required placeholder="Kaggle / Smart India Hackathon" /></label>
-          </div>
-          <label><span class="mono-label">Link URL</span><input name="url" placeholder="https://www.kaggle.com/..." /></label>
-          <label><span class="mono-label">Summary *</span><textarea name="summary" rows="3" required placeholder="Approach, stack, and verified outcome..."></textarea></label>
-          <button type="submit" class="btn btn-primary">Add Competition / Hackathon →</button>
-          <p class="mono-data status-msg" id="comp-status"></p>
-        </form>
-        <aside class="hw-panel saved-card">
-          <div class="mono-label" style="margin-bottom:10px;">Saved Entries</div>
-          <ul class="draft-list" id="comp-list"></ul>
-        </aside>
-      </div>
-    </div>
-
-    <!-- TAB 3: Medium Blog & Research Papers -->
-    <div class="admin-pane" data-apane="writing" hidden>
-      <div class="admin-grid">
-        <form class="admin-form hw-panel" id="writing-form">
-          <div class="form-row-2">
-            <label><span class="mono-label">Type</span><select name="entryType"><option value="medium">Medium / Blog Link</option><option value="paper">Research Paper / Tech Report</option></select></label>
-            <label><span class="mono-label">Date</span><input name="date" placeholder="2026-12-27" /></label>
-          </div>
-          <label><span class="mono-label">Title *</span><input name="title" required placeholder="Article or paper title" /></label>
-          <label><span class="mono-label">URL *</span><input name="url" required placeholder="https://medium.com/@handle/..." /></label>
-          <label><span class="mono-label">Venue / Read Time</span><input name="meta" placeholder="6 min read · or IEEE / arXiv / GitHub" /></label>
-          <label><span class="mono-label">Summary / Snippet *</span><textarea name="summary" rows="3" required placeholder="Paste intro paragraph — tech-stack tags auto-detect on save!"></textarea></label>
-          <label><span class="mono-label">Metrics (comma separated, optional for papers)</span><input name="metrics" placeholder="8.92x speedup, 208 KiB SRAM" /></label>
-          <button type="submit" class="btn btn-primary">Save Article / Paper →</button>
-          <p class="mono-data status-msg" id="writing-status"></p>
-        </form>
-        <aside class="hw-panel saved-card">
-          <div class="mono-label" style="margin-bottom:10px;">Saved Articles & Papers</div>
-          <ul class="draft-list" id="writing-list"></ul>
-        </aside>
-      </div>
-    </div>
-
-    <!-- TAB 4: Backup / Reset -->
-    <div class="admin-pane" data-apane="backup" hidden>
-      <div class="hw-panel admin-form">
-        <p class="mono-data" style="color:var(--ink-muted);font-size:0.78rem;">
-          Local preview keys: <code>ar09-custom-projects</code>, <code>portfolio-custom-callouts</code>, <code>portfolio-custom-competitions</code>, and <code>portfolio-custom-writing</code>. For a persistent cloud DB, see <code>DEPLOY_VERCEL.md</code> &amp; <code>db/schema.sql</code> (Neon Postgres via Vercel Marketplace).
+    <!-- Fail-closed Password Gate -->
+    <section class="auth-gate hw-panel" id="auth-gate">
+      <div class="auth-card">
+        <div class="auth-kicker mono-label">PROTECTED ACCESS · CLOUDFLARE D1</div>
+        <h2>Unlock Admin Console</h2>
+        <p class="auth-copy" id="auth-copy">
+          Enter your admin password to read, edit, and publish directly to Cloudflare D1 (<code>ankit-portfolio-db</code>).
         </p>
-        <div class="form-actions">
-          <button type="button" class="btn btn-primary" id="backup-dl-btn">Download Full JSON Backup</button>
-          <button type="button" class="btn btn-quiet" id="clear-all-btn">Clear ALL Local Drafts</button>
+
+        <div class="setup-box hw-panel-inset mono-data" id="setup-warning" hidden>
+          <strong>Password secret not configured yet.</strong><br />
+          In Cloudflare Dashboard → <strong>Workers &amp; Pages</strong> → <strong>ankit-portfolio</strong> →
+          <strong>Settings</strong> → <strong>Environment variables</strong> → add a <strong>Secret</strong> named
+          <code>ADMIN_PASSWORD</code> (Production &amp; Preview), then redeploy. Access stays locked until set.
         </div>
-        <p class="mono-data status-msg" id="backup-status"></p>
+
+        <form id="login-form" class="login-form">
+          <label>
+            <span class="mono-label">Admin Password</span>
+            <div class="pw-wrap">
+              <input
+                type="password"
+                id="pw-input"
+                name="password"
+                autocomplete="current-password"
+                required
+                placeholder="Enter ADMIN_PASSWORD"
+              />
+              <button type="button" class="btn btn-quiet pw-toggle" id="pw-toggle" aria-label="Show password">
+                Show
+              </button>
+            </div>
+          </label>
+          <button type="submit" class="btn btn-primary" id="login-btn">Unlock Console →</button>
+          <p class="mono-data status-msg" id="login-status"></p>
+        </form>
       </div>
-    </div>
+    </section>
+
+    <!-- Authenticated Studio Workspace -->
+    <main id="admin-workspace" hidden>
+      <!-- Live D1 Row Counters -->
+      <section class="kpi-strip" aria-label="Database record counts">
+        <div class="kpi-card hw-panel"><span class="mono-label">Projects</span><strong id="kpi-projects">0</strong></div>
+        <div class="kpi-card hw-panel"><span class="mono-label">Hero Overrides</span><strong id="kpi-callouts">0</strong></div>
+        <div class="kpi-card hw-panel"><span class="mono-label">Competitions</span><strong id="kpi-comps">0</strong></div>
+        <div class="kpi-card hw-panel"><span class="mono-label">Writing</span><strong id="kpi-writing">0</strong></div>
+        <div class="kpi-card hw-panel"><span class="mono-label">Settings</span><strong id="kpi-settings">0</strong></div>
+      </section>
+
+      <div class="sync-banner hw-panel-inset mono-data">
+        <span>Writes go straight to <strong>Cloudflare D1 (DB)</strong> and appear live on <strong>/</strong> for every visitor (30s edge cache).</span>
+        <button type="button" class="btn btn-quiet" id="refresh-db-btn">Refresh DB ↻</button>
+      </div>
+
+      <!-- Studio Tabs -->
+      <div class="admin-tabs" role="tablist">
+        <button type="button" class="a-tab is-on" data-atab="carts">Cartridges</button>
+        <button type="button" class="a-tab" data-atab="callouts">Hero Callouts</button>
+        <button type="button" class="a-tab" data-atab="comp">Kaggle &amp; Hackathons</button>
+        <button type="button" class="a-tab" data-atab="writing">Medium &amp; Papers</button>
+        <button type="button" class="a-tab" data-atab="settings">Now Building &amp; Resume</button>
+        <button type="button" class="a-tab" data-atab="backup">Backup / Sync</button>
+      </div>
+
+      <!-- TAB 1: Cartridges -->
+      <div class="admin-pane" data-apane="carts">
+        <div class="admin-grid">
+          <form class="admin-form hw-panel" id="cart-form">
+            <div class="form-head">
+              <span class="mono-label" id="cart-form-mode">New / Update Cartridge</span>
+              <button type="button" class="btn btn-quiet" id="cart-clear-btn">Clear</button>
+            </div>
+            <div class="form-row-3">
+              <label><span class="mono-label">ID (slug)</span><input name="id" placeholder="auto from short title" /></label>
+              <label><span class="mono-label">Slot</span><input name="slot" value="CART 08" /></label>
+              <label><span class="mono-label">Sort Order</span><input type="number" name="sortOrder" value="50" /></label>
+            </div>
+            <div class="form-row-2">
+              <label><span class="mono-label">Title *</span><input name="title" required placeholder="Pipelined RV32I Core" /></label>
+              <label><span class="mono-label">Short Title *</span><input name="shortTitle" required placeholder="RV32-Pipe" /></label>
+            </div>
+            <div class="form-row-3">
+              <label><span class="mono-label">Codename</span><input name="codename" placeholder="RV32-P" /></label>
+              <label><span class="mono-label">Area</span><select name="area"><option>FPGA</option><option>CPU</option><option>GPU</option><option>AI</option><option>SYS</option></select></label>
+              <label><span class="mono-label">Type</span><select name="type"><option value="sim">sim</option><option value="wasm">wasm</option><option value="video">video</option><option value="web">web</option><option value="info">info</option></select></label>
+            </div>
+            <div class="form-row-3">
+              <label><span class="mono-label">Shell Color</span><input type="color" name="shellColor" value="#ff5a1f" /></label>
+              <label><span class="mono-label">Label Text</span><select name="labelInk"><option value="#f6f4ef">Light</option><option value="#1f1e1c">Dark</option></select></label>
+              <label class="checkbox-label"><input type="checkbox" name="hidden" /><span>Hidden on /</span></label>
+            </div>
+            <label><span class="mono-label">One-Line Result *</span><input name="oneLineResult" required placeholder="Measured outcome or summary..." /></label>
+            <div class="form-row-2">
+              <label><span class="mono-label">Media URL (GIF/WebP/MP4)</span><input name="mediaUrl" placeholder="/media/demo.webp or https://..." /></label>
+              <label><span class="mono-label">Poster URL</span><input name="posterUrl" placeholder="/media/poster.webp" /></label>
+            </div>
+            <div class="form-row-2">
+              <label><span class="mono-label">Repo URL</span><input name="repoUrl" placeholder="https://github.com/ANKITRA-J/..." /></label>
+              <label><span class="mono-label">Live URL</span><input name="liveUrl" placeholder="https://..." /></label>
+            </div>
+            <label><span class="mono-label">Tags (comma separated)</span><input name="tags" placeholder="Verilog, RV32I, C++" /></label>
+            <label><span class="mono-label">Results (Label = Value, one per line)</span><textarea name="resultsRaw" rows="2" placeholder="Clock = 48 MHz"></textarea></label>
+            <div class="form-row-2">
+              <label><span class="mono-label">Problem</span><textarea name="problem" rows="2"></textarea></label>
+              <label><span class="mono-label">Design</span><textarea name="design" rows="2"></textarea></label>
+            </div>
+            <div class="form-row-2">
+              <label><span class="mono-label">Role</span><textarea name="role" rows="2"></textarea></label>
+              <label><span class="mono-label">Would Change</span><textarea name="wouldChange" rows="2"></textarea></label>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Commit to D1 →</button>
+              <button type="button" class="btn" id="download-md-btn">Download .md</button>
+            </div>
+            <p class="mono-data status-msg" id="cart-status"></p>
+          </form>
+          <aside class="hw-panel saved-card">
+            <div class="mono-label list-head">Saved in D1 (projects)</div>
+            <ul class="draft-list" id="cart-list"></ul>
+          </aside>
+        </div>
+      </div>
+
+      <!-- TAB 2: Hero Callouts -->
+      <div class="admin-pane" data-apane="callouts" hidden>
+        <div class="admin-grid">
+          <form class="admin-form hw-panel" id="callout-form">
+            <div class="form-head">
+              <span class="mono-label">Override Hero Diagram Callout</span>
+            </div>
+            <div class="form-row-2">
+              <label><span class="mono-label">Target Block *</span>
+                <select name="id">
+                  <option value="gpu-simt">GPU · PyroCore / Mini-GPU</option>
+                  <option value="gpu-vram">GPU · On-Chip Tile Buffer</option>
+                  <option value="gpu-rast">GPU · Raster / Dual FB</option>
+                  <option value="gpu-cool">GPU · Host Link · CRC-8</option>
+                  <option value="cpu-pipe">CPU · RISC-V / ARM</option>
+                  <option value="cpu-snn">CPU · Fixed-Point SNN</option>
+                  <option value="cpu-tcm">CPU · Internal SRAM</option>
+                  <option value="cpu-dma">CPU · USB / Host I/O</option>
+                  <option value="fpga-lut">FPGA · LUT Fabric</option>
+                  <option value="fpga-fxp">FPGA · DSP &amp; Logic</option>
+                  <option value="fpga-ram">FPGA · RAM / Tile Buffer</option>
+                  <option value="fpga-io">FPGA · SPI / Pmod / I/O</option>
+                  <option value="sw-apps">SOFTWARE · Android &amp; Web Apps</option>
+                  <option value="sw-desk">SOFTWARE · Desktop Apps</option>
+                  <option value="sw-ai">SOFTWARE · AI &amp; ML Dev</option>
+                  <option value="sw-kern">SOFTWARE · Embedded / Systems</option>
+                </select>
+              </label>
+              <label><span class="mono-label">Short Tag Badge</span><input name="tag" placeholder="FPGA GPU" /></label>
+            </div>
+            <div class="form-row-2">
+              <label><span class="mono-label">Card Heading</span><input name="title" placeholder="Leave blank to keep built-in" /></label>
+              <label><span class="mono-label">Experience Line</span><input name="exp" placeholder="Fixed-function graphics" /></label>
+            </div>
+            <label><span class="mono-label">Short Diagram Explanation</span><input name="note" placeholder="1 concise line pointing from the arrow" /></label>
+            <div class="form-row-2">
+              <label><span class="mono-label">Link Label</span><input name="linkLabel" placeholder="SQC-1 →" /></label>
+              <label><span class="mono-label">Link Target</span><input name="linkHref" placeholder="quantum-shrike" /></label>
+            </div>
+            <button type="submit" class="btn btn-primary">Commit Override to D1 →</button>
+            <p class="mono-data status-msg" id="callout-status"></p>
+          </form>
+          <aside class="hw-panel saved-card">
+            <div class="mono-label list-head">Active D1 Overrides</div>
+            <ul class="draft-list" id="callout-list"></ul>
+          </aside>
+        </div>
+      </div>
+
+      <!-- TAB 3: Kaggle & Hackathons -->
+      <div class="admin-pane" data-apane="comp" hidden>
+        <div class="admin-grid">
+          <form class="admin-form hw-panel" id="comp-form">
+            <div class="form-head">
+              <span class="mono-label" id="comp-form-mode">New / Update Entry</span>
+              <button type="button" class="btn btn-quiet" id="comp-clear-btn">Clear</button>
+            </div>
+            <div class="form-row-3">
+              <label><span class="mono-label">ID (slug)</span><input name="id" placeholder="auto from title" /></label>
+              <label><span class="mono-label">Category</span><select name="kind"><option value="hackathon">Hackathon</option><option value="kaggle">Kaggle</option></select></label>
+              <label><span class="mono-label">Status / Rank</span><input name="status" placeholder="IN PROGRESS" /></label>
+            </div>
+            <div class="form-row-3">
+              <label><span class="mono-label">Title *</span><input name="title" required placeholder="MASK-Grid — Microgrid Control" /></label>
+              <label><span class="mono-label">Event / Host *</span><input name="event" required placeholder="DTU Seva Hackathon" /></label>
+              <label><span class="mono-label">Date</span><input name="date" placeholder="Dec 2026" /></label>
+            </div>
+            <label><span class="mono-label">URL (optional)</span><input name="url" placeholder="https://github.com/ANKITRA-J/..." /></label>
+            <label><span class="mono-label">Summary *</span><textarea name="summary" rows="3" required placeholder="Approach, stack, and verified outcome..."></textarea></label>
+            <label class="checkbox-label"><input type="checkbox" name="hidden" /><span>Hidden on /</span></label>
+            <button type="submit" class="btn btn-primary">Commit to D1 →</button>
+            <p class="mono-data status-msg" id="comp-status"></p>
+          </form>
+          <aside class="hw-panel saved-card">
+            <div class="mono-label list-head">Saved in D1 (competitions)</div>
+            <ul class="draft-list" id="comp-list"></ul>
+          </aside>
+        </div>
+      </div>
+
+      <!-- TAB 4: Medium & Papers -->
+      <div class="admin-pane" data-apane="writing" hidden>
+        <div class="admin-grid">
+          <form class="admin-form hw-panel" id="writing-form">
+            <div class="form-head">
+              <span class="mono-label" id="writing-form-mode">New / Update Article or Paper</span>
+              <button type="button" class="btn btn-quiet" id="writing-clear-btn">Clear</button>
+            </div>
+            <div class="form-row-3">
+              <label><span class="mono-label">ID (slug)</span><input name="id" placeholder="auto from title" /></label>
+              <label><span class="mono-label">Type</span><select name="entryType"><option value="medium">Medium / Blog</option><option value="paper">Paper / Tech Report</option></select></label>
+              <label><span class="mono-label">Date</span><input name="date" placeholder="2026-12-28" /></label>
+            </div>
+            <label><span class="mono-label">Title *</span><input name="title" required placeholder="Article or paper title" /></label>
+            <div class="form-row-2">
+              <label><span class="mono-label">URL *</span><input name="url" required placeholder="https://medium.com/@ankitoffical24/..." /></label>
+              <label><span class="mono-label">Venue / Read Time</span><input name="meta" placeholder="6 min read · or Technical Report" /></label>
+            </div>
+            <label><span class="mono-label">Summary *</span><textarea name="summary" rows="3" required placeholder="Concise snippet — tags auto-detect on save"></textarea></label>
+            <label><span class="mono-label">Metrics (comma separated, papers)</span><input name="metrics" placeholder="8.92x speedup, 208 KiB SRAM" /></label>
+            <button type="submit" class="btn btn-primary">Commit to D1 →</button>
+            <p class="mono-data status-msg" id="writing-status"></p>
+          </form>
+          <aside class="hw-panel saved-card">
+            <div class="mono-label list-head">Saved in D1 (writing_entries)</div>
+            <ul class="draft-list" id="writing-list"></ul>
+          </aside>
+        </div>
+      </div>
+
+      <!-- TAB 5: Now Building & Resume URL -->
+      <div class="admin-pane" data-apane="settings" hidden>
+        <div class="admin-grid">
+          <form class="admin-form hw-panel" id="nb-form">
+            <div class="form-head"><span class="mono-label">Now Building Banner (D1 site_settings)</span></div>
+            <div class="form-row-2">
+              <label><span class="mono-label">Current Project *</span><input name="project" required value={SITE.nowBuilding.project} /></label>
+              <label><span class="mono-label">Last Updated</span><input name="lastUpdated" value={SITE.nowBuilding.lastUpdated} /></label>
+            </div>
+            <label><span class="mono-label">Repo URL</span><input name="repoUrl" value={SITE.nowBuilding.repoUrl} /></label>
+            <label><span class="mono-label">Summary *</span><textarea name="summary" rows="2" required>{SITE.nowBuilding.summary}</textarea></label>
+            <label><span class="mono-label">Latest Log Line</span><input name="log" placeholder="Short progress note prepended on /" /></label>
+            <button type="submit" class="btn btn-primary">Save Now Building to D1 →</button>
+            <p class="mono-data status-msg" id="nb-status"></p>
+          </form>
+
+          <form class="admin-form hw-panel" id="resume-form">
+            <div class="form-head"><span class="mono-label">Resume PDF Link</span></div>
+            <label><span class="mono-label">Resume URL</span><input name="resumeUrl" placeholder="/resume.pdf or https://..." value={SITE.resumeUrl} /></label>
+            <p class="mono-data" style="font-size:0.68rem;color:var(--ink-subtle);margin:0;">
+              Updates the primary sidebar and mobile header button immediately when set.
+            </p>
+            <button type="submit" class="btn btn-primary">Save Resume URL →</button>
+            <p class="mono-data status-msg" id="resume-status"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB 6: Backup / Sync -->
+      <div class="admin-pane" data-apane="backup" hidden>
+        <div class="hw-panel admin-form">
+          <div class="form-head"><span class="mono-label">Cloudflare D1 Backup &amp; Migration</span></div>
+          <p class="mono-data" style="color:var(--ink-muted);font-size:0.74rem;margin:0;">
+            Export a full JSON snapshot of all 5 D1 tables, import a backup JSON straight into D1, or push any old browser-local drafts into D1 in one click.
+          </p>
+          <div class="form-actions">
+            <button type="button" class="btn btn-primary" id="backup-dl-btn">Download D1 Snapshot JSON</button>
+            <button type="button" class="btn" id="migrate-local-btn">Migrate Old Local Drafts → D1</button>
+            <label class="btn" style="cursor:pointer;">
+              Import Backup JSON → D1
+              <input type="file" id="import-json-input" accept="application/json,.json" hidden />
+            </label>
+          </div>
+          <p class="mono-data status-msg" id="backup-status"></p>
+        </div>
+      </div>
+    </main>
   </div>
 
   <script>
-    const K_CARTS = 'ar09-custom-projects';
-    const K_CALL = 'portfolio-custom-callouts';
-    const K_COMP = 'portfolio-custom-competitions';
-    const K_WRITE = 'portfolio-custom-writing';
+    type AnyRow = Record<string, any>;
+    interface DbSnapshot {
+      projects: AnyRow[];
+      hero_callouts: AnyRow[];
+      competitions: AnyRow[];
+      writing_entries: AnyRow[];
+      site_settings: AnyRow[];
+    }
 
-    const read = (k: string) => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
-    const write = (k: string, v: unknown) => localStorage.setItem(k, JSON.stringify(v));
-    const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `item-${Date.now()}`;
+    let dbState: DbSnapshot = {
+      projects: [],
+      hero_callouts: [],
+      competitions: [],
+      writing_entries: [],
+      site_settings: [],
+    };
 
     const TECH_KW: [string, RegExp][] = [
       ['FPGA', /\bfpga\b|\bverilog\b|\bslg47910\b|\barty\b/i],
@@ -207,6 +340,116 @@ import { SITE } from '../data/site';
       const found = TECH_KW.filter(([, rx]) => rx.test(txt)).map(([l]) => l).slice(0, 5);
       return found.length ? found : ['Engineering'];
     };
+    const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || `item-${Date.now()}`;
+
+    const setStatus = (id: string, msg: string, isErr = false) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = msg;
+      el.style.color = isErr ? '#f87171' : 'var(--orange)';
+    };
+
+    const setConn = (text: string, state: 'ok' | 'warn' | 'locked') => {
+      const st = document.getElementById('conn-status');
+      const led = document.getElementById('conn-led');
+      if (st) st.textContent = text;
+      if (led) led.dataset.state = state;
+    };
+
+    const showWorkspace = (authed: boolean, configured: boolean, dbBound: boolean) => {
+      const gate = document.getElementById('auth-gate')!;
+      const ws = document.getElementById('admin-workspace')!;
+      const warn = document.getElementById('setup-warning')!;
+      const loginForm = document.getElementById('login-form') as HTMLFormElement;
+      const exportBtn = document.getElementById('export-all-btn')!;
+      const logoutBtn = document.getElementById('logout-btn')!;
+
+      if (!configured) {
+        gate.hidden = false; ws.hidden = true; warn.hidden = false;
+        loginForm.hidden = true; exportBtn.hidden = true; logoutBtn.hidden = true;
+        setConn('ADMIN_PASSWORD UNSET · LOCKED', 'warn');
+        return;
+      }
+      warn.hidden = true;
+      loginForm.hidden = false;
+      if (authed) {
+        gate.hidden = true; ws.hidden = false; exportBtn.hidden = false; logoutBtn.hidden = false;
+        setConn(dbBound ? 'CLOUDFLARE D1 CONNECTED · AUTHENTICATED' : 'AUTH OK · DB BINDING MISSING', dbBound ? 'ok' : 'warn');
+      } else {
+        gate.hidden = false; ws.hidden = true; exportBtn.hidden = true; logoutBtn.hidden = true;
+        setConn('LOCKED · PASSWORD REQUIRED', 'locked');
+      }
+    };
+
+    // Show/hide password toggle
+    const pwInput = document.getElementById('pw-input') as HTMLInputElement;
+    document.getElementById('pw-toggle')?.addEventListener('click', (e) => {
+      const btn = e.currentTarget as HTMLButtonElement;
+      const show = pwInput.type === 'password';
+      pwInput.type = show ? 'text' : 'password';
+      btn.textContent = show ? 'Hide' : 'Show';
+    });
+
+    async function apiJson(url: string, opts: RequestInit = {}) {
+      const res = await fetch(url, {
+        ...opts,
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error((data as { error?: string }).error || `HTTP ${res.status}`);
+      return data as AnyRow;
+    }
+
+    async function loadDb() {
+      const data = (await apiJson('/api/content?fresh=1', { method: 'GET' })) as unknown as DbSnapshot;
+      dbState = {
+        projects: data.projects || [],
+        hero_callouts: data.hero_callouts || [],
+        competitions: data.competitions || [],
+        writing_entries: data.writing_entries || [],
+        site_settings: data.site_settings || [],
+      };
+      renderAll();
+    }
+
+    // Boot auth check
+    async function boot() {
+      try {
+        const st = await apiJson('/api/auth', { method: 'GET' });
+        showWorkspace(Boolean(st.authenticated), Boolean(st.configured), Boolean(st.dbBound));
+        if (st.authenticated && st.dbBound) await loadDb();
+      } catch (err) {
+        setConn('OFFLINE · API UNAVAILABLE', 'warn');
+        setStatus('login-status', `API unreachable: ${(err as Error).message}`, true);
+      }
+    }
+
+    document.getElementById('login-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setStatus('login-status', 'Verifying...');
+      try {
+        const res = await apiJson('/api/auth', {
+          method: 'POST',
+          body: JSON.stringify({ password: pwInput.value }),
+        });
+        pwInput.value = '';
+        setStatus('login-status', '');
+        showWorkspace(true, true, Boolean(res.dbBound));
+        if (res.dbBound) await loadDb();
+      } catch (err) {
+        setStatus('login-status', (err as Error).message, true);
+      }
+    });
+
+    document.getElementById('logout-btn')?.addEventListener('click', async () => {
+      await fetch('/api/auth', { method: 'DELETE', credentials: 'same-origin' }).catch(() => {});
+      showWorkspace(false, true, true);
+    });
+
+    document.getElementById('refresh-db-btn')?.addEventListener('click', async () => {
+      try { await loadDb(); setConn('CLOUDFLARE D1 SYNCED', 'ok'); } catch (err) { setConn((err as Error).message, 'warn'); }
+    });
 
     // Tab switching
     const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-atab]'));
@@ -216,164 +459,451 @@ import { SITE } from '../data/site';
       panes.forEach((p) => { p.hidden = p.dataset.apane !== t.dataset.atab; });
     }));
 
-    function renderSimpleList(key: string, elId: string, labelFn: (x: Record<string, string>) => [string, string]) {
-      const el = document.getElementById(elId)!;
-      const arr = read(key) as Record<string, string>[];
+    function makeList(
+      elId: string,
+      rows: AnyRow[],
+      collection: string,
+      labelFn: (r: AnyRow) => [string, string],
+      onEdit?: (r: AnyRow) => void,
+      keyField = 'id'
+    ) {
+      const el = document.getElementById(elId);
+      if (!el) return;
       el.innerHTML = '';
-      if (!arr.length) { el.innerHTML = '<li class="mono-data" style="color:var(--ink-subtle);font-size:0.72rem;">None saved yet.</li>'; return; }
-      arr.forEach((item, idx) => {
-        const li = document.createElement('li'); li.className = 'draft-item hw-panel-inset';
+      if (!rows.length) {
+        const li = document.createElement('li');
+        li.className = 'mono-data';
+        li.style.cssText = 'color:var(--ink-subtle);font-size:0.72rem;';
+        li.textContent = 'No rows in D1 yet.';
+        el.appendChild(li);
+        return;
+      }
+      rows.forEach((row) => {
+        const li = document.createElement('li');
+        li.className = 'draft-item hw-panel-inset';
         const info = document.createElement('div');
-        const [a, b] = labelFn(item);
+        const [a, b] = labelFn(row);
         const st = document.createElement('strong'); st.textContent = a;
         const sm = document.createElement('span'); sm.className = 'mono-data'; sm.textContent = b;
         info.append(st, sm);
-        const del = document.createElement('button'); del.type = 'button'; del.className = 'btn btn-quiet'; del.textContent = 'Delete';
-        del.onclick = () => { arr.splice(idx, 1); write(key, arr); renderAll(); };
-        li.append(info, del); el.appendChild(li);
+
+        const acts = document.createElement('div');
+        acts.className = 'row-actions';
+        if (onEdit) {
+          const ed = document.createElement('button');
+          ed.type = 'button'; ed.className = 'btn btn-quiet'; ed.textContent = 'Edit';
+          ed.onclick = () => onEdit(row);
+          acts.appendChild(ed);
+        }
+        const del = document.createElement('button');
+        del.type = 'button'; del.className = 'btn btn-quiet'; del.textContent = 'Delete';
+        del.onclick = async () => {
+          try {
+            await apiJson(`/api/content?collection=${encodeURIComponent(collection)}&id=${encodeURIComponent(String(row[keyField]))}`, { method: 'DELETE' });
+            await loadDb();
+          } catch (err) {
+            alert(`Delete failed: ${(err as Error).message}`);
+          }
+        };
+        acts.appendChild(del);
+        li.append(info, acts);
+        el.appendChild(li);
       });
     }
 
-    const renderAll = () => {
-      renderSimpleList(K_CARTS, 'cart-list', (d) => [d.shortTitle || d.title, `${d.slot} · ${d.area}`]);
-      renderSimpleList(K_COMP, 'comp-list', (d) => [d.title, `${d.kind.toUpperCase()} · ${d.status}`]);
-      renderSimpleList(K_WRITE, 'writing-list', (d) => [d.title, `${d.entryType === 'paper' ? 'PAPER' : 'MEDIUM'} · ${d.date}`]);
-      const ovEl = document.getElementById('callout-list');
-      if (ovEl) {
-        let ov: Record<string, { exp?: string; note?: string }> = {};
-        try { ov = JSON.parse(localStorage.getItem(K_CALL) || '{}'); } catch {}
-        const keys = Object.keys(ov);
-        ovEl.innerHTML = '';
-        if (!keys.length) { ovEl.innerHTML = '<li class="mono-data" style="color:var(--ink-subtle);font-size:0.72rem;">Using built-in callouts.</li>'; }
-        keys.forEach((k) => {
-          const li = document.createElement('li'); li.className = 'draft-item hw-panel-inset';
-          const info = document.createElement('div');
-          const st = document.createElement('strong'); st.textContent = k;
-          const sm = document.createElement('span'); sm.className = 'mono-data'; sm.textContent = ov[k].exp || ov[k].note || 'updated';
-          info.append(st, sm);
-          const del = document.createElement('button'); del.type = 'button'; del.className = 'btn btn-quiet'; del.textContent = 'Reset';
-          del.onclick = () => { delete ov[k]; localStorage.setItem(K_CALL, JSON.stringify(ov)); renderAll(); };
-          li.append(info, del); ovEl.appendChild(li);
-        });
-      }
+    const cartForm = document.getElementById('cart-form') as HTMLFormElement;
+    const compForm = document.getElementById('comp-form') as HTMLFormElement;
+    const writingForm = document.getElementById('writing-form') as HTMLFormElement;
+    const calloutForm = document.getElementById('callout-form') as HTMLFormElement;
+    const nbForm = document.getElementById('nb-form') as HTMLFormElement;
+    const resumeForm = document.getElementById('resume-form') as HTMLFormElement;
+
+    const setField = (form: HTMLFormElement, name: string, val: unknown) => {
+      const f = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null;
+      if (!f) return;
+      if (f instanceof HTMLInputElement && f.type === 'checkbox') f.checked = Boolean(val);
+      else f.value = val == null ? '' : String(val);
     };
 
-    (document.getElementById('callout-form') as HTMLFormElement)?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.currentTarget as HTMLFormElement); const g = (k: string) => String(fd.get(k) || '').trim();
-      let ov: Record<string, Record<string, string>> = {};
-      try { ov = JSON.parse(localStorage.getItem(K_CALL) || '{}'); } catch {}
-      const id = g('id');
-      const patch: Record<string, string> = {};
-      if (g('exp')) patch.exp = g('exp');
-      if (g('note')) patch.note = g('note');
-      if (g('linkLabel')) patch.linkLabel = g('linkLabel');
-      if (g('linkHref')) patch.linkHref = g('linkHref');
-      ov[id] = { ...(ov[id] || {}), ...patch };
-      localStorage.setItem(K_CALL, JSON.stringify(ov));
-      renderAll();
-      document.getElementById('callout-status')!.textContent = `Updated "${id}" — visible immediately on /!`;
-    });
+    const renderAll = () => {
+      const setK = (id: string, n: number) => { const el = document.getElementById(id); if (el) el.textContent = String(n); };
+      setK('kpi-projects', dbState.projects.length);
+      setK('kpi-callouts', dbState.hero_callouts.length);
+      setK('kpi-comps', dbState.competitions.length);
+      setK('kpi-writing', dbState.writing_entries.length);
+      setK('kpi-settings', dbState.site_settings.length);
 
-    const cartForm = document.getElementById('cart-form') as HTMLFormElement;
-    const readCart = () => {
-      const fd = new FormData(cartForm); const g = (k: string) => String(fd.get(k) || '').trim();
-      const title = g('title') || 'Draft Cartridge'; const shortTitle = g('shortTitle') || title.slice(0, 14);
-      const results = g('resultsRaw').split('\n').filter(Boolean).map((ln) => { const [l, ...r] = ln.split('='); return { label: l.trim(), value: r.join('=').trim() || '—' }; });
+      makeList('cart-list', dbState.projects, 'projects',
+        (d) => [d.shortTitle || d.title, `${d.slot} · ${d.area}${d.hidden ? ' · HIDDEN' : ''}`],
+        (d) => {
+          setField(cartForm, 'id', d.id);
+          setField(cartForm, 'slot', d.slot);
+          setField(cartForm, 'sortOrder', d.sortOrder);
+          setField(cartForm, 'title', d.title);
+          setField(cartForm, 'shortTitle', d.shortTitle);
+          setField(cartForm, 'codename', d.codename);
+          setField(cartForm, 'area', d.area);
+          setField(cartForm, 'type', d.type);
+          setField(cartForm, 'shellColor', d.shellColor);
+          setField(cartForm, 'labelInk', d.labelInk);
+          setField(cartForm, 'hidden', d.hidden);
+          setField(cartForm, 'oneLineResult', d.oneLineResult);
+          setField(cartForm, 'mediaUrl', d.mediaUrl);
+          setField(cartForm, 'posterUrl', d.posterUrl);
+          setField(cartForm, 'repoUrl', d.repoUrl);
+          setField(cartForm, 'liveUrl', d.liveUrl);
+          setField(cartForm, 'tags', (d.tags || []).join(', '));
+          setField(cartForm, 'resultsRaw', (d.results || []).map((r: { label: string; value: string }) => `${r.label} = ${r.value}`).join('\n'));
+          setField(cartForm, 'problem', d.problem);
+          setField(cartForm, 'design', d.design);
+          setField(cartForm, 'role', d.role);
+          setField(cartForm, 'wouldChange', d.wouldChange);
+          document.getElementById('cart-form-mode')!.textContent = `Editing: ${d.id}`;
+        }
+      );
+
+      makeList('callout-list', dbState.hero_callouts, 'hero_callouts',
+        (d) => [d.id, d.exp || d.note || d.title || 'override'],
+        (d) => {
+          setField(calloutForm, 'id', d.id);
+          setField(calloutForm, 'tag', d.tag);
+          setField(calloutForm, 'title', d.title);
+          setField(calloutForm, 'exp', d.exp);
+          setField(calloutForm, 'note', d.note);
+          setField(calloutForm, 'linkLabel', d.linkLabel);
+          setField(calloutForm, 'linkHref', d.linkHref);
+        }
+      );
+
+      makeList('comp-list', dbState.competitions, 'competitions',
+        (d) => [d.title, `${String(d.kind).toUpperCase()} · ${d.status}`],
+        (d) => {
+          setField(compForm, 'id', d.id);
+          setField(compForm, 'kind', d.kind);
+          setField(compForm, 'status', d.status);
+          setField(compForm, 'title', d.title);
+          setField(compForm, 'event', d.event);
+          setField(compForm, 'date', d.date);
+          setField(compForm, 'url', d.url);
+          setField(compForm, 'summary', d.summary);
+          setField(compForm, 'hidden', d.hidden);
+          document.getElementById('comp-form-mode')!.textContent = `Editing: ${d.id}`;
+        }
+      );
+
+      makeList('writing-list', dbState.writing_entries, 'writing_entries',
+        (d) => [d.title, `${d.entryType === 'paper' ? 'PAPER' : 'MEDIUM'} · ${d.date}`],
+        (d) => {
+          setField(writingForm, 'id', d.id);
+          setField(writingForm, 'entryType', d.entryType);
+          setField(writingForm, 'date', d.date);
+          setField(writingForm, 'title', d.title);
+          setField(writingForm, 'url', d.url);
+          setField(writingForm, 'meta', d.meta);
+          setField(writingForm, 'summary', d.summary);
+          setField(writingForm, 'metrics', (d.metrics || []).join(', '));
+          document.getElementById('writing-form-mode')!.textContent = `Editing: ${d.id}`;
+        }
+      );
+
+      const nb = dbState.site_settings.find((s) => s.key === 'now_building')?.value as AnyRow | undefined;
+      if (nb) {
+        if (nb.project) setField(nbForm, 'project', nb.project);
+        if (nb.lastUpdated) setField(nbForm, 'lastUpdated', nb.lastUpdated);
+        if (nb.repoUrl) setField(nbForm, 'repoUrl', nb.repoUrl);
+        if (nb.summary) setField(nbForm, 'summary', nb.summary);
+        if (nb.log) setField(nbForm, 'log', nb.log);
+      }
+      const resUrl = dbState.site_settings.find((s) => s.key === 'resume_url')?.value;
+      if (typeof resUrl === 'string') setField(resumeForm, 'resumeUrl', resUrl);
+    };
+
+    const readCartPayload = () => {
+      const fd = new FormData(cartForm);
+      const g = (k: string) => String(fd.get(k) || '').trim();
+      const title = g('title');
+      const shortTitle = g('shortTitle') || title.slice(0, 18);
+      const results = g('resultsRaw').split('\n').filter(Boolean).map((ln) => {
+        const [l, ...r] = ln.split('=');
+        return { label: l.trim(), value: r.join('=').trim() || '—' };
+      });
       return {
-        id: slug(shortTitle), slot: g('slot') || 'DRAFT', title, shortTitle, codename: g('codename') || 'CUSTOM',
-        area: g('area') || 'FPGA', type: g('type') || 'video', demoId: null,
-        mediaUrl: g('mediaUrl') || null, posterUrl: g('posterUrl') || null, mediaCaption: null,
-        mediaIsVideo: /\.(mp4|webm|mov)(\?|$)/i.test(g('mediaUrl')),
-        oneLineResult: g('oneLineResult'), tags: g('tags').split(',').map((t) => t.trim()).filter(Boolean),
-        shellColor: g('shellColor') || '#ff5a1f', labelInk: g('labelInk') || '#f6f4ef', labelAccent: '#1f1e1c',
-        repoUrl: g('repoUrl') || null, liveUrl: null, updatedAt: new Date().toISOString().slice(0, 10),
-        problem: g('problem') || '—', role: '—', design: g('design') || '—',
-        results: results.length ? results : [{ label: 'Status', value: 'Local Draft' }], wouldChange: '—', hidden: false,
+        id: g('id') || slug(shortTitle),
+        sortOrder: Number(g('sortOrder')) || 50,
+        slot: g('slot') || 'CART',
+        title,
+        shortTitle,
+        codename: g('codename') || 'CUSTOM',
+        area: g('area') || 'SYS',
+        type: g('type') || 'info',
+        shellColor: g('shellColor') || '#ff5a1f',
+        labelInk: g('labelInk') || '#f6f4ef',
+        hidden: (cartForm.elements.namedItem('hidden') as HTMLInputElement).checked,
+        oneLineResult: g('oneLineResult'),
+        mediaUrl: g('mediaUrl') || null,
+        posterUrl: g('posterUrl') || null,
+        repoUrl: g('repoUrl') || null,
+        liveUrl: g('liveUrl') || null,
+        tags: g('tags').split(',').map((t) => t.trim()).filter(Boolean),
+        results,
+        problem: g('problem'),
+        design: g('design'),
+        role: g('role'),
+        wouldChange: g('wouldChange'),
+        updatedAt: new Date().toISOString().slice(0, 10),
       };
     };
-    cartForm.addEventListener('submit', (e) => {
+
+    cartForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const item = readCart(); const arr = read(K_CARTS);
-      const idx = arr.findIndex((x: { id: string }) => x.id === item.id);
-      if (idx >= 0) arr[idx] = item; else arr.push(item);
-      write(K_CARTS, arr); renderAll();
-      document.getElementById('cart-status')!.textContent = `Saved "${item.shortTitle}" — visible now on /#projects`;
+      setStatus('cart-status', 'Saving to Cloudflare D1...');
+      try {
+        const item = readCartPayload();
+        await apiJson('/api/content', { method: 'POST', body: JSON.stringify({ collection: 'projects', item }) });
+        await loadDb();
+        setStatus('cart-status', `Saved "${item.id}" to real D1 database.`);
+      } catch (err) {
+        setStatus('cart-status', (err as Error).message, true);
+      }
     });
+
+    document.getElementById('cart-clear-btn')?.addEventListener('click', () => {
+      cartForm.reset();
+      document.getElementById('cart-form-mode')!.textContent = 'New / Update Cartridge';
+    });
+
     document.getElementById('download-md-btn')?.addEventListener('click', () => {
-      const p = readCart();
-      const md = `---\norder: 50\nslot: ${JSON.stringify(p.slot)}\ntitle: ${JSON.stringify(p.title)}\nshortTitle: ${JSON.stringify(p.shortTitle)}\ncodename: ${JSON.stringify(p.codename)}\narea: ${JSON.stringify(p.area)}\ntype: ${JSON.stringify(p.type)}\noneLineResult: ${JSON.stringify(p.oneLineResult)}\ntags: ${JSON.stringify(p.tags)}\nshellColor: ${JSON.stringify(p.shellColor)}\nlabelAccent: "#1f1e1c"\nlabelInk: ${JSON.stringify(p.labelInk)}\nartVariant: "fireworks"\nupdatedAt: ${JSON.stringify(p.updatedAt)}\nproblem: ${JSON.stringify(p.problem)}\nrole: "—"\ndesign: ${JSON.stringify(p.design)}\nresults:\n${p.results.map((r) => `  - label: ${JSON.stringify(r.label)}\n    value: ${JSON.stringify(r.value)}`).join('\n')}\nwouldChange: "—"\n---\n`;
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' })); a.download = `${p.id}.md`; a.click();
+      const p = readCartPayload();
+      const md = `---\norder: ${p.sortOrder}\nslot: ${JSON.stringify(p.slot)}\ntitle: ${JSON.stringify(p.title)}\nshortTitle: ${JSON.stringify(p.shortTitle)}\ncodename: ${JSON.stringify(p.codename)}\narea: ${JSON.stringify(p.area)}\ntype: ${JSON.stringify(p.type)}\noneLineResult: ${JSON.stringify(p.oneLineResult)}\ntags: ${JSON.stringify(p.tags)}\nshellColor: ${JSON.stringify(p.shellColor)}\nlabelAccent: "#1f1e1c"\nlabelInk: ${JSON.stringify(p.labelInk)}\nupdatedAt: ${JSON.stringify(p.updatedAt)}\nproblem: ${JSON.stringify(p.problem || '—')}\nrole: ${JSON.stringify(p.role || '—')}\ndesign: ${JSON.stringify(p.design || '—')}\nresults:\n${p.results.map((r) => `  - label: ${JSON.stringify(r.label)}\n    value: ${JSON.stringify(r.value)}`).join('\n')}\nwouldChange: ${JSON.stringify(p.wouldChange || '—')}\n---\n`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
+      a.download = `${p.id}.md`;
+      a.click();
     });
 
-    (document.getElementById('comp-form') as HTMLFormElement).addEventListener('submit', (e) => {
+    calloutForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const fd = new FormData(e.currentTarget as HTMLFormElement); const g = (k: string) => String(fd.get(k) || '').trim();
-      const arr = read(K_COMP);
-      arr.push({ id: slug(g('title')), kind: g('kind'), title: g('title'), event: g('event'), date: g('date') || '2026', status: g('status') || 'ENTRY', url: g('url') || '', summary: g('summary') });
-      write(K_COMP, arr); renderAll();
-      document.getElementById('comp-status')!.textContent = 'Saved — visible now on /#proof';
+      setStatus('callout-status', 'Saving override to D1...');
+      try {
+        const fd = new FormData(calloutForm);
+        const g = (k: string) => String(fd.get(k) || '').trim();
+        const id = g('id');
+        await apiJson('/api/content', {
+          method: 'POST',
+          body: JSON.stringify({
+            collection: 'hero_callouts',
+            item: { id, tag: g('tag'), title: g('title'), exp: g('exp'), note: g('note'), linkLabel: g('linkLabel'), linkHref: g('linkHref') },
+          }),
+        });
+        await loadDb();
+        setStatus('callout-status', `Saved override "${id}" to D1.`);
+      } catch (err) {
+        setStatus('callout-status', (err as Error).message, true);
+      }
     });
 
-    (document.getElementById('writing-form') as HTMLFormElement).addEventListener('submit', (e) => {
+    compForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const fd = new FormData(e.currentTarget as HTMLFormElement); const g = (k: string) => String(fd.get(k) || '').trim();
-      const tags = autoTags(`${g('title')} ${g('summary')}`);
-      const arr = read(K_WRITE);
-      arr.unshift({
-        entryType: g('entryType'), title: g('title'), url: g('url'),
-        date: g('date') || new Date().toISOString().slice(0, 10),
-        meta: g('meta') || (g('entryType') === 'paper' ? 'Technical Report' : 'Medium Article'),
-        summary: g('summary'),
-        metrics: g('metrics').split(',').map((m) => m.trim()).filter(Boolean),
-        tags,
-      });
-      write(K_WRITE, arr); renderAll();
-      document.getElementById('writing-status')!.textContent = `Saved with auto-detected tags: ${tags.join(', ')}`;
+      setStatus('comp-status', 'Saving to D1...');
+      try {
+        const fd = new FormData(compForm);
+        const g = (k: string) => String(fd.get(k) || '').trim();
+        const item = {
+          id: g('id') || slug(g('title')),
+          kind: g('kind'),
+          status: g('status') || 'ENTRY',
+          title: g('title'),
+          event: g('event'),
+          date: g('date') || new Date().toISOString().slice(0, 10),
+          url: g('url') || null,
+          summary: g('summary'),
+          hidden: (compForm.elements.namedItem('hidden') as HTMLInputElement).checked,
+        };
+        await apiJson('/api/content', { method: 'POST', body: JSON.stringify({ collection: 'competitions', item }) });
+        await loadDb();
+        setStatus('comp-status', `Saved "${item.id}" to D1.`);
+      } catch (err) {
+        setStatus('comp-status', (err as Error).message, true);
+      }
+    });
+    document.getElementById('comp-clear-btn')?.addEventListener('click', () => {
+      compForm.reset();
+      document.getElementById('comp-form-mode')!.textContent = 'New / Update Entry';
+    });
+
+    writingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setStatus('writing-status', 'Saving to D1...');
+      try {
+        const fd = new FormData(writingForm);
+        const g = (k: string) => String(fd.get(k) || '').trim();
+        const tags = autoTags(`${g('title')} ${g('summary')}`);
+        const item = {
+          id: g('id') || slug(g('title')),
+          entryType: g('entryType'),
+          date: g('date') || new Date().toISOString().slice(0, 10),
+          title: g('title'),
+          url: g('url'),
+          meta: g('meta') || (g('entryType') === 'paper' ? 'Technical Report' : 'Medium Article'),
+          summary: g('summary'),
+          metrics: g('metrics').split(',').map((m) => m.trim()).filter(Boolean),
+          tags,
+        };
+        await apiJson('/api/content', { method: 'POST', body: JSON.stringify({ collection: 'writing_entries', item }) });
+        await loadDb();
+        setStatus('writing-status', `Saved "${item.id}" to D1 (tags: ${tags.join(', ')}).`);
+      } catch (err) {
+        setStatus('writing-status', (err as Error).message, true);
+      }
+    });
+    document.getElementById('writing-clear-btn')?.addEventListener('click', () => {
+      writingForm.reset();
+      document.getElementById('writing-form-mode')!.textContent = 'New / Update Article or Paper';
+    });
+
+    nbForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setStatus('nb-status', 'Saving to D1...');
+      try {
+        const fd = new FormData(nbForm);
+        const g = (k: string) => String(fd.get(k) || '').trim();
+        await apiJson('/api/content', {
+          method: 'POST',
+          body: JSON.stringify({
+            collection: 'site_settings',
+            item: {
+              key: 'now_building',
+              description: 'Now Building banner override',
+              value: { project: g('project'), lastUpdated: g('lastUpdated'), repoUrl: g('repoUrl'), summary: g('summary'), log: g('log') },
+            },
+          }),
+        });
+        await loadDb();
+        setStatus('nb-status', 'Updated Now Building in D1.');
+      } catch (err) {
+        setStatus('nb-status', (err as Error).message, true);
+      }
+    });
+
+    resumeForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setStatus('resume-status', 'Saving to D1...');
+      try {
+        const fd = new FormData(resumeForm);
+        const resumeUrl = String(fd.get('resumeUrl') || '').trim();
+        await apiJson('/api/content', {
+          method: 'POST',
+          body: JSON.stringify({
+            collection: 'site_settings',
+            item: { key: 'resume_url', description: 'Primary sidebar/mobile resume link', value: resumeUrl },
+          }),
+        });
+        await loadDb();
+        setStatus('resume-status', 'Saved Resume URL to D1.');
+      } catch (err) {
+        setStatus('resume-status', (err as Error).message, true);
+      }
     });
 
     const downloadBackup = () => {
-      let callouts = {}; try { callouts = JSON.parse(localStorage.getItem(K_CALL) || '{}'); } catch {}
-      const data = { cartridges: read(K_CARTS), callouts, competitions: read(K_COMP), writing: read(K_WRITE) };
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = 'portfolio-admin-backup.json'; a.click();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(dbState, null, 2)], { type: 'application/json' }));
+      a.download = `ankit-portfolio-d1-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
     };
     document.getElementById('export-all-btn')?.addEventListener('click', downloadBackup);
     document.getElementById('backup-dl-btn')?.addEventListener('click', downloadBackup);
-    document.getElementById('clear-all-btn')?.addEventListener('click', () => {
-      localStorage.removeItem(K_CARTS); localStorage.removeItem(K_CALL); localStorage.removeItem(K_COMP); localStorage.removeItem(K_WRITE);
-      renderAll(); document.getElementById('backup-status')!.textContent = 'All local drafts cleared.';
+
+    document.getElementById('migrate-local-btn')?.addEventListener('click', async () => {
+      try {
+        const readArr = (k: string) => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
+        let callouts = {}; try { callouts = JSON.parse(localStorage.getItem('portfolio-custom-callouts') || '{}'); } catch {}
+        const payload = {
+          action: 'import_bulk',
+          cartridges: readArr('ar09-custom-projects'),
+          callouts,
+          competitions: readArr('portfolio-custom-competitions'),
+          writing: readArr('portfolio-custom-writing'),
+        };
+        const res = await apiJson('/api/content', { method: 'POST', body: JSON.stringify(payload) });
+        await loadDb();
+        setStatus('backup-status', `Migrated to D1: ${JSON.stringify(res.imported)}`);
+      } catch (err) {
+        setStatus('backup-status', (err as Error).message, true);
+      }
     });
 
-    renderAll();
+    document.getElementById('import-json-input')?.addEventListener('change', async (e) => {
+      const file = (e.currentTarget as HTMLInputElement).files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const res = await apiJson('/api/content', { method: 'POST', body: JSON.stringify({ action: 'import_bulk', ...parsed }) });
+        await loadDb();
+        setStatus('backup-status', `Imported into D1: ${JSON.stringify(res.imported)}`);
+      } catch (err) {
+        setStatus('backup-status', (err as Error).message, true);
+      }
+    });
+
+    boot();
   </script>
 </BaseLayout>
 
 <style>
-  .admin-shell { max-width: 1120px; margin: 0 auto; padding: 24px 18px 64px; display: flex; flex-direction: column; gap: 16px; }
+  .admin-shell { max-width: 1140px; margin: 0 auto; padding: 24px 18px 64px; display: flex; flex-direction: column; gap: 16px; }
   .admin-header { padding: 16px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-  .admin-title { font-size: 1.55rem; }
+  .brand-lockup { display: flex; align-items: center; gap: 12px; }
+  .status-led { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-subtle); box-shadow: 0 0 0 3px rgba(255,255,255,0.06); }
+  .status-led[data-state='ok'] { background: #38e58d; box-shadow: 0 0 10px rgba(56,229,141,0.55); }
+  .status-led[data-state='warn'] { background: #fbbf24; box-shadow: 0 0 10px rgba(251,191,36,0.55); }
+  .status-led[data-state='locked'] { background: var(--orange); box-shadow: 0 0 10px rgba(255,90,31,0.55); }
+  .admin-title { font-size: 1.5rem; margin: 2px 0 0; }
   .admin-header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .admin-note { padding: 12px 16px; font-size: 0.72rem; color: var(--ink-muted); }
 
-  .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .auth-gate { padding: 48px 24px; display: grid; place-items: center; }
+  .auth-card { width: min(100%, 440px); display: flex; flex-direction: column; gap: 12px; }
+  .auth-kicker { color: var(--orange); }
+  .auth-card h2 { font-size: 1.55rem; margin: 0; }
+  .auth-copy { font-size: 0.88rem; color: var(--ink-muted); margin: 0; line-height: 1.5; }
+  .setup-box { padding: 14px; font-size: 0.74rem; line-height: 1.55; color: #fbbf24; border-left: 3px solid #fbbf24; }
+  .login-form { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .login-form label { display: flex; flex-direction: column; gap: 5px; }
+  .pw-wrap { display: flex; gap: 8px; }
+  .pw-wrap input { flex: 1; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--seam-strong); background: var(--shell); color: var(--ink); font-family: var(--font-mono); font-size: 0.86rem; }
+  .pw-toggle { flex-shrink: 0; }
+
+  .kpi-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .kpi-card { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+  .kpi-card strong { font-family: var(--font-display); font-size: 1.45rem; line-height: 1; color: var(--ink); }
+
+  .sync-banner { padding: 10px 14px; font-size: 0.72rem; color: var(--ink-muted); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
   .a-tab { padding: 7px 14px; border-radius: 6px; border: 1px solid var(--seam-strong); background: var(--panel); color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.72rem; cursor: pointer; }
   .a-tab.is-on { background: var(--orange); border-color: var(--orange-deep); color: #fff; font-weight: 600; }
 
-  .admin-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr); gap: 18px; align-items: start; }
+  .admin-grid { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(260px, 0.62fr); gap: 18px; align-items: start; }
   .admin-form { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .form-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--seam); }
   .admin-form label { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .admin-form input, .admin-form select, .admin-form textarea { padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--seam-strong); background: var(--shell); color: var(--ink); font-family: var(--font-body); font-size: 0.84rem; }
+  .admin-form label.checkbox-label { flex-direction: row; align-items: center; gap: 8px; align-self: end; padding-bottom: 8px; font-size: 0.8rem; color: var(--ink-muted); cursor: pointer; }
+  .admin-form input:not([type='checkbox']), .admin-form select, .admin-form textarea { padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--seam-strong); background: var(--shell); color: var(--ink); font-family: var(--font-body); font-size: 0.84rem; }
   .admin-form input[type='color'] { padding: 2px; width: 46px; height: 34px; }
   .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .form-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .status-msg { font-size: 0.7rem; color: var(--orange); min-height: 1.2em; }
+  .form-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .status-msg { font-size: 0.72rem; color: var(--orange); min-height: 1.2em; margin: 0; }
 
   .saved-card { padding: 16px; }
+  .list-head { margin-bottom: 10px; }
   .draft-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  :global(.draft-item) { padding: 9px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  :global(.draft-item) { padding: 10px 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   :global(.draft-item strong) { display: block; font-size: 0.82rem; }
   :global(.draft-item span) { font-size: 0.62rem; color: var(--ink-subtle); }
+  :global(.row-actions) { display: flex; gap: 6px; flex-shrink: 0; }
 
-  @media (max-width: 900px) { .admin-grid, .form-row-2, .form-row-3 { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-grid, .form-row-2, .form-row-3 { grid-template-columns: 1fr; }
+  }
 </style>

@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "vercel-api"],
+  "exclude": ["dist", "vercel-api", "functions"],
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {

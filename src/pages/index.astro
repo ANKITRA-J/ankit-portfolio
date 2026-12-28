@@ -51,13 +51,13 @@ import { SITE } from '../data/site';
         <div class="now-banner hw-panel reveal-fade" id="now">
           <div class="now-top">
             <div>
-              <span class="mono-label">Now Building · Updated {SITE.nowBuilding.lastUpdated}</span>
-              <h3>{SITE.nowBuilding.project}</h3>
+              <span class="mono-label" id="nb-label">Now Building · Updated {SITE.nowBuilding.lastUpdated}</span>
+              <h3 id="nb-project">{SITE.nowBuilding.project}</h3>
             </div>
-            <a class="btn btn-quiet" href={SITE.nowBuilding.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="btn btn-quiet" id="nb-repo" href={SITE.nowBuilding.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
-          <p>{SITE.nowBuilding.summary}</p>
-          <div class="now-logs-inline mono-data">
+          <p id="nb-summary">{SITE.nowBuilding.summary}</p>
+          <div class="now-logs-inline mono-data" id="nb-logs">
             {SITE.nowBuilding.logs.slice(0, 2).map((l) => (
               <span><strong>{l.date}:</strong> {l.entry}</span>
             ))}

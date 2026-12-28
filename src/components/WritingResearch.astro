@@ -28,7 +28,7 @@ import { SITE } from '../data/site';
   <div class="writing-pane" data-writing-pane="blog">
     <div class="articles-grid" id="medium-articles-grid">
       {mediumData.articles.map((art) => (
-        <a class="hw-panel article-card reveal-fade" href={art.url} target="_blank" rel="noopener noreferrer">
+        <a class="hw-panel article-card reveal-fade" data-writing-id={art.url} href={art.url} target="_blank" rel="noopener noreferrer">
           <div class="art-meta mono-data">
             <span>{art.source === 'medium-rss' ? 'MEDIUM' : 'TECHNICAL NOTE'}</span>
             <span>{art.date} · {art.readTime}</span>
@@ -51,7 +51,7 @@ import { SITE } from '../data/site';
   <div class="writing-pane" data-writing-pane="papers" hidden>
     <div class="papers-list" id="research-papers-list">
       {SITE.researchPapers.map((paper) => (
-        <a class="hw-panel paper-card" href={paper.url} target="_blank" rel="noopener noreferrer">
+        <a class="hw-panel paper-card" data-writing-id={paper.url} href={paper.url} target="_blank" rel="noopener noreferrer">
           <div class="paper-top">
             <span class="mono-label">{paper.venue}</span>
             <span class="mono-data paper-date">{paper.date}</span>
