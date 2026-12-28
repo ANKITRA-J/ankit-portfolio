@@ -602,9 +602,15 @@ function initSiliconHero() {
     if (sRect.width === 0 || sRect.height === 0) return;
     svg.setAttribute('viewBox', `0 0 ${sRect.width} ${sRect.height}`);
 
+    const markerDefs = activeTab.callouts
+      .map(
+        (b) =>
+          `<marker id="arr-${b.id}" viewBox="0 0 12 8" refX="11.5" refY="4" markerWidth="8" markerHeight="5.5" orient="auto"><path d="M0 1 L6 4 L0 7 Z" fill="${b.accent}"/></marker>`
+      )
+      .join('');
     const defs = `<defs>
-      <marker id="arr-idle" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L7 4 L0 7 Z" fill="rgba(148,163,184,0.68)"/></marker>
-      <marker id="arr-hot" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L7 4 L0 7 Z" fill="#ff6b2b"/></marker>
+      <marker id="arr-idle" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6.5" markerHeight="5" orient="auto"><path d="M0 1 L6 4 L0 7 Z" fill="rgba(148,163,184,0.68)"/></marker>
+      ${markerDefs}
     </defs>`;
 
     const parts: string[] = [defs];
@@ -623,14 +629,18 @@ function initSiliconHero() {
       const cy = cR.top + cR.height / 2 - sRect.top;
       const kneeX = isLeftSide ? cx + 16 : cx - 16;
       const hot = b.id === activeBlockId;
-      const col = hot ? b.accent : 'rgba(148, 163, 184, 0.58)';
-      const sw = hot ? 2 : 1.25;
-      const marker = hot ? 'url(#arr-hot)' : 'url(#arr-idle)';
+      const col = hot ? b.accent : 'rgba(148, 163, 184, 0.56)';
+      const sw = hot ? 1.9 : 1.15;
+      const marker = hot ? `url(#arr-${b.id})` : 'url(#arr-idle)';
+      const ring = hot
+        ? `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="5.5" fill="rgba(6,9,14,0.45)" stroke="${b.accent}" stroke-width="1.4" /><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="2" fill="${b.accent}" />`
+        : `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="2.2" fill="${col}" />`;
 
-      // Arrow runs cleanly from card -> elbow -> straight into hardware block anchor!
+      // Arrow runs cleanly from card -> elbow -> straight into exact die-zone pinpoint reticle!
       parts.push(
         `<polyline points="${cx.toFixed(1)},${cy.toFixed(1)} ${kneeX.toFixed(1)},${cy.toFixed(1)} ${ax.toFixed(1)},${ay.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" marker-end="${marker}" />` +
-        `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.5" fill="${col}" />`
+        `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.5" fill="${col}" />` +
+        ring
       );
     });
     svg.innerHTML = parts.join('');
@@ -743,7 +753,7 @@ function initSiliconHero() {
   if ('ResizeObserver' in window) new ResizeObserver(() => scheduleLeaderDraw()).observe(stage);
 
   applyTilt(22, -20);
-  selectTab('FPGA');
+  selectTab('GPU');
 }
 
 /* --------------------------------------------------------------------------

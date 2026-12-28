@@ -684,7 +684,8 @@ const clientProjects = allProjects.map((p) => ({
 
   @media (max-width: 1080px) {
     .deck-layout { grid-template-columns: 1fr; }
-    .project-spec { position: static; height: auto; }
+    .project-spec { position: static; height: auto; overflow: visible; }
+    .spec-tab-body { flex: none; overflow-y: visible; }
   }
 
   @media (max-width: 760px) {
