@@ -12,6 +12,7 @@ interface CalloutItem {
   matchAreas: string[];
   side: 'left' | 'right';
   slot: number;
+  route?: 'over';
   traceIdx: number;
   accent: string;
   linkLabel: string;
@@ -44,6 +45,7 @@ const TABS: HeroTab[] = [
         matchAreas: ['GPU'],
         side: 'left',
         slot: 0,
+        route: 'over',
         traceIdx: 0,
         accent: '#38bdf8',
         linkLabel: 'SW / Stack →',
@@ -76,6 +78,7 @@ const TABS: HeroTab[] = [
         matchAreas: ['GPU'],
         side: 'right',
         slot: 0,
+        route: 'over',
         traceIdx: 1,
         accent: '#38e58d',
         linkLabel: 'PyroCore →',
@@ -220,6 +223,7 @@ const TABS: HeroTab[] = [
         matchAreas: ['FPGA', 'GPU'],
         side: 'right',
         slot: 0,
+        route: 'over',
         traceIdx: 1,
         accent: '#ff6b2b',
         linkLabel: 'SQC-1 →',
@@ -258,7 +262,7 @@ const TABS: HeroTab[] = [
         note: 'shrike-print (Android OTG), docscan, radio-app, echocare, BinaryType.',
         matchTags: ['Kotlin', 'Android OTG', 'TypeScript', 'React', 'Web Serial', 'Jetpack Compose', 'CameraX', 'Media3', 'HLS', 'Supabase'],
         matchAreas: [],
-        side: 'left',
+        side: 'right',
         slot: 0,
         traceIdx: 0,
         accent: '#38bdf8',
@@ -274,7 +278,7 @@ const TABS: HeroTab[] = [
         note: '1.35 MB native ShrikeFly Control Center, spotlight (Win), Enigma GUI.',
         matchTags: ['C++/ImGui', 'Python', 'PyQt5', 'OpenCV', 'CLI', 'DSP'],
         matchAreas: [],
-        side: 'left',
+        side: 'right',
         slot: 1,
         traceIdx: 1,
         accent: '#fbbf24',
@@ -291,7 +295,7 @@ const TABS: HeroTab[] = [
         matchTags: ['SNN', 'INT8/Q8V16', 'Connectome', 'OpenCV', 'Python'],
         matchAreas: [],
         side: 'right',
-        slot: 0,
+        slot: 2,
         traceIdx: 2,
         accent: '#38e58d',
         linkLabel: 'Kaggle →',
@@ -307,7 +311,7 @@ const TABS: HeroTab[] = [
         matchTags: ['ESP32-S3', 'Rust', 'USB Host', 'zlib', 'Verilog', 'ADC', 'CRC-8'],
         matchAreas: ['FPGA'],
         side: 'right',
-        slot: 1,
+        slot: 3,
         traceIdx: 3,
         accent: '#ff6b2b',
         linkLabel: 'Systems →',
@@ -542,8 +546,8 @@ const TABS: HeroTab[] = [
                   data-target="#systems"
                   aria-label="Center GPU silicon die (PyroCore mini-GPU)"
                 >
-                  <span class="die-tag-chip pos-above">GPU CORE</span>
-                  <span class="die-anchor" style="left:50%;top:50%" data-anchor-for="gpu-simt"></span>
+                  <span class="die-tag-chip pos-below">GPU CORE</span>
+                  <span class="die-anchor" style="left:50%;top:3px" data-anchor-for="gpu-simt"></span>
                 </button>
                 <button
                   type="button"
@@ -553,8 +557,8 @@ const TABS: HeroTab[] = [
                   data-target="quantum-shrike"
                   aria-label="Left GDDR memory chips (tile buffer locality)"
                 >
-                  <span class="die-tag-chip pos-above">GDDR</span>
-                  <span class="die-anchor" style="left:50%;top:50%" data-anchor-for="gpu-vram"></span>
+                  <span class="die-tag-chip pos-below">GDDR</span>
+                  <span class="die-anchor" style="left:3px;top:52%" data-anchor-for="gpu-vram"></span>
                 </button>
                 <button
                   type="button"
@@ -564,8 +568,8 @@ const TABS: HeroTab[] = [
                   data-target="pyrocore"
                   aria-label="Right GDDR memory bank (framebuffer)"
                 >
-                  <span class="die-tag-chip pos-above">MEMORY</span>
-                  <span class="die-anchor" style="left:50%;top:50%" data-anchor-for="gpu-rast"></span>
+                  <span class="die-tag-chip pos-below">MEMORY</span>
+                  <span class="die-anchor" style="left:50%;top:3px" data-anchor-for="gpu-rast"></span>
                 </button>
                 <button
                   type="button"
@@ -576,7 +580,7 @@ const TABS: HeroTab[] = [
                   aria-label="VRM power stage and host board electronics"
                 >
                   <span class="die-tag-chip pos-above">VRM / PWR</span>
-                  <span class="die-anchor" style="left:50%;top:48%" data-anchor-for="gpu-cool"></span>
+                  <span class="die-anchor" style="right:3px;top:52%" data-anchor-for="gpu-cool"></span>
                 </button>
               </div>
             </div>
@@ -784,7 +788,7 @@ const TABS: HeroTab[] = [
                   aria-label="Core pipeline path (RISC-V / ARM study)"
                 >
                   <span class="die-tag-chip pos-tl">CORE PATH</span>
-                  <span class="die-anchor" style="left:28%;top:54%" data-anchor-for="cpu-pipe"></span>
+                  <span class="die-anchor" style="left:4px;top:52%" data-anchor-for="cpu-pipe"></span>
                 </button>
                 <button
                   type="button"
@@ -795,7 +799,7 @@ const TABS: HeroTab[] = [
                   aria-label="Internal SRAM cache macro array"
                 >
                   <span class="die-tag-chip pos-tr">CACHE / SRAM</span>
-                  <span class="die-anchor" style="left:72%;top:54%" data-anchor-for="cpu-tcm"></span>
+                  <span class="die-anchor" style="right:4px;top:52%" data-anchor-for="cpu-tcm"></span>
                 </button>
                 <button
                   type="button"
@@ -806,7 +810,7 @@ const TABS: HeroTab[] = [
                   aria-label="Fixed-point SNN systolic compute matrix"
                 >
                   <span class="die-tag-chip pos-tl">SNN MATRIX</span>
-                  <span class="die-anchor" style="left:16%;top:56%" data-anchor-for="cpu-snn"></span>
+                  <span class="die-anchor" style="left:4px;top:54%" data-anchor-for="cpu-snn"></span>
                 </button>
                 <button
                   type="button"
@@ -816,8 +820,8 @@ const TABS: HeroTab[] = [
                   data-target="shrike-print"
                   aria-label="USB Host, SerDes I/O PHY, and PLL ring"
                 >
-                  <span class="die-tag-chip pos-r-mid">I/O · PLL</span>
-                  <span class="die-anchor" style="left:64%;top:50%" data-anchor-for="cpu-dma"></span>
+                  <span class="die-tag-chip pos-r-mid-clear">I/O · PLL</span>
+                  <span class="die-anchor" style="right:4px;top:50%" data-anchor-for="cpu-dma"></span>
                 </button>
               </div>
               <div class="spec-sheen die-sheen" aria-hidden="true"></div>
@@ -999,7 +1003,7 @@ const TABS: HeroTab[] = [
                   aria-label="Central FPGA chip package (LUT fabric and RTL logic)"
                 >
                   <span class="die-tag-chip pos-above">FPGA IC</span>
-                  <span class="die-anchor" style="left:50%;top:50%" data-anchor-for="fpga-lut"></span>
+                  <span class="die-anchor" style="left:3px;top:50%" data-anchor-for="fpga-lut"></span>
                 </button>
                 <button
                   type="button"
@@ -1009,8 +1013,8 @@ const TABS: HeroTab[] = [
                   data-target="quantum-shrike"
                   aria-label="Discrete RAM memory IC chip"
                 >
-                  <span class="die-tag-chip pos-above">RAM IC</span>
-                  <span class="die-anchor" style="left:50%;top:50%" data-anchor-for="fpga-ram"></span>
+                  <span class="die-tag-chip pos-below">RAM IC</span>
+                  <span class="die-anchor" style="left:50%;top:3px" data-anchor-for="fpga-ram"></span>
                 </button>
                 <button
                   type="button"
@@ -1021,7 +1025,7 @@ const TABS: HeroTab[] = [
                   aria-label="Dual-row gold-pin Pmod and SPI I/O headers"
                 >
                   <span class="die-tag-chip pos-above">PMOD</span>
-                  <span class="die-anchor" style="left:50%;top:52%" data-anchor-for="fpga-io"></span>
+                  <span class="die-anchor" style="right:3px;top:52%" data-anchor-for="fpga-io"></span>
                 </button>
                 <button
                   type="button"
@@ -1032,7 +1036,7 @@ const TABS: HeroTab[] = [
                   aria-label="Slide switches, tactile push buttons, and status LEDs"
                 >
                   <span class="die-tag-chip pos-above-r">SW · LED · BTN</span>
-                  <span class="die-anchor" style="left:24%;top:52%" data-anchor-for="fpga-fxp"></span>
+                  <span class="die-anchor" style="left:3px;top:52%" data-anchor-for="fpga-fxp"></span>
                 </button>
               </div>
             </div>
@@ -1047,7 +1051,7 @@ const TABS: HeroTab[] = [
           </div>
         </div>
 
-        <!-- ==================== 4. SOFTWARE: Machined Anodized Architecture Plates ==================== -->
+        <!-- ==================== 4. SOFTWARE: Machined Anodized Architecture Plates (all pointers right) ==================== -->
         <div class="hw-model model-sw" data-model="SW" hidden>
           <div class="slayer sw-l4">
             <button type="button" class="sw-slab sw-side-r" style="--m-col:#ff6b2b" data-die-block="sw-kern" data-target="#systems">
@@ -1078,30 +1082,30 @@ const TABS: HeroTab[] = [
             <span class="layer-chip-tag mono-data">L3 · AI / ML</span>
           </div>
           <div class="slayer sw-l2">
-            <button type="button" class="sw-slab sw-side-l" style="--m-col:#fbbf24" data-die-block="sw-desk" data-target="shrikefly">
+            <button type="button" class="sw-slab sw-side-r" style="--m-col:#fbbf24" data-die-block="sw-desk" data-target="shrikefly">
               <div class="spec-sheen" aria-hidden="true"></div>
               <span class="sw-rail" aria-hidden="true"></span>
-              <span class="sw-status" aria-hidden="true"></span>
               <span class="sw-copy">
                 <strong>DESKTOP · macOS / WIN</strong>
                 <span>C++/ImGui · OpenGL · Python GUI</span>
               </span>
               <span class="sw-idx mono-data" aria-hidden="true">02</span>
-              <span class="die-anchor" style="left:16.5px;top:50%" data-anchor-for="sw-desk"></span>
+              <span class="sw-status" aria-hidden="true"></span>
+              <span class="die-anchor" style="right:16.5px;top:50%" data-anchor-for="sw-desk"></span>
             </button>
             <span class="layer-chip-tag mono-data">L2 · DESKTOP</span>
           </div>
           <div class="slayer sw-l1">
-            <button type="button" class="sw-slab sw-side-l is-hot" style="--m-col:#38bdf8" data-die-block="sw-apps" data-target="shrike-print">
+            <button type="button" class="sw-slab sw-side-r is-hot" style="--m-col:#38bdf8" data-die-block="sw-apps" data-target="shrike-print">
               <div class="spec-sheen" aria-hidden="true"></div>
               <span class="sw-rail" aria-hidden="true"></span>
-              <span class="sw-status" aria-hidden="true"></span>
               <span class="sw-copy">
                 <strong>ANDROID & WEB APPS</strong>
                 <span>Kotlin · TypeScript · Web Serial</span>
               </span>
               <span class="sw-idx mono-data" aria-hidden="true">01</span>
-              <span class="die-anchor" style="left:16.5px;top:50%" data-anchor-for="sw-apps"></span>
+              <span class="sw-status" aria-hidden="true"></span>
+              <span class="die-anchor" style="right:16.5px;top:50%" data-anchor-for="sw-apps"></span>
             </button>
             <span class="layer-chip-tag mono-data">L1 · APPS</span>
           </div>
@@ -1189,6 +1193,15 @@ const TABS: HeroTab[] = [
     min-height: 404px;
     overflow: hidden;
   }
+  .silicon-stage[data-layout='wide'][data-chip-layout='SW'] {
+    grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr);
+    gap: 18px 26px;
+    padding: 20px 24px;
+  }
+  .silicon-stage[data-layout='wide'][data-chip-layout='SW'] .callout-left { display: none; }
+  .silicon-stage[data-layout='wide'][data-chip-layout='SW'] .callout-right { gap: 8px; }
+  .silicon-stage[data-layout='wide'][data-chip-layout='SW'] :global(.callout-card) { padding: 6px 10px; gap: 2px; }
+  .silicon-stage[data-layout='wide'][data-chip-layout='SW'] :global(.callout-copy) { font-size: 0.64rem; line-height: 1.28; }
   .silicon-stage[data-layout='mid'] {
     grid-template-columns: minmax(230px, 47%) minmax(190px, 1fr);
     gap: 12px;
@@ -1326,7 +1339,8 @@ const TABS: HeroTab[] = [
   .die-tag-chip.pos-tr { top: 3px; right: 3px; }
   .die-tag-chip.pos-bl { bottom: 3px; left: 3px; }
   .die-tag-chip.pos-br { bottom: 3px; right: 3px; }
-  .die-tag-chip.pos-r-mid { right: 3px; top: 50%; transform: translateY(-50%); }
+  .die-tag-chip.pos-r-mid-clear { right: 20px; top: 50%; transform: translateY(-50%); }
+  .die-tag-chip.pos-below { bottom: -13px; left: 50%; transform: translateX(-50%); }
   .die-zone:hover .die-tag-chip,
   .die-zone.is-hot .die-tag-chip {
     opacity: 1;
@@ -1480,9 +1494,7 @@ const TABS: HeroTab[] = [
   .sw-copy span { font-size: 0.48rem; color: #b4c1d1; }
   .sw-idx { font-size: 0.56rem; font-weight: 700; color: rgba(203, 213, 225, 0.48); margin-left: auto; position: relative; z-index: 2; }
   .sw-status { width: 5px; height: 5px; border-radius: 50%; background: var(--m-col); box-shadow: 0 0 6px var(--m-col); opacity: 0.85; flex-shrink: 0; position: relative; z-index: 2; }
-  .sw-slab.sw-side-l .sw-rail { left: 0; right: auto; }
-  .sw-slab.sw-side-r .sw-rail { right: 0; left: auto; }
-  .sw-slab.sw-side-l .sw-idx { margin-right: 2px; }
+  .sw-slab.sw-side-r .sw-rail { left: 0; right: auto; }
 
   .mobile-callouts { display: none; margin-top: 10px; gap: 8px; }
   .silicon-stage[data-layout='phone'] + .mobile-callouts { display: grid; grid-template-columns: 1fr; }

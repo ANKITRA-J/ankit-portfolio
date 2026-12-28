@@ -42,6 +42,7 @@ interface DieBlock {
   matchAreas?: string[];
   side: 'left' | 'right';
   slot: number;
+  route?: 'over';
   traceIdx: number;
   accent: string;
   linkLabel: string;
@@ -509,10 +510,17 @@ function initSiliconHero() {
     mobileCol!.innerHTML = '';
 
     if (layoutMode === 'wide') {
-      const lefts = activeTab.callouts.filter((b) => b.side === 'left').sort((a, b) => a.slot - b.slot);
-      const rights = activeTab.callouts.filter((b) => b.side === 'right').sort((a, b) => a.slot - b.slot);
-      lefts.forEach((b) => leftCol!.appendChild(makeCalloutCard(b, false)));
-      rights.forEach((b) => rightCol!.appendChild(makeCalloutCard(b, false)));
+      if (activeTab.id === 'SW') {
+        activeTab.callouts
+          .slice()
+          .sort((a, b) => a.slot - b.slot)
+          .forEach((b) => rightCol!.appendChild(makeCalloutCard(b, false)));
+      } else {
+        const lefts = activeTab.callouts.filter((b) => b.side === 'left').sort((a, b) => a.slot - b.slot);
+        const rights = activeTab.callouts.filter((b) => b.side === 'right').sort((a, b) => a.slot - b.slot);
+        lefts.forEach((b) => leftCol!.appendChild(makeCalloutCard(b, false)));
+        rights.forEach((b) => rightCol!.appendChild(makeCalloutCard(b, false)));
+      }
     } else if (layoutMode === 'mid') {
       // Split-screen: all callouts stacked cleanly right side next to the 3D rig (zero crossing bottom dump!)
       activeTab.callouts.forEach((b) => rightCol!.appendChild(makeCalloutCard(b, true)));
@@ -613,6 +621,8 @@ function initSiliconHero() {
       ${markerDefs}
     </defs>`;
 
+    const boardEl = activeModel.querySelector<HTMLElement>('.cad-board, .die-wafer');
+    const boardR = boardEl ? boardEl.getBoundingClientRect() : activeModel.getBoundingClientRect();
     const parts: string[] = [defs];
     activeTab.callouts.forEach((b) => {
       const anchor = activeModel.querySelector<HTMLElement>(`[data-anchor-for="${b.id}"]`);
@@ -622,12 +632,12 @@ function initSiliconHero() {
       const cR = card.getBoundingClientRect();
       if (aR.width === 0 && aR.height === 0) return;
 
-      const isLeftSide = layoutMode === 'wide' && b.side === 'left';
+      const isLeftSide = layoutMode === 'wide' && activeTab.id !== 'SW' && b.side === 'left';
       const ax = aR.left + aR.width / 2 - sRect.left;
       const ay = aR.top + aR.height / 2 - sRect.top;
       const cx = isLeftSide ? cR.right - sRect.left : cR.left - sRect.left;
       const cy = cR.top + cR.height / 2 - sRect.top;
-      const kneeX = isLeftSide ? cx + 16 : cx - 16;
+      const kneeX = isLeftSide ? cx + 14 : cx - 14;
       const hot = b.id === activeBlockId;
       const col = hot ? b.accent : 'rgba(148, 163, 184, 0.56)';
       const sw = hot ? 1.9 : 1.15;
@@ -636,9 +646,18 @@ function initSiliconHero() {
         ? `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="5.5" fill="rgba(6,9,14,0.45)" stroke="${b.accent}" stroke-width="1.4" /><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="2" fill="${b.accent}" />`
         : `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="2.2" fill="${col}" />`;
 
-      // Arrow runs cleanly from card -> elbow -> straight into exact die-zone pinpoint reticle!
+      let pts: string;
+      if (layoutMode === 'wide' && b.route === 'over') {
+        // Route cleanly ABOVE the entire board silhouette so lines never cross chips or sibling wires
+        const railY = Math.max(14, boardR.top - sRect.top - 10);
+        pts = `${cx.toFixed(1)},${cy.toFixed(1)} ${kneeX.toFixed(1)},${cy.toFixed(1)} ${kneeX.toFixed(1)},${railY.toFixed(1)} ${ax.toFixed(1)},${railY.toFixed(1)} ${ax.toFixed(1)},${ay.toFixed(1)}`;
+      } else {
+        pts = `${cx.toFixed(1)},${cy.toFixed(1)} ${kneeX.toFixed(1)},${cy.toFixed(1)} ${kneeX.toFixed(1)},${ay.toFixed(1)} ${ax.toFixed(1)},${ay.toFixed(1)}`;
+      }
+
+      // Clean orthogonal schematic leader -> straight into exact component pinpoint reticle
       parts.push(
-        `<polyline points="${cx.toFixed(1)},${cy.toFixed(1)} ${kneeX.toFixed(1)},${cy.toFixed(1)} ${ax.toFixed(1)},${ay.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" marker-end="${marker}" />` +
+        `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" marker-end="${marker}" />` +
         `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.5" fill="${col}" />` +
         ring
       );
@@ -661,6 +680,7 @@ function initSiliconHero() {
     activeTab = found;
     activeBlockId = found.callouts[0]?.id || '';
     rig!.setAttribute('data-chip', id);
+    stage!.setAttribute('data-chip-layout', id);
     chipTabs.forEach((t) => {
       const on = t.dataset.siliconTab === id;
       t.classList.toggle('is-active', on);
