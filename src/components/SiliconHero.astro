@@ -388,60 +388,195 @@ const TABS: HeroTab[] = [
           </div>
 
           <div class="slayer gpu-pcb-layer">
-            <div class="photo-board gpu-pcb-frame">
-              <img
-                src="/media/gpu-pcb.webp"
-                alt="Bare PCIe x16 graphics card PCB with cooler removed showing center GPU die, GDDR memory ring, VRM inductors, display bracket, and gold edge fingers"
-                width="680"
-                height="350"
-                loading="eager"
-                decoding="async"
-                draggable="false"
-              />
+            <div class="cad-board gpu-pcb-frame">
+              <div class="spec-sheen" aria-hidden="true"></div>
+              <svg viewBox="0 0 320 165" class="cad-svg" aria-label="Illustrated bare PCIe x16 graphics card PCB showing GPU core, GDDR memory chips, VRM power stage, display bracket, and gold edge fingers">
+                <defs>
+                  <linearGradient id="gpu-pcb-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#202630" />
+                    <stop offset="55%" stop-color="#141820" />
+                    <stop offset="100%" stop-color="#0d1016" />
+                  </linearGradient>
+                  <linearGradient id="gpu-metal" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#647082" />
+                    <stop offset="45%" stop-color="#9aa5b5" />
+                    <stop offset="100%" stop-color="#404856" />
+                  </linearGradient>
+                  <linearGradient id="gpu-die-gloss" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#3a4557" />
+                    <stop offset="45%" stop-color="#18202c" />
+                    <stop offset="58%" stop-color="#52627a" />
+                    <stop offset="100%" stop-color="#0c1018" />
+                  </linearGradient>
+                  <linearGradient id="gpu-gold" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#edd07b" />
+                    <stop offset="100%" stop-color="#b88d36" />
+                  </linearGradient>
+                  <pattern id="pcie-pins" width="3.2" height="14" patternUnits="userSpaceOnUse">
+                    <rect x="0.4" y="0" width="1.9" height="14" rx="0.4" fill="url(#gpu-gold)" />
+                  </pattern>
+                  <pattern id="gpu-trace-grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <path d="M0 5 H10 M5 0 V10" stroke="#2c3747" stroke-width="0.4" opacity="0.55" />
+                  </pattern>
+                </defs>
+
+                <!-- Left brushed-steel I/O display bracket + mounting tang -->
+                <path d="M12 10 H18 V142 H15 L12 158 H9 L12 140 Z" fill="url(#gpu-metal)" stroke="#232a35" stroke-width="0.8" />
+                <rect x="5" y="10" width="7" height="3.5" rx="1" fill="#8b96a8" />
+                <!-- Main matte dark PCB silhouette with PCIe retention tab -->
+                <path d="M18 16 H298 Q304 16 304 22 V128 Q304 134 298 134 H212 V143 Q212 147 207 147 H202 V134 H194 V147 Q194 149 191 149 H82 V142 H76 V149 H58 V134 H18 Z"
+                  fill="url(#gpu-pcb-grad)" stroke="#384252" stroke-width="1.2" />
+                <!-- Subtle copper trace grid & routing paths -->
+                <rect x="20" y="18" width="282" height="114" rx="4" fill="url(#gpu-trace-grid)" opacity="0.65" />
+                <g fill="none" stroke="#364457" stroke-width="0.85" opacity="0.85">
+                  <path d="M132 62 H112 V54 M132 82 H112 V94 M160 56 V36 H134 M186 64 H206 V50 M186 84 H206 V98" />
+                  <path d="M148 102 V124 H116 M162 102 V124 H180 M174 102 V120 H226 V70" />
+                  <path d="M98 46 H74 V80 M220 34 H248 V110" stroke="#455369" />
+                </g>
+                <!-- Corner mounting holes -->
+                <g fill="#0c1016" stroke="#d8a94e" stroke-width="1.1">
+                  <circle cx="28" cy="24" r="3" /><circle cx="294" cy="24" r="3" />
+                  <circle cx="28" cy="124" r="3" /><circle cx="294" cy="124" r="3" />
+                  <circle cx="122" cy="48" r="2.2" /><circle cx="196" cy="48" r="2.2" />
+                  <circle cx="122" cy="108" r="2.2" /><circle cx="196" cy="108" r="2.2" />
+                </g>
+
+                <!-- 4 DisplayPort/HDMI metallic port cages along bracket -->
+                <g fill="#737f91" stroke="#1e242e" stroke-width="0.8">
+                  <rect x="17" y="29" width="16" height="17" rx="1.5" />
+                  <rect x="17" y="53" width="16" height="17" rx="1.5" />
+                  <rect x="17" y="77" width="16" height="17" rx="1.5" />
+                  <rect x="17" y="101" width="16" height="17" rx="1.5" />
+                </g>
+                <g fill="#1c222b">
+                  <rect x="20" y="34" width="6" height="7" rx="0.6" />
+                  <rect x="20" y="58" width="6" height="7" rx="0.6" />
+                  <rect x="20" y="82" width="6" height="7" rx="0.6" />
+                  <rect x="20" y="106" width="6" height="7" rx="0.6" />
+                </g>
+
+                <!-- Gold PCIe x16 edge connector fingers -->
+                <rect x="59" y="134" width="16" height="14" rx="1" fill="url(#pcie-pins)" />
+                <rect x="83" y="134" width="110" height="14" rx="1" fill="url(#pcie-pins)" />
+
+                <!-- Secondary left VRM phase bank (chokes + caps) -->
+                <g>
+                  {[36, 54, 72, 90, 108].map((y) => (
+                    <g>
+                      <rect x="58" y={y} width="14" height="12" rx="1.5" fill="#2c3340" stroke="#4d5768" stroke-width="0.7" />
+                      <rect x="61" y={y + 2} width="8" height="2" rx="0.5" fill="#5c677a" opacity="0.55" />
+                      <circle cx="48" cy={y + 6} r="4.5" fill="#3a4352" stroke="#647082" stroke-width="0.7" />
+                    </g>
+                  ))}
+                </g>
+
+                <!-- Top-right 8-pin PCIe power header -->
+                <g>
+                  <rect x="266" y="11" width="32" height="16" rx="2" fill="#181c24" stroke="#475264" stroke-width="0.9" />
+                  {[271, 278, 285, 292].map((x) => (
+                    <g>
+                      <rect x={x} y="15" width="3.5" height="3.5" rx="0.5" fill="#d8a94e" opacity="0.82" />
+                      <rect x={x} y="21" width="3.5" height="3.5" rx="0.5" fill="#d8a94e" opacity="0.82" />
+                    </g>
+                  ))}
+                </g>
+
+                <!-- Primary right VRM power stage (cubic chokes + cylindrical solid caps + MOSFETs) -->
+                <g>
+                  {[34, 48, 62, 76, 90, 104, 118].map((y) => (
+                    <g>
+                      <circle cx="236" cy={y} r="4.2" fill="#465162" stroke="#7d899d" stroke-width="0.7" />
+                      <rect x="244" y={y - 5.5} width="13" height="11" rx="1.5" fill="#2d3442" stroke="#535e72" stroke-width="0.7" />
+                      <rect x="246.5" y={y - 3.5} width="8" height="1.8" rx="0.4" fill="#6b778c" opacity="0.5" />
+                      <rect x="260" y={y - 4} width="6.5" height="8" rx="0.8" fill="#1b212b" stroke="#3a4556" stroke-width="0.6" />
+                    </g>
+                  ))}
+                </g>
+
+                <!-- U-shaped GDDR memory chip ring (2 left, 4 top, 3 right) -->
+                <g fill="#191e27" stroke="#414b5e" stroke-width="0.8">
+                  <rect x="97" y="54" width="18" height="22" rx="1.6" />
+                  <rect x="97" y="80" width="18" height="22" rx="1.6" />
+                  <rect x="122" y="26" width="16" height="18" rx="1.6" />
+                  <rect x="142" y="26" width="16" height="18" rx="1.6" />
+                  <rect x="162" y="26" width="16" height="18" rx="1.6" />
+                  <rect x="182" y="26" width="16" height="18" rx="1.6" />
+                  <rect x="200" y="48" width="18" height="19" rx="1.6" />
+                  <rect x="200" y="70" width="18" height="19" rx="1.6" />
+                  <rect x="200" y="92" width="18" height="19" rx="1.6" />
+                </g>
+                <!-- Subtle chamfer highlight bars on GDDR packages -->
+                <g fill="#64748b" opacity="0.28">
+                  <rect x="100" y="57" width="12" height="1.5" /><rect x="100" y="83" width="12" height="1.5" />
+                  <rect x="125" y="29" width="10" height="1.5" /><rect x="145" y="29" width="10" height="1.5" />
+                  <rect x="165" y="29" width="10" height="1.5" /><rect x="185" y="29" width="10" height="1.5" />
+                  <rect x="203" y="51" width="12" height="1.5" /><rect x="203" y="73" width="12" height="1.5" /><rect x="203" y="95" width="12" height="1.5" />
+                </g>
+
+                <!-- Center GPU interposer substrate + mirror-gloss silicon die -->
+                <rect x="129" y="52" width="58" height="52" rx="3" fill="#173830" stroke="#367a69" stroke-width="1" />
+                <g fill="#d8a94e" opacity="0.68">
+                  <rect x="134" y="55" width="48" height="1.4" stroke-dasharray="2 2" />
+                  <rect x="134" y="99" width="48" height="1.4" stroke-dasharray="2 2" />
+                </g>
+                <rect x="140" y="61" width="36" height="34" rx="2" fill="url(#gpu-die-gloss)" stroke="#8898b0" stroke-width="0.9" />
+                <polygon points="141,62 162,62 141,82" fill="#ffffff" opacity="0.1" />
+
+                <!-- Scattered SMD decoupling capacitor clusters -->
+                <g fill="#c9a156" opacity="0.72">
+                  <rect x="80" y="34" width="4" height="2" /><rect x="86" y="34" width="4" height="2" />
+                  <rect x="80" y="114" width="4" height="2" /><rect x="86" y="114" width="4" height="2" />
+                  <rect x="126" y="114" width="4" height="2" /><rect x="132" y="114" width="4" height="2" />
+                  <rect x="275" y="42" width="5" height="2.2" /><rect x="282" y="42" width="5" height="2.2" />
+                  <rect x="275" y="96" width="5" height="2.2" /><rect x="282" y="96" width="5" height="2.2" />
+                </g>
+                <!-- Subtle silkscreen label -->
+                <text x="270" y="124" fill="#7c8aa0" font-family="IBM Plex Mono, monospace" font-size="5" letter-spacing="0.6" opacity="0.75">PCIe x16</text>
+              </svg>
               <div class="photo-hit-layer">
                 <button
                   type="button"
                   class="die-zone is-hot"
-                  style="left:40.8%;top:28%;width:18.4%;height:35%;--m-col:#38bdf8"
+                  style="left:39.4%;top:30.3%;width:20%;height:34%;--m-col:#38bdf8"
                   data-die-block="gpu-simt"
                   data-target="#systems"
                   aria-label="Center GPU silicon die (PyroCore mini-GPU)"
                 >
-                  <span class="die-tag-chip pos-tl">GPU CORE</span>
-                  <span class="die-anchor" style="left:50%;top:54%" data-anchor-for="gpu-simt"></span>
+                  <span class="die-tag-chip pos-above">GPU CORE</span>
+                  <span class="die-anchor" style="left:50%;top:50%" data-anchor-for="gpu-simt"></span>
                 </button>
                 <button
                   type="button"
                   class="die-zone"
-                  style="left:30%;top:28.5%;width:9.4%;height:31%;--m-col:#fbbf24"
+                  style="left:29.4%;top:31.5%;width:7.5%;height:31.5%;--m-col:#fbbf24"
                   data-die-block="gpu-vram"
                   data-target="quantum-shrike"
                   aria-label="Left GDDR memory chips (tile buffer locality)"
                 >
                   <span class="die-tag-chip pos-above">GDDR</span>
-                  <span class="die-anchor" style="left:52%;top:52%" data-anchor-for="gpu-vram"></span>
+                  <span class="die-anchor" style="left:50%;top:50%" data-anchor-for="gpu-vram"></span>
                 </button>
                 <button
                   type="button"
                   class="die-zone"
-                  style="left:61.5%;top:25%;width:8.8%;height:39%;--m-col:#38e58d"
+                  style="left:61.6%;top:27.8%;width:7.5%;height:40.6%;--m-col:#38e58d"
                   data-die-block="gpu-rast"
                   data-target="pyrocore"
                   aria-label="Right GDDR memory bank (framebuffer)"
                 >
                   <span class="die-tag-chip pos-above">MEMORY</span>
-                  <span class="die-anchor" style="left:52%;top:50%" data-anchor-for="gpu-rast"></span>
+                  <span class="die-anchor" style="left:50%;top:50%" data-anchor-for="gpu-rast"></span>
                 </button>
                 <button
                   type="button"
                   class="die-zone"
-                  style="left:72.5%;top:14%;width:15%;height:58%;--m-col:#ff6b2b"
+                  style="left:72%;top:16%;width:12.5%;height:61%;--m-col:#ff6b2b"
                   data-die-block="gpu-cool"
                   data-target="pyrocore"
                   aria-label="VRM power stage and host board electronics"
                 >
-                  <span class="die-tag-chip pos-tr">VRM / PWR</span>
-                  <span class="die-anchor" style="left:50%;top:52%" data-anchor-for="gpu-cool"></span>
+                  <span class="die-tag-chip pos-above">VRM / PWR</span>
+                  <span class="die-anchor" style="left:50%;top:48%" data-anchor-for="gpu-cool"></span>
                 </button>
               </div>
             </div>
@@ -515,59 +650,174 @@ const TABS: HeroTab[] = [
           </div>
           <div class="slayer cpu-die">
             <div class="die-wafer">
-              <img
-                src="/media/die-cpu.webp"
-                alt="CPU silicon die micrograph showing dual processor cores, SRAM cache array, systolic compute matrix, and I/O SerDes lanes"
-                width="560"
-                height="560"
-                loading="lazy"
-                decoding="async"
-                draggable="false"
-              />
+              <svg viewBox="0 0 216 216" class="die-art-svg" aria-label="Illustrated multi-core CPU silicon die showing dual cores, SRAM cache array, systolic compute matrix, and I/O SerDes lanes with PLL spiral">
+                <defs>
+                  <linearGradient id="si-base" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0d1320" />
+                    <stop offset="48%" stop-color="#111a2c" />
+                    <stop offset="100%" stop-color="#080c14" />
+                  </linearGradient>
+                  <linearGradient id="si-irid" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16" />
+                    <stop offset="32%" stop-color="#fbbf24" stop-opacity="0.12" />
+                    <stop offset="66%" stop-color="#38e58d" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#ff6b2b" stop-opacity="0.14" />
+                  </linearGradient>
+                  <pattern id="sram-cells" width="8" height="4" patternUnits="userSpaceOnUse">
+                    <rect width="7" height="3" fill="#0e3b3c" opacity="0.92" />
+                    <rect x="0" y="0" width="7" height="0.8" fill="#38e58d" opacity="0.4" />
+                    <rect x="2" y="1.2" width="3" height="1" fill="#2dd4bf" opacity="0.3" />
+                  </pattern>
+                  <pattern id="core-logic" width="6" height="6" patternUnits="userSpaceOnUse">
+                    <rect width="6" height="6" fill="#2a2216" opacity="0.9" />
+                    <line x1="0" y1="2" x2="6" y2="2" stroke="#eab308" stroke-width="0.6" opacity="0.4" />
+                    <line x1="3" y1="0" x2="3" y2="6" stroke="#f59e0b" stroke-width="0.5" opacity="0.26" />
+                    <rect x="1" y="3.2" width="2" height="1.8" fill="#fbbf24" opacity="0.3" />
+                  </pattern>
+                  <pattern id="compute-mac" width="12" height="10" patternUnits="userSpaceOnUse">
+                    <rect x="0.6" y="0.6" width="10.8" height="8.8" fill="#2d1917" stroke="#fb923c" stroke-width="0.5" opacity="0.92" />
+                    <rect x="2" y="2" width="3.5" height="2.6" fill="#ff6b2b" opacity="0.46" />
+                    <rect x="6.5" y="2" width="3.5" height="2.6" fill="#fbbf24" opacity="0.32" />
+                    <line x1="2" y1="6.8" x2="10" y2="6.8" stroke="#f97316" stroke-width="0.7" opacity="0.44" />
+                  </pattern>
+                  <pattern id="phy-lanes" width="6" height="22" patternUnits="userSpaceOnUse">
+                    <rect x="1" y="1" width="1.6" height="20" fill="#38bdf8" opacity="0.45" />
+                    <rect x="3.4" y="1" width="1.6" height="20" fill="#0ea5e9" opacity="0.3" />
+                    <rect x="0.5" y="8" width="5" height="2" fill="#e2e8f0" opacity="0.22" />
+                  </pattern>
+                  <pattern id="pad-h" width="8" height="5" patternUnits="userSpaceOnUse">
+                    <rect x="1.5" y="0.8" width="4.5" height="3.2" rx="0.4" fill="#d8a94e" opacity="0.85" />
+                  </pattern>
+                  <pattern id="pad-v" width="5" height="8" patternUnits="userSpaceOnUse">
+                    <rect x="0.8" y="1.5" width="3.2" height="4.5" rx="0.4" fill="#d8a94e" opacity="0.85" />
+                  </pattern>
+                </defs>
+
+                <rect x="0" y="0" width="216" height="216" rx="4" fill="url(#si-base)" />
+                <rect x="2" y="2" width="212" height="212" rx="3" fill="none" stroke="#c89d4c" stroke-width="0.9" opacity="0.45" />
+                <rect x="9" y="9" width="198" height="198" rx="1.5" fill="url(#si-irid)" stroke="#475569" stroke-width="0.7" opacity="0.78" />
+                <rect x="14" y="3.5" width="188" height="5" fill="url(#pad-h)" />
+                <rect x="14" y="207.5" width="188" height="5" fill="url(#pad-h)" />
+                <rect x="3.5" y="14" width="5" height="188" fill="url(#pad-v)" />
+                <rect x="207.5" y="14" width="5" height="188" fill="url(#pad-v)" />
+
+                <g stroke="#d8a94e" stroke-width="0.7" opacity="0.65">
+                  <path d="M9 14 H14 M11.5 11.5 V16.5" /><path d="M202 14 H207 M204.5 11.5 V16.5" />
+                  <path d="M9 202 H14 M11.5 199.5 V204.5" /><path d="M202 202 H207 M204.5 199.5 V204.5" />
+                </g>
+
+                <!-- Zone A (Top-Left): Dual Symmetric Core Cluster -->
+                <g transform="translate(15, 15)">
+                  <rect width="88" height="80" fill="#171410" stroke="#785e2a" stroke-width="0.7" />
+                  <rect x="2" y="2" width="40" height="36" fill="url(#core-logic)" stroke="#b48a34" stroke-width="0.5" />
+                  <rect x="4" y="4" width="14" height="12" fill="#4f3a15" stroke="#fbbf24" stroke-width="0.4" opacity="0.92" />
+                  <rect x="20" y="4" width="20" height="10" fill="#3a2c12" stroke="#eab308" stroke-width="0.35" opacity="0.88" />
+                  <rect x="4" y="19" width="22" height="17" fill="#593f16" opacity="0.88" />
+                  <rect x="28" y="17" width="12" height="19" fill="#2b2112" stroke="#d8a94e" stroke-width="0.35" />
+                  <rect x="46" y="2" width="40" height="36" fill="url(#core-logic)" stroke="#b48a34" stroke-width="0.5" />
+                  <rect x="48" y="4" width="20" height="10" fill="#3a2c12" stroke="#eab308" stroke-width="0.35" opacity="0.88" />
+                  <rect x="70" y="4" width="14" height="12" fill="#4f3a15" stroke="#fbbf24" stroke-width="0.4" opacity="0.92" />
+                  <rect x="48" y="17" width="12" height="19" fill="#2b2112" stroke="#d8a94e" stroke-width="0.35" />
+                  <rect x="62" y="19" width="22" height="17" fill="#593f16" opacity="0.88" />
+                  <rect x="2" y="42" width="84" height="8" fill="#1e2430" stroke="#9ca3af" stroke-width="0.4" opacity="0.92" />
+                  <line x1="6" y1="44.5" x2="82" y2="44.5" stroke="#fbbf24" stroke-width="0.6" opacity="0.68" />
+                  <line x1="6" y1="47.5" x2="82" y2="47.5" stroke="#38bdf8" stroke-width="0.6" opacity="0.48" />
+                  <rect x="2" y="54" width="26" height="23" fill="url(#sram-cells)" stroke="#64748b" stroke-width="0.4" />
+                  <rect x="31" y="54" width="26" height="23" fill="url(#core-logic)" stroke="#b48a34" stroke-width="0.4" />
+                  <rect x="60" y="54" width="26" height="23" fill="url(#sram-cells)" stroke="#64748b" stroke-width="0.4" />
+                </g>
+
+                <!-- Zone B (Top-Right): Dense 8x4 SRAM / Cache Array -->
+                <g transform="translate(113, 15)">
+                  <rect width="88" height="80" fill="#091618" stroke="#1e6b5c" stroke-width="0.7" />
+                  {Array.from({ length: 4 }).map((_, col) => (
+                    <g transform={`translate(${3 + col * 21}, 3)`}>
+                      <rect x="0" y="0" width="18" height="16" fill="url(#sram-cells)" stroke="#2ea889" stroke-width="0.4" />
+                      <rect x="0" y="19" width="18" height="16" fill="url(#sram-cells)" stroke="#2ea889" stroke-width="0.4" />
+                      <rect x="0" y="39" width="18" height="16" fill="url(#sram-cells)" stroke="#2ea889" stroke-width="0.4" />
+                      <rect x="0" y="58" width="18" height="16" fill="url(#sram-cells)" stroke="#2ea889" stroke-width="0.4" />
+                      <line x1="9" y1="0" x2="9" y2="74" stroke="#38e58d" stroke-width="0.45" opacity="0.45" />
+                    </g>
+                  ))}
+                  <rect x="2" y="37" width="84" height="3" fill="#132d2b" stroke="#38e58d" stroke-width="0.3" opacity="0.9" />
+                </g>
+
+                <!-- Global Clock / Interconnect H-Tree Spine -->
+                <rect x="105.5" y="15" width="5" height="145" fill="#1d2432" stroke="#64748b" stroke-width="0.4" />
+                <line x1="108" y1="18" x2="108" y2="157" stroke="#d8a94e" stroke-width="0.6" opacity="0.65" />
+                <rect x="15" y="98" width="186" height="6" fill="#1b2230" stroke="#475569" stroke-width="0.45" />
+                <line x1="18" y1="100" x2="198" y2="100" stroke="#38bdf8" stroke-width="0.5" opacity="0.58" />
+                <line x1="18" y1="102" x2="198" y2="102" stroke="#d8a94e" stroke-width="0.5" opacity="0.62" />
+
+                <!-- Zone C (Middle): Fixed-Point SNN Compute Matrix -->
+                <g transform="translate(15, 108)">
+                  <rect width="186" height="54" fill="#1a1110" stroke="#a64b24" stroke-width="0.7" />
+                  <rect x="3" y="3" width="84" height="48" fill="url(#compute-mac)" stroke="#d97757" stroke-width="0.4" />
+                  <rect x="99" y="3" width="84" height="48" fill="url(#compute-mac)" stroke="#d97757" stroke-width="0.4" />
+                  <rect x="90" y="3" width="6" height="48" fill="#2c1d18" stroke="#ff6b2b" stroke-width="0.45" />
+                  <line x1="93" y1="5" x2="93" y2="49" stroke="#fbbf24" stroke-width="0.6" opacity="0.68" />
+                </g>
+
+                <!-- Zone D (Bottom): USB/SerDes PHY Lanes & Octagonal PLL Spiral -->
+                <g transform="translate(15, 167)">
+                  <rect width="186" height="34" fill="#0b1520" stroke="#286485" stroke-width="0.7" />
+                  <rect x="3" y="5" width="76" height="24" fill="url(#phy-lanes)" stroke="#38bdf8" stroke-width="0.4" />
+                  <g transform="translate(93, 17)">
+                    <polygon points="0,-11 8,-8 11,0 8,8 0,11 -8,8 -11,0 -8,-8" fill="#0e1b28" stroke="#38bdf8" stroke-width="0.8" />
+                    <polygon points="0,-8 5.6,-5.6 8,0 5.6,5.6 0,8 -5.6,5.6 -8,0 -5.6,-5.6" fill="none" stroke="#d8a94e" stroke-width="0.65" />
+                    <polygon points="0,-5 3.5,-3.5 5,0 3.5,3.5 0,5 -3.5,3.5 -5,0 -3.5,-3.5" fill="none" stroke="#38bdf8" stroke-width="0.6" />
+                    <circle r="1.6" fill="#d8a94e" />
+                  </g>
+                  <rect x="107" y="5" width="76" height="24" fill="url(#phy-lanes)" stroke="#38bdf8" stroke-width="0.4" />
+                </g>
+
+                <polygon points="0,0 130,0 0,130" fill="#ffffff" opacity="0.035" />
+                <polygon points="165,216 216,165 216,216" fill="#38bdf8" opacity="0.045" />
+              </svg>
               <div class="die-hit-layer">
                 <button
                   type="button"
                   class="die-zone is-hot"
-                  style="left:5.2%;top:5.2%;width:43.2%;height:43.8%;--m-col:#fbbf24"
+                  style="left:7%;top:7%;width:40.7%;height:37%;--m-col:#fbbf24"
                   data-die-block="cpu-pipe"
                   data-target="#roadmap"
                   aria-label="Core pipeline path (RISC-V / ARM study)"
                 >
                   <span class="die-tag-chip pos-tl">CORE PATH</span>
-                  <span class="die-anchor" style="left:28%;top:52%" data-anchor-for="cpu-pipe"></span>
+                  <span class="die-anchor" style="left:28%;top:54%" data-anchor-for="cpu-pipe"></span>
                 </button>
                 <button
                   type="button"
                   class="die-zone"
-                  style="left:50.8%;top:5.2%;width:44%;height:43.8%;--m-col:#38e58d"
+                  style="left:52.3%;top:7%;width:40.7%;height:37%;--m-col:#38e58d"
                   data-die-block="cpu-tcm"
                   data-target="shrikefly"
                   aria-label="Internal SRAM cache macro array"
                 >
                   <span class="die-tag-chip pos-tr">CACHE / SRAM</span>
-                  <span class="die-anchor" style="left:72%;top:52%" data-anchor-for="cpu-tcm"></span>
+                  <span class="die-anchor" style="left:72%;top:54%" data-anchor-for="cpu-tcm"></span>
                 </button>
                 <button
                   type="button"
                   class="die-zone"
-                  style="left:5.2%;top:51.2%;width:89.6%;height:31.2%;--m-col:#ff6b2b"
+                  style="left:7%;top:50%;width:86%;height:25%;--m-col:#ff6b2b"
                   data-die-block="cpu-snn"
                   data-target="shrikefly"
                   aria-label="Fixed-point SNN systolic compute matrix"
                 >
                   <span class="die-tag-chip pos-tl">SNN MATRIX</span>
-                  <span class="die-anchor" style="left:16%;top:54%" data-anchor-for="cpu-snn"></span>
+                  <span class="die-anchor" style="left:16%;top:56%" data-anchor-for="cpu-snn"></span>
                 </button>
                 <button
                   type="button"
                   class="die-zone"
-                  style="left:5.2%;top:83.2%;width:89.6%;height:11.8%;--m-col:#38bdf8"
+                  style="left:7%;top:77.3%;width:86%;height:15.7%;--m-col:#38bdf8"
                   data-die-block="cpu-dma"
                   data-target="shrike-print"
                   aria-label="USB Host, SerDes I/O PHY, and PLL ring"
                 >
                   <span class="die-tag-chip pos-r-mid">I/O · PLL</span>
-                  <span class="die-anchor" style="left:66%;top:50%" data-anchor-for="cpu-dma"></span>
+                  <span class="die-anchor" style="left:64%;top:50%" data-anchor-for="cpu-dma"></span>
                 </button>
               </div>
               <div class="spec-sheen die-sheen" aria-hidden="true"></div>
@@ -599,60 +849,190 @@ const TABS: HeroTab[] = [
           </div>
 
           <div class="slayer fpga-parts">
-            <div class="photo-board fpga-board-frame">
-              <img
-                src="/media/fpga-board.webp"
-                alt="Emerald-green FPGA development board PCB showing central QFP FPGA IC, discrete RAM IC, Pmod headers, RJ45 Ethernet, USB-C, switches, buttons, and LEDs"
-                width="640"
-                height="463"
-                loading="lazy"
-                decoding="async"
-                draggable="false"
-              />
+            <div class="cad-board fpga-board-frame">
+              <div class="spec-sheen" aria-hidden="true"></div>
+              <svg viewBox="0 0 304 220" class="cad-svg" aria-label="Illustrated emerald FPGA development board showing central QFP FPGA IC, discrete RAM IC, Pmod headers, RJ45 Ethernet, USB-C, switches, buttons, and LEDs">
+                <defs>
+                  <linearGradient id="fpga-pcb-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#19664e" />
+                    <stop offset="55%" stop-color="#104434" />
+                    <stop offset="100%" stop-color="#09291f" />
+                  </linearGradient>
+                  <linearGradient id="fpga-metal" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#adb7c5" />
+                    <stop offset="48%" stop-color="#5e6878" />
+                    <stop offset="100%" stop-color="#2c333d" />
+                  </linearGradient>
+                  <linearGradient id="fpga-ic-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2b313c" />
+                    <stop offset="100%" stop-color="#101319" />
+                  </linearGradient>
+                  <pattern id="fpga-leads-h" width="4" height="4" patternUnits="userSpaceOnUse">
+                    <rect x="1" y="0" width="1.6" height="4" fill="#cdd5df" opacity="0.88" />
+                  </pattern>
+                  <pattern id="fpga-leads-v" width="4" height="4" patternUnits="userSpaceOnUse">
+                    <rect x="0" y="1" width="4" height="1.6" fill="#cdd5df" opacity="0.88" />
+                  </pattern>
+                </defs>
+
+                <!-- Emerald rounded dev-board PCB -->
+                <rect x="8" y="8" width="288" height="204" rx="12" fill="url(#fpga-pcb-grad)" stroke="#08241b" stroke-width="2" />
+                <rect x="10" y="10" width="284" height="200" rx="10" fill="none" stroke="#6ee7b7" stroke-width="0.6" opacity="0.24" />
+
+                <!-- 4 gold-ringed mounting holes -->
+                <g fill="#0b1014" stroke="#d8a94e" stroke-width="2.6">
+                  <circle cx="22" cy="22" r="6" /><circle cx="282" cy="22" r="6" />
+                  <circle cx="22" cy="198" r="6" /><circle cx="282" cy="198" r="6" />
+                </g>
+
+                <!-- Crisp 45-deg PCB fan-out routing traces -->
+                <g fill="none" stroke="#34d399" stroke-width="0.9" opacity="0.34">
+                  <path d="M52 72 H82 L94 84 H110" />
+                  <path d="M52 80 H78 L92 94 H110" />
+                  <path d="M44 114 H92 L100 106 H110" />
+                  <path d="M186 92 H214" /><path d="M186 100 H214" /><path d="M186 108 H214" /><path d="M186 116 H214" />
+                  <path d="M168 62 L182 48 V32" /><path d="M158 62 L172 48 H218 L230 36 V32" />
+                  <path d="M126 144 V160 L114 172" /><path d="M140 144 V162 L134 168" />
+                  <path d="M156 144 V164 L168 176" /><path d="M170 144 V156 L194 176" />
+                  <path d="M250 86 H268" /><path d="M250 108 H268" /><path d="M250 132 H268" />
+                </g>
+
+                <!-- Left overhanging I/O: RJ45 Ethernet magjack, USB-C, DC barrel -->
+                <g>
+                  <rect x="2" y="42" width="46" height="52" rx="3" fill="url(#fpga-metal)" stroke="#232a35" stroke-width="1" />
+                  <rect x="10" y="50" width="16" height="10" rx="1" fill="#4f5866" opacity="0.5" />
+                  <rect x="10" y="74" width="16" height="10" rx="1" fill="#4f5866" opacity="0.5" />
+                  <rect x="38" y="47" width="6" height="4" rx="0.8" fill="#38e58d" />
+                  <rect x="38" y="85" width="6" height="4" rx="0.8" fill="#fbbf24" />
+                  <rect x="3" y="106" width="24" height="26" rx="3" fill="url(#fpga-metal)" stroke="#232a35" stroke-width="0.9" />
+                  <rect x="5" y="111" width="6" height="16" rx="2" fill="#181c22" />
+                  <rect x="3" y="146" width="32" height="24" rx="2.5" fill="#161a21" stroke="#3c4452" stroke-width="1" />
+                  <rect x="35" y="152" width="4" height="12" rx="1" fill="#94a3b8" />
+                </g>
+
+                <!-- Support microcontroller IC & crystal oscillator -->
+                <rect x="64" y="44" width="22" height="22" rx="1.5" fill="#171b22" stroke="#475569" stroke-width="0.7" />
+                <rect x="68" y="42" width="14" height="2" fill="url(#fpga-leads-h)" />
+                <rect x="68" y="66" width="14" height="2" fill="url(#fpga-leads-h)" />
+                <rect x="96" y="44" width="12" height="8" rx="1.5" fill="#c7cbd2" stroke="#64748b" stroke-width="0.6" />
+                <rect x="56" y="106" width="20" height="20" rx="1.5" fill="#171b22" stroke="#475569" stroke-width="0.7" />
+
+                <!-- Top-right dual-row gold-pin Pmod headers -->
+                {[168, 218].map((x) => (
+                  <g>
+                    <rect x={x} y="15" width="40" height="17" rx="1.5" fill="#161920" stroke="#3f4754" stroke-width="0.8" />
+                    {[0, 1, 2, 3, 4, 5].map((i) => (
+                      <g>
+                        <rect x={x + 4 + i * 5.8} y="18.5" width="2.8" height="2.8" rx="0.4" fill="#d8a94e" />
+                        <rect x={x + 4 + i * 5.8} y="25" width="2.8" height="2.8" rx="0.4" fill="#d8a94e" />
+                      </g>
+                    ))}
+                  </g>
+                ))}
+
+                <!-- Far-right vertical dual-row gold-pin Pmod headers -->
+                {[50, 114].map((y) => (
+                  <g>
+                    <rect x="272" y={y} width="17" height="48" rx="1.5" fill="#161920" stroke="#3f4754" stroke-width="0.8" />
+                    {[0, 1, 2, 3, 4, 5].map((i) => (
+                      <g>
+                        <rect x="275.5" y={y + 5 + i * 6.8} width="2.8" height="2.8" rx="0.4" fill="#d8a94e" />
+                        <rect x="282" y={y + 5 + i * 6.8} width="2.8" height="2.8" rx="0.4" fill="#d8a94e" />
+                      </g>
+                    ))}
+                  </g>
+                ))}
+
+                <!-- Center QFP FPGA IC package + metallic gull-wing leads + SMD decoupling caps -->
+                <rect x="114" y="64" width="68" height="4" fill="url(#fpga-leads-h)" />
+                <rect x="114" y="138" width="68" height="4" fill="url(#fpga-leads-h)" />
+                <rect x="108" y="70" width="4" height="66" fill="url(#fpga-leads-v)" />
+                <rect x="184" y="70" width="4" height="66" fill="url(#fpga-leads-v)" />
+                <rect x="112" y="68" width="72" height="70" rx="3" fill="url(#fpga-ic-grad)" stroke="#4c5667" stroke-width="1" />
+                <circle cx="120" cy="76" r="2.2" fill="#0d1015" stroke="#525d70" stroke-width="0.6" />
+                <polygon points="113,69 152,69 113,108" fill="#ffffff" opacity="0.045" />
+                <text x="148" y="106" text-anchor="middle" fill="#8b97a8" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="600" letter-spacing="1.4" opacity="0.7">FPGA</text>
+
+                <!-- Discrete rectangular SRAM/DDR memory IC right beside FPGA -->
+                <rect x="212" y="76" width="4" height="54" fill="url(#fpga-leads-v)" />
+                <rect x="248" y="76" width="4" height="54" fill="url(#fpga-leads-v)" />
+                <rect x="216" y="72" width="32" height="62" rx="2.2" fill="url(#fpga-ic-grad)" stroke="#4c5667" stroke-width="0.9" />
+                <circle cx="222" cy="78" r="1.6" fill="#0d1015" stroke="#525d70" stroke-width="0.5" />
+                <text x="232" y="106" text-anchor="middle" fill="#7c8aa0" font-family="IBM Plex Mono, monospace" font-size="5.5" font-weight="600" opacity="0.65">RAM</text>
+
+                <!-- SMD capacitor rings around FPGA -->
+                <g fill="#d1a85c" opacity="0.82">
+                  {[118, 128, 146, 156, 170].map((x) => (
+                    <g><rect x={x} y="56" width="4.5" height="2.4" rx="0.4" /><rect x={x} y="148" width="4.5" height="2.4" rx="0.4" /></g>
+                  ))}
+                  {[78, 92, 114, 128].map((y) => (
+                    <rect x="99" y={y} width="2.4" height="4.5" rx="0.4" />
+                  ))}
+                </g>
+
+                <!-- Bottom control bank: 4 slide switches + 4 glowing SMD LEDs + 4 push buttons -->
+                <g>
+                  {[92, 110, 128, 146].map((x) => (
+                    <g>
+                      <rect x={x} y="176" width="11" height="24" rx="1.8" fill="#8b95a5" stroke="#242c37" stroke-width="0.8" />
+                      <rect x={x + 2.5} y="180" width="6" height="16" rx="1" fill="#181c23" />
+                      <rect x={x + 2.5} y="181" width="6" height="7" rx="0.8" fill="#cfd6e0" />
+                    </g>
+                  ))}
+                  {[172, 198, 224, 250].map((x, i) => (
+                    <g>
+                      <circle class="cad-led" style={`animation-delay:${i * 0.35}s`} cx={x + 6} cy="172" r="2.8" fill={i % 2 === 0 ? '#38e58d' : '#ff6b2b'} />
+                      <rect x={x} y="180" width="12" height="12" rx="2" fill="#8c96a6" stroke="#242c37" stroke-width="0.8" />
+                      <circle cx={x + 6} cy="186" r="4" fill="#1b2028" stroke="#535d6e" stroke-width="0.7" />
+                    </g>
+                  ))}
+                </g>
+                <text x="34" y="24" fill="#a7f3d0" font-family="IBM Plex Mono, monospace" font-size="4.6" letter-spacing="0.8" opacity="0.68">FPGA DEV BOARD</text>
+              </svg>
               <div class="photo-hit-layer">
                 <button
                   type="button"
                   class="die-zone is-hot"
-                  style="left:36.5%;top:29%;width:23.5%;height:37.5%;--m-col:#38e58d"
+                  style="left:35.5%;top:29%;width:26.2%;height:36%;--m-col:#38e58d"
                   data-die-block="fpga-lut"
                   data-target="quantum-shrike"
                   aria-label="Central FPGA chip package (LUT fabric and RTL logic)"
                 >
-                  <span class="die-tag-chip pos-tl">FPGA IC</span>
-                  <span class="die-anchor" style="left:50%;top:52%" data-anchor-for="fpga-lut"></span>
+                  <span class="die-tag-chip pos-above">FPGA IC</span>
+                  <span class="die-anchor" style="left:50%;top:50%" data-anchor-for="fpga-lut"></span>
                 </button>
                 <button
                   type="button"
                   class="die-zone"
-                  style="left:69.5%;top:31%;width:14%;height:34%;--m-col:#ff6b2b"
+                  style="left:69.7%;top:31.5%;width:13.2%;height:31%;--m-col:#ff6b2b"
                   data-die-block="fpga-ram"
                   data-target="quantum-shrike"
                   aria-label="Discrete RAM memory IC chip"
                 >
                   <span class="die-tag-chip pos-above">RAM IC</span>
-                  <span class="die-anchor" style="left:52%;top:52%" data-anchor-for="fpga-ram"></span>
+                  <span class="die-anchor" style="left:50%;top:50%" data-anchor-for="fpga-ram"></span>
                 </button>
                 <button
                   type="button"
                   class="die-zone"
-                  style="left:88.8%;top:22%;width:9%;height:53%;--m-col:#38bdf8"
+                  style="left:88.5%;top:21.5%;width:7.2%;height:53%;--m-col:#38bdf8"
                   data-die-block="fpga-io"
                   data-target="pyrocore"
                   aria-label="Dual-row gold-pin Pmod and SPI I/O headers"
                 >
                   <span class="die-tag-chip pos-above">PMOD</span>
-                  <span class="die-anchor" style="left:52%;top:54%" data-anchor-for="fpga-io"></span>
+                  <span class="die-anchor" style="left:50%;top:52%" data-anchor-for="fpga-io"></span>
                 </button>
                 <button
                   type="button"
                   class="die-zone"
-                  style="left:31.5%;top:76.5%;width:57.5%;height:17.5%;--m-col:#fbbf24"
+                  style="left:29.5%;top:75%;width:58.5%;height:19%;--m-col:#fbbf24"
                   data-die-block="fpga-fxp"
                   data-target="shrikenigma"
                   aria-label="Slide switches, tactile push buttons, and status LEDs"
                 >
                   <span class="die-tag-chip pos-above-r">SW · LED · BTN</span>
-                  <span class="die-anchor" style="left:26%;top:52%" data-anchor-for="fpga-fxp"></span>
+                  <span class="die-anchor" style="left:24%;top:52%" data-anchor-for="fpga-fxp"></span>
                 </button>
               </div>
             </div>
@@ -670,7 +1050,7 @@ const TABS: HeroTab[] = [
         <!-- ==================== 4. SOFTWARE: Machined Anodized Architecture Plates ==================== -->
         <div class="hw-model model-sw" data-model="SW" hidden>
           <div class="slayer sw-l4">
-            <button type="button" class="sw-slab" style="--m-col:#ff6b2b" data-die-block="sw-kern" data-target="#systems">
+            <button type="button" class="sw-slab sw-side-r" style="--m-col:#ff6b2b" data-die-block="sw-kern" data-target="#systems">
               <div class="spec-sheen" aria-hidden="true"></div>
               <span class="sw-rail" aria-hidden="true"></span>
               <span class="sw-copy">
@@ -679,12 +1059,12 @@ const TABS: HeroTab[] = [
               </span>
               <span class="sw-idx mono-data" aria-hidden="true">04</span>
               <span class="sw-status" aria-hidden="true"></span>
-              <span class="die-anchor" style="right:10px;top:50%" data-anchor-for="sw-kern"></span>
+              <span class="die-anchor" style="right:16.5px;top:50%" data-anchor-for="sw-kern"></span>
             </button>
             <span class="layer-chip-tag mono-data">L4 · SYSTEMS</span>
           </div>
           <div class="slayer sw-l3">
-            <button type="button" class="sw-slab" style="--m-col:#38e58d" data-die-block="sw-ai" data-target="#proof">
+            <button type="button" class="sw-slab sw-side-r" style="--m-col:#38e58d" data-die-block="sw-ai" data-target="#proof">
               <div class="spec-sheen" aria-hidden="true"></div>
               <span class="sw-rail" aria-hidden="true"></span>
               <span class="sw-copy">
@@ -693,35 +1073,35 @@ const TABS: HeroTab[] = [
               </span>
               <span class="sw-idx mono-data" aria-hidden="true">03</span>
               <span class="sw-status" aria-hidden="true"></span>
-              <span class="die-anchor" style="right:10px;top:50%" data-anchor-for="sw-ai"></span>
+              <span class="die-anchor" style="right:16.5px;top:50%" data-anchor-for="sw-ai"></span>
             </button>
             <span class="layer-chip-tag mono-data">L3 · AI / ML</span>
           </div>
           <div class="slayer sw-l2">
-            <button type="button" class="sw-slab" style="--m-col:#fbbf24" data-die-block="sw-desk" data-target="shrikefly">
+            <button type="button" class="sw-slab sw-side-l" style="--m-col:#fbbf24" data-die-block="sw-desk" data-target="shrikefly">
               <div class="spec-sheen" aria-hidden="true"></div>
               <span class="sw-rail" aria-hidden="true"></span>
+              <span class="sw-status" aria-hidden="true"></span>
               <span class="sw-copy">
                 <strong>DESKTOP · macOS / WIN</strong>
                 <span>C++/ImGui · OpenGL · Python GUI</span>
               </span>
               <span class="sw-idx mono-data" aria-hidden="true">02</span>
-              <span class="sw-status" aria-hidden="true"></span>
-              <span class="die-anchor" style="left:10px;top:50%" data-anchor-for="sw-desk"></span>
+              <span class="die-anchor" style="left:16.5px;top:50%" data-anchor-for="sw-desk"></span>
             </button>
             <span class="layer-chip-tag mono-data">L2 · DESKTOP</span>
           </div>
           <div class="slayer sw-l1">
-            <button type="button" class="sw-slab is-hot" style="--m-col:#38bdf8" data-die-block="sw-apps" data-target="shrike-print">
+            <button type="button" class="sw-slab sw-side-l is-hot" style="--m-col:#38bdf8" data-die-block="sw-apps" data-target="shrike-print">
               <div class="spec-sheen" aria-hidden="true"></div>
               <span class="sw-rail" aria-hidden="true"></span>
+              <span class="sw-status" aria-hidden="true"></span>
               <span class="sw-copy">
                 <strong>ANDROID & WEB APPS</strong>
                 <span>Kotlin · TypeScript · Web Serial</span>
               </span>
               <span class="sw-idx mono-data" aria-hidden="true">01</span>
-              <span class="sw-status" aria-hidden="true"></span>
-              <span class="die-anchor" style="left:10px;top:50%" data-anchor-for="sw-apps"></span>
+              <span class="die-anchor" style="left:16.5px;top:50%" data-anchor-for="sw-apps"></span>
             </button>
             <span class="layer-chip-tag mono-data">L1 · APPS</span>
           </div>
@@ -960,16 +1340,18 @@ const TABS: HeroTab[] = [
   .die-anchor { position: absolute; width: 4px; height: 4px; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
   .die-sheen { border-radius: 5px; opacity: 0.56; }
 
-  /* Shared transparent hardware board photos (GPU PCB & FPGA board) */
-  .photo-board {
+  /* Shared stylized CAD hardware boards (GPU PCB & FPGA board — matches fan shroud & IHS craft) */
+  .cad-board {
     position: relative; width: 100%; height: 100%;
     filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.56));
     transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .photo-board img {
-    width: 100%; height: 100%; display: block; object-fit: contain;
+  .cad-svg, .die-art-svg {
+    width: 100%; height: 100%; display: block;
     pointer-events: none; user-select: none;
   }
+  .cad-led { animation: led-blink 1.5s ease-in-out infinite alternate; }
+  @keyframes led-blink { to { opacity: 0.25; } }
   .photo-hit-layer { position: absolute; inset: 0; z-index: 3; }
   .die-tag-chip.pos-above { top: -13px; left: 50%; transform: translateX(-50%); }
   .die-tag-chip.pos-above-r { top: -13px; right: 2px; }
@@ -1070,7 +1452,7 @@ const TABS: HeroTab[] = [
   .rig-3d[data-mode='die'] .sw-l4 { transform: translateZ(8px) translateY(86px); }
 
   .sw-slab {
-    position: relative; width: 100%; height: 100%; padding: 0 14px 0 16px;
+    position: relative; width: 100%; height: 100%; padding: 0 14px 0 14px;
     border-radius: 4px;
     border: 1px solid #3c4452;
     background: url('/media/sw-plate.webp') center / cover no-repeat, linear-gradient(155deg, #212630, #12151b);
@@ -1097,7 +1479,10 @@ const TABS: HeroTab[] = [
   .sw-copy strong { font-size: 0.62rem; letter-spacing: 0.06em; color: #f4f7fb; }
   .sw-copy span { font-size: 0.48rem; color: #b4c1d1; }
   .sw-idx { font-size: 0.56rem; font-weight: 700; color: rgba(203, 213, 225, 0.48); margin-left: auto; position: relative; z-index: 2; }
-  .sw-status { width: 5px; height: 5px; border-radius: 50%; background: var(--m-col); box-shadow: 0 0 6px var(--m-col); opacity: 0.8; flex-shrink: 0; position: relative; z-index: 2; }
+  .sw-status { width: 5px; height: 5px; border-radius: 50%; background: var(--m-col); box-shadow: 0 0 6px var(--m-col); opacity: 0.85; flex-shrink: 0; position: relative; z-index: 2; }
+  .sw-slab.sw-side-l .sw-rail { left: 0; right: auto; }
+  .sw-slab.sw-side-r .sw-rail { right: 0; left: auto; }
+  .sw-slab.sw-side-l .sw-idx { margin-right: 2px; }
 
   .mobile-callouts { display: none; margin-top: 10px; gap: 8px; }
   .silicon-stage[data-layout='phone'] + .mobile-callouts { display: grid; grid-template-columns: 1fr; }
@@ -1130,6 +1515,6 @@ const TABS: HeroTab[] = [
   :global(.callout-count) { font-family: var(--font-mono); font-size: 0.52rem; padding: 1px 6px; border-radius: 99px; background: rgba(255, 90, 31, 0.14); color: var(--orange); border: 1px solid rgba(255, 90, 31, 0.35); }
 
   @media (prefers-reduced-motion: reduce) {
-    .fan-a, .fan-b, .rdl-lines path.is-hot { animation: none !important; }
+    .fan-a, .fan-b, .rdl-lines path.is-hot, .cad-led { animation: none !important; }
   }
 </style>
