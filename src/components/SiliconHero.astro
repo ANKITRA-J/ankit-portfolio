@@ -30,7 +30,7 @@ const TABS: HeroTab[] = [
   {
     id: 'GPU',
     label: 'GPU',
-    coreBtn: 'Die View',
+    coreBtn: 'Board View',
     accent: '#38bdf8',
     callouts: [
       {
@@ -174,7 +174,7 @@ const TABS: HeroTab[] = [
   {
     id: 'FPGA',
     label: 'FPGA',
-    coreBtn: 'Die View',
+    coreBtn: 'Board View',
     accent: '#38e58d',
     callouts: [
       {
@@ -359,7 +359,7 @@ const TABS: HeroTab[] = [
 
     <div class="view-switcher" role="group" aria-label="3D view mode">
       <button type="button" class="mode-pill is-on" data-3d-mode="explode">Exploded</button>
-      <button type="button" class="mode-pill" data-3d-mode="die" id="core-mode-btn">Die View</button>
+      <button type="button" class="mode-pill" data-3d-mode="die" id="core-mode-btn">Board View</button>
     </div>
 
     <span class="mono-data orbit-meta" id="orbit-readout">Drag to orbit · X 22° · Y -20°</span>
@@ -376,27 +376,8 @@ const TABS: HeroTab[] = [
       <div class="ao-floor-shadow" aria-hidden="true"></div>
       <div class="rig-3d" id="silicon-rig" data-mode="explode" data-chip="GPU">
 
-        <!-- ==================== 1. GPU (Default): Photorealistic Die + Dual-Fan Shroud ==================== -->
+        <!-- ==================== 1. GPU (Default): Spinning Fans -> Real Bare PCIe x16 PCB Teardown ==================== -->
         <div class="hw-model model-gpu" data-model="GPU">
-          <div class="slayer gpu-pcb">
-            <div class="gpu-board">
-              <div class="spec-sheen" aria-hidden="true"></div>
-              <div class="gpu-io-bracket brushed-metal" aria-hidden="true"><i></i><i></i><i></i></div>
-              <div class="gpu-vrm-row left" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="gpu-vrm-row right" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-              <div class="gpu-smd-band" aria-hidden="true"></div>
-              <span class="gpu-silk mono-data">PCIe x16</span>
-              <span class="gpu-mount tl" aria-hidden="true"></span>
-              <span class="gpu-mount tr" aria-hidden="true"></span>
-              <span class="gpu-mount bl" aria-hidden="true"></span>
-              <span class="gpu-mount br" aria-hidden="true"></span>
-              <div class="pcie-fingers" aria-hidden="true">
-                <span class="pf-short"></span><span class="pf-gap"></span><span class="pf-long"></span>
-              </div>
-            </div>
-            <span class="layer-chip-tag mono-data">L4 · PCIe x16</span>
-          </div>
-
           <div class="slayer gpu-sink">
             <div class="heatsink-slab">
               <span class="heatpipe h1"></span>
@@ -406,78 +387,65 @@ const TABS: HeroTab[] = [
             <span class="layer-chip-tag mono-data">L2 · HEATSINK</span>
           </div>
 
-          <div class="slayer gpu-die-layer">
-            <div class="gpu-package">
-              <div class="gddr-col left" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="gddr-col right" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="gddr-row top" aria-hidden="true">
-                <span></span><span></span>
-              </div>
-
-              <div class="die-photo-frame gpu-die-frame">
-                <img
-                  src="/media/die-gpu.webp"
-                  alt="GPU silicon die micrograph showing compute clusters, tile cache SRAM, raster pipeline, and host PHY lanes"
-                  width="560"
-                  height="560"
-                  loading="eager"
-                  decoding="async"
-                  draggable="false"
-                />
-                <div class="die-hit-layer">
-                  <button
-                    type="button"
-                    class="die-zone is-hot"
-                    style="left:3.5%;top:4%;width:44.5%;height:44.5%;--m-col:#38bdf8"
-                    data-die-block="gpu-simt"
-                    data-target="#systems"
-                    aria-label="SM and compute core cluster (PyroCore mini-GPU)"
-                  >
-                    <span class="die-tag-chip pos-tl">SM / CORE</span>
-                    <span class="die-anchor" style="left:32%;top:54%" data-anchor-for="gpu-simt"></span>
-                  </button>
-                  <button
-                    type="button"
-                    class="die-zone"
-                    style="left:3.5%;top:51.5%;width:44.5%;height:44.5%;--m-col:#fbbf24"
-                    data-die-block="gpu-vram"
-                    data-target="quantum-shrike"
-                    aria-label="On-chip tile buffer and L2 SRAM bank"
-                  >
-                    <span class="die-tag-chip pos-bl">TILE / L2</span>
-                    <span class="die-anchor" style="left:32%;top:46%" data-anchor-for="gpu-vram"></span>
-                  </button>
-                  <button
-                    type="button"
-                    class="die-zone"
-                    style="left:52%;top:4%;width:44.5%;height:44.5%;--m-col:#38e58d"
-                    data-die-block="gpu-rast"
-                    data-target="pyrocore"
-                    aria-label="Raster and dual framebuffer array"
-                  >
-                    <span class="die-tag-chip pos-tr">RASTER / FB</span>
-                    <span class="die-anchor" style="left:68%;top:54%" data-anchor-for="gpu-rast"></span>
-                  </button>
-                  <button
-                    type="button"
-                    class="die-zone"
-                    style="left:52%;top:51.5%;width:44.5%;height:44.5%;--m-col:#ff6b2b"
-                    data-die-block="gpu-cool"
-                    data-target="pyrocore"
-                    aria-label="Host link and PCIe SerDes PHY lanes"
-                  >
-                    <span class="die-tag-chip pos-br">HOST / PHY</span>
-                    <span class="die-anchor" style="left:68%;top:46%" data-anchor-for="gpu-cool"></span>
-                  </button>
-                </div>
-                <div class="spec-sheen die-sheen" aria-hidden="true"></div>
+          <div class="slayer gpu-pcb-layer">
+            <div class="photo-board gpu-pcb-frame">
+              <img
+                src="/media/gpu-pcb.webp"
+                alt="Bare PCIe x16 graphics card PCB with cooler removed showing center GPU die, GDDR memory ring, VRM inductors, display bracket, and gold edge fingers"
+                width="680"
+                height="350"
+                loading="eager"
+                decoding="async"
+                draggable="false"
+              />
+              <div class="photo-hit-layer">
+                <button
+                  type="button"
+                  class="die-zone is-hot"
+                  style="left:40.8%;top:28%;width:18.4%;height:35%;--m-col:#38bdf8"
+                  data-die-block="gpu-simt"
+                  data-target="#systems"
+                  aria-label="Center GPU silicon die (PyroCore mini-GPU)"
+                >
+                  <span class="die-tag-chip pos-tl">GPU CORE</span>
+                  <span class="die-anchor" style="left:50%;top:54%" data-anchor-for="gpu-simt"></span>
+                </button>
+                <button
+                  type="button"
+                  class="die-zone"
+                  style="left:30%;top:28.5%;width:9.4%;height:31%;--m-col:#fbbf24"
+                  data-die-block="gpu-vram"
+                  data-target="quantum-shrike"
+                  aria-label="Left GDDR memory chips (tile buffer locality)"
+                >
+                  <span class="die-tag-chip pos-above">GDDR</span>
+                  <span class="die-anchor" style="left:52%;top:52%" data-anchor-for="gpu-vram"></span>
+                </button>
+                <button
+                  type="button"
+                  class="die-zone"
+                  style="left:61.5%;top:25%;width:8.8%;height:39%;--m-col:#38e58d"
+                  data-die-block="gpu-rast"
+                  data-target="pyrocore"
+                  aria-label="Right GDDR memory bank (framebuffer)"
+                >
+                  <span class="die-tag-chip pos-above">MEMORY</span>
+                  <span class="die-anchor" style="left:52%;top:50%" data-anchor-for="gpu-rast"></span>
+                </button>
+                <button
+                  type="button"
+                  class="die-zone"
+                  style="left:72.5%;top:14%;width:15%;height:58%;--m-col:#ff6b2b"
+                  data-die-block="gpu-cool"
+                  data-target="pyrocore"
+                  aria-label="VRM power stage and host board electronics"
+                >
+                  <span class="die-tag-chip pos-tr">VRM / PWR</span>
+                  <span class="die-anchor" style="left:50%;top:52%" data-anchor-for="gpu-cool"></span>
+                </button>
               </div>
             </div>
-            <span class="layer-chip-tag mono-data">L3 · DIE + GDDR</span>
+            <span class="layer-chip-tag mono-data">L3 · BARE PCB</span>
           </div>
 
           <div class="slayer gpu-shroud">
@@ -599,7 +567,7 @@ const TABS: HeroTab[] = [
                   aria-label="USB Host, SerDes I/O PHY, and PLL ring"
                 >
                   <span class="die-tag-chip pos-r-mid">I/O · PLL</span>
-                  <span class="die-anchor" style="left:82%;top:50%" data-anchor-for="cpu-dma"></span>
+                  <span class="die-anchor" style="left:66%;top:50%" data-anchor-for="cpu-dma"></span>
                 </button>
               </div>
               <div class="spec-sheen die-sheen" aria-hidden="true"></div>
@@ -616,36 +584,10 @@ const TABS: HeroTab[] = [
           </div>
         </div>
 
-        <!-- ==================== 3. FPGA: Dev Board + Photorealistic Open-Cavity Die ==================== -->
+        <!-- ==================== 3. FPGA: Real Emerald Dev Board Photograph ==================== -->
         <div class="hw-model model-fpga" data-model="FPGA" hidden>
-          <div class="slayer fpga-pcb">
-            <div class="arty-board">
-              <div class="spec-sheen" aria-hidden="true"></div>
-              <span class="mount-hole tl"></span><span class="mount-hole tr"></span>
-              <span class="mount-hole bl"></span><span class="mount-hole br"></span>
-              <span class="arty-silk mono-data">FPGA DEV BOARD</span>
-              <div class="smd-strip left" aria-hidden="true"></div>
-              <div class="smd-strip right" aria-hidden="true"></div>
-              <div class="pmod-row top-pmods" aria-hidden="true">
-                <span class="pmod"></span><span class="pmod"></span>
-              </div>
-              <div class="pmod-col right-pmods" aria-hidden="true">
-                <span class="pmod-v"></span><span class="pmod-v"></span>
-              </div>
-              <div class="rj45-jack brushed-metal" aria-hidden="true"><span class="eth-led g"></span><span class="eth-led a"></span><em class="mono-data">ETH</em></div>
-              <div class="usb-port brushed-metal" aria-hidden="true"><em class="mono-data">USB</em></div>
-              <div class="pwr-barrel" aria-hidden="true"></div>
-              <div class="board-io-rail" aria-hidden="true">
-                <span class="sw-bank"><i></i><i></i><i></i><i></i></span>
-                <span class="led-bank"><i></i><i></i><i></i><i></i></span>
-                <span class="btn-bank"><i></i><i></i><i></i><i></i></span>
-              </div>
-            </div>
-            <span class="layer-chip-tag mono-data">L4 · PCB</span>
-          </div>
-
           <div class="slayer fpga-bus">
-            <svg viewBox="0 0 304 212" class="arty-svg" aria-hidden="true">
+            <svg viewBox="0 0 304 218" class="arty-svg" aria-hidden="true">
               <g class="rdl-lines">
                 <path data-trace="0" d="M38 66 H88 V80" />
                 <path data-trace="1" d="M216 78 H266 V64" />
@@ -657,67 +599,64 @@ const TABS: HeroTab[] = [
           </div>
 
           <div class="slayer fpga-parts">
-            <div class="arty-fpga-cavity">
-              <div class="die-photo-frame fpga-die-frame">
-                <img
-                  src="/media/die-fpga.webp"
-                  alt="FPGA silicon die micrograph showing LUT logic tile fabric, Block RAM columns, DSP multiplier slices, and SerDes I/O lanes"
-                  width="560"
-                  height="560"
-                  loading="lazy"
-                  decoding="async"
-                  draggable="false"
-                />
-                <div class="die-hit-layer">
-                  <button
-                    type="button"
-                    class="die-zone is-hot"
-                    style="left:7%;top:6.8%;width:47%;height:47.4%;--m-col:#38e58d"
-                    data-die-block="fpga-lut"
-                    data-target="quantum-shrike"
-                    aria-label="LUT and CLB configurable logic fabric"
-                  >
-                    <span class="die-tag-chip pos-tl">LUT FABRIC</span>
-                    <span class="die-anchor" style="left:30%;top:56%" data-anchor-for="fpga-lut"></span>
-                  </button>
-                  <button
-                    type="button"
-                    class="die-zone"
-                    style="left:55.5%;top:6.8%;width:37.8%;height:47.4%;--m-col:#ff6b2b"
-                    data-die-block="fpga-ram"
-                    data-target="quantum-shrike"
-                    aria-label="Block RAM and tile buffer memory columns"
-                  >
-                    <span class="die-tag-chip pos-tr">BLOCK RAM</span>
-                    <span class="die-anchor" style="left:68%;top:56%" data-anchor-for="fpga-ram"></span>
-                  </button>
-                  <button
-                    type="button"
-                    class="die-zone"
-                    style="left:7%;top:56.2%;width:47%;height:36.8%;--m-col:#fbbf24"
-                    data-die-block="fpga-fxp"
-                    data-target="shrikenigma"
-                    aria-label="DSP multiplier slices and switch fabric logic"
-                  >
-                    <span class="die-tag-chip pos-bl">DSP / LOGIC</span>
-                    <span class="die-anchor" style="left:30%;top:46%" data-anchor-for="fpga-fxp"></span>
-                  </button>
-                  <button
-                    type="button"
-                    class="die-zone"
-                    style="left:55.5%;top:56.2%;width:37.8%;height:36.8%;--m-col:#38bdf8"
-                    data-die-block="fpga-io"
-                    data-target="pyrocore"
-                    aria-label="SPI, Pmod, and SerDes I/O transceiver pad bank"
-                  >
-                    <span class="die-tag-chip pos-br">I/O · SERDES</span>
-                    <span class="die-anchor" style="left:68%;top:46%" data-anchor-for="fpga-io"></span>
-                  </button>
-                </div>
-                <div class="spec-sheen die-sheen" aria-hidden="true"></div>
+            <div class="photo-board fpga-board-frame">
+              <img
+                src="/media/fpga-board.webp"
+                alt="Emerald-green FPGA development board PCB showing central QFP FPGA IC, discrete RAM IC, Pmod headers, RJ45 Ethernet, USB-C, switches, buttons, and LEDs"
+                width="640"
+                height="463"
+                loading="lazy"
+                decoding="async"
+                draggable="false"
+              />
+              <div class="photo-hit-layer">
+                <button
+                  type="button"
+                  class="die-zone is-hot"
+                  style="left:36.5%;top:29%;width:23.5%;height:37.5%;--m-col:#38e58d"
+                  data-die-block="fpga-lut"
+                  data-target="quantum-shrike"
+                  aria-label="Central FPGA chip package (LUT fabric and RTL logic)"
+                >
+                  <span class="die-tag-chip pos-tl">FPGA IC</span>
+                  <span class="die-anchor" style="left:50%;top:52%" data-anchor-for="fpga-lut"></span>
+                </button>
+                <button
+                  type="button"
+                  class="die-zone"
+                  style="left:69.5%;top:31%;width:14%;height:34%;--m-col:#ff6b2b"
+                  data-die-block="fpga-ram"
+                  data-target="quantum-shrike"
+                  aria-label="Discrete RAM memory IC chip"
+                >
+                  <span class="die-tag-chip pos-above">RAM IC</span>
+                  <span class="die-anchor" style="left:52%;top:52%" data-anchor-for="fpga-ram"></span>
+                </button>
+                <button
+                  type="button"
+                  class="die-zone"
+                  style="left:88.8%;top:22%;width:9%;height:53%;--m-col:#38bdf8"
+                  data-die-block="fpga-io"
+                  data-target="pyrocore"
+                  aria-label="Dual-row gold-pin Pmod and SPI I/O headers"
+                >
+                  <span class="die-tag-chip pos-above">PMOD</span>
+                  <span class="die-anchor" style="left:52%;top:54%" data-anchor-for="fpga-io"></span>
+                </button>
+                <button
+                  type="button"
+                  class="die-zone"
+                  style="left:31.5%;top:76.5%;width:57.5%;height:17.5%;--m-col:#fbbf24"
+                  data-die-block="fpga-fxp"
+                  data-target="shrikenigma"
+                  aria-label="Slide switches, tactile push buttons, and status LEDs"
+                >
+                  <span class="die-tag-chip pos-above-r">SW · LED · BTN</span>
+                  <span class="die-anchor" style="left:26%;top:52%" data-anchor-for="fpga-fxp"></span>
+                </button>
               </div>
             </div>
-            <span class="layer-chip-tag mono-data">L2 · FPGA DIE</span>
+            <span class="layer-chip-tag mono-data">L2 · DEV BOARD</span>
           </div>
 
           <div class="slayer fpga-frame">
@@ -1021,64 +960,32 @@ const TABS: HeroTab[] = [
   .die-anchor { position: absolute; width: 4px; height: 4px; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
   .die-sheen { border-radius: 5px; opacity: 0.56; }
 
-  /* ==================== 1. GPU: Photorealistic Die + Dual-Fan Shroud ==================== */
-  .gpu-pcb, .gpu-sink, .gpu-shroud { width: 312px; height: 146px; }
-  .gpu-die-layer { width: 312px; height: 158px; display: grid; place-items: center; }
+  /* Shared transparent hardware board photos (GPU PCB & FPGA board) */
+  .photo-board {
+    position: relative; width: 100%; height: 100%;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.56));
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .photo-board img {
+    width: 100%; height: 100%; display: block; object-fit: contain;
+    pointer-events: none; user-select: none;
+  }
+  .photo-hit-layer { position: absolute; inset: 0; z-index: 3; }
+  .die-tag-chip.pos-above { top: -13px; left: 50%; transform: translateX(-50%); }
+  .die-tag-chip.pos-above-r { top: -13px; right: 2px; }
 
-  .rig-3d[data-mode='explode'] .gpu-shroud { transform: translateZ(56px) translateY(-76px) scale(0.84); opacity: 0.94; pointer-events: none; }
-  .rig-3d[data-mode='explode'] .gpu-sink { transform: translateZ(-2px) translateY(-20px) scale(0.92); opacity: 0.24; pointer-events: none; }
-  .rig-3d[data-mode='explode'] .gpu-die-layer { transform: translateZ(20px) translateY(10px); }
-  .rig-3d[data-mode='explode'] .gpu-pcb { transform: translateZ(-56px) translateY(60px) scale(0.9); pointer-events: none; }
+  /* ==================== 1. GPU: Spinning Dual-Fan Shroud -> Real Bare PCIe x16 PCB Teardown ==================== */
+  .gpu-sink, .gpu-shroud { width: 312px; height: 146px; }
+  .gpu-pcb-layer { width: 320px; height: 165px; }
+
+  .rig-3d[data-mode='explode'] .gpu-shroud { transform: translateZ(56px) translateY(-74px) scale(0.84); opacity: 0.94; pointer-events: none; }
+  .rig-3d[data-mode='explode'] .gpu-sink { transform: translateZ(-2px) translateY(-16px) scale(0.92); opacity: 0.24; pointer-events: none; }
+  .rig-3d[data-mode='explode'] .gpu-pcb-layer { transform: translateZ(20px) translateY(34px); }
 
   .rig-3d[data-mode='die'] .gpu-shroud { opacity: 0; pointer-events: none; }
   .rig-3d[data-mode='die'] .gpu-sink { opacity: 0; pointer-events: none; }
-  .rig-3d[data-mode='die'] .gpu-die-layer { transform: translateZ(26px); }
-  .rig-3d[data-mode='die'] .gpu-die-layer .gpu-package { transform: scale(1.36); }
-  .rig-3d[data-mode='die'] .gpu-pcb { opacity: 0.24; transform: translateZ(-14px); pointer-events: none; }
-
-  .gpu-board {
-    position: relative; width: 100%; height: 100%; border-radius: 6px;
-    background: linear-gradient(155deg, #1a2029, #0c1016); border: 1.5px solid #313946;
-    box-shadow: 2px 3px 0 #090b0f, 0 18px 34px rgba(0,0,0,0.52);
-  }
-  .gpu-io-bracket { position: absolute; left: -11px; top: -6px; bottom: -8px; width: 11px; border-radius: 2px; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; }
-  .gpu-io-bracket i { width: 5px; height: 16px; background: #14171c; border-radius: 1px; }
-  .gpu-vrm-row { position: absolute; top: 20px; bottom: 20px; width: 14px; display: flex; flex-direction: column; justify-content: space-between; }
-  .gpu-vrm-row.left { left: 26px; } .gpu-vrm-row.right { right: 26px; }
-  .gpu-vrm-row i { height: 15px; border-radius: 2px; background: linear-gradient(150deg, #323a47, #171c24); border: 1px solid #485263; }
-  .gpu-smd-band {
-    position: absolute; left: 50px; right: 50px; bottom: 10px; height: 10px; opacity: 0.72;
-    background-image: repeating-linear-gradient(90deg, #c89d4c 0 2px, transparent 2px 7px);
-  }
-  .gpu-silk { position: absolute; top: 8px; right: 12px; font-size: 0.44rem; color: #94a3b8; letter-spacing: 0.08em; }
-  .gpu-mount { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #090c11; border: 1.5px solid #d8a94e; }
-  .gpu-mount.tl { top: 7px; left: 7px; } .gpu-mount.tr { top: 7px; right: 7px; }
-  .gpu-mount.bl { bottom: 7px; left: 7px; } .gpu-mount.br { bottom: 7px; right: 7px; }
-  .pcie-fingers { position: absolute; left: 26px; bottom: -11px; display: flex; gap: 6px; height: 11px; }
-  .pf-short { width: 28px; height: 100%; border-radius: 0 0 2px 2px; background: repeating-linear-gradient(90deg, #e5be67 0 3px, #12151a 3px 5px); }
-  .pf-gap { width: 6px; height: 100%; }
-  .pf-long { width: 148px; height: 100%; border-radius: 0 0 2px 2px; background: repeating-linear-gradient(90deg, #e5be67 0 3px, #12151a 3px 5px); }
-
-  /* GPU interposer package: real silicon die + 8 chamfered GDDR packages */
-  .gpu-package {
-    position: relative; width: 196px; height: 156px; border-radius: 8px;
-    background: linear-gradient(155deg, #163a31, #0c1f1a 55%, #091612);
-    border: 1.5px solid #284e43;
-    box-shadow: inset 0 1px 0 rgba(180,255,220,0.16), 0 16px 32px rgba(0,0,0,0.55);
-    display: grid; place-items: center;
-    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .gpu-die-frame { width: 136px; height: 136px; }
-  .gddr-col { position: absolute; top: 18px; bottom: 18px; width: 19px; display: flex; flex-direction: column; justify-content: space-between; }
-  .gddr-col.left { left: 6px; } .gddr-col.right { right: 6px; }
-  .gddr-col span {
-    height: 30px; border-radius: 2px;
-    background: linear-gradient(145deg, #252b34, #10141a);
-    border: 1px solid #3c4555;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
-  }
-  .gddr-row.top { position: absolute; top: 4px; left: 56px; right: 56px; height: 6px; display: flex; justify-content: space-between; opacity: 0.72; }
-  .gddr-row.top span { width: 32px; background: repeating-linear-gradient(90deg, #d8a94e 0 2px, transparent 2px 5px); }
+  .rig-3d[data-mode='die'] .gpu-pcb-layer { transform: translateZ(24px); }
+  .rig-3d[data-mode='die'] .gpu-pcb-frame { transform: scale(1.1); }
 
   .heatsink-slab { position: relative; width: 100%; height: 100%; border-radius: 6px; background: repeating-linear-gradient(90deg, #9aa4b2 0 2px, #1e232c 2px 6px); border: 1.5px solid #6b7280; overflow: hidden; }
   .heatpipe { position: absolute; left: 0; right: 0; height: 8px; background: linear-gradient(180deg, #e09a68, #8c4d26); }
@@ -1131,76 +1038,23 @@ const TABS: HeroTab[] = [
   .pin1-tri { position: absolute; left: 14px; bottom: 14px; width: 0; height: 0; border-left: 10px solid #d8a94e; border-top: 10px solid transparent; }
   .ihs-word { font-family: var(--font-display); font-size: 2rem; color: #eef1f5; letter-spacing: 0.08em; }
 
-  /* ==================== 3. FPGA: Dev Board + Photorealistic Open-Cavity Die ==================== */
-  .fpga-pcb, .fpga-bus, .fpga-parts, .fpga-frame { width: 304px; height: 212px; }
-  .fpga-parts { display: grid; place-items: center; }
+  /* ==================== 3. FPGA: Real Emerald Dev Board Photograph ==================== */
+  .fpga-bus, .fpga-parts, .fpga-frame { width: 304px; height: 220px; }
 
-  .rig-3d[data-mode='explode'] .fpga-frame { transform: translateZ(68px); opacity: 0.24; pointer-events: none; }
-  .rig-3d[data-mode='explode'] .fpga-parts { transform: translateZ(20px); }
-  .rig-3d[data-mode='explode'] .fpga-bus { transform: translateZ(-24px); opacity: 0.9; pointer-events: none; }
-  .rig-3d[data-mode='explode'] .fpga-pcb { transform: translateZ(-64px); pointer-events: none; }
+  .rig-3d[data-mode='explode'] .fpga-frame { transform: translateZ(66px); opacity: 0.28; pointer-events: none; }
+  .rig-3d[data-mode='explode'] .fpga-parts { transform: translateZ(18px); }
+  .rig-3d[data-mode='explode'] .fpga-bus { transform: translateZ(-34px); opacity: 0.72; pointer-events: none; }
 
   .rig-3d[data-mode='die'] .fpga-frame { opacity: 0; pointer-events: none; }
-  .rig-3d[data-mode='die'] .fpga-parts { transform: translateZ(26px); }
-  .rig-3d[data-mode='die'] .fpga-parts .arty-fpga-cavity { transform: scale(1.6); }
-  .rig-3d[data-mode='die'] .fpga-bus { opacity: 0.16; pointer-events: none; }
-  .rig-3d[data-mode='die'] .fpga-pcb { opacity: 0.34; transform: translateZ(-16px); pointer-events: none; }
+  .rig-3d[data-mode='die'] .fpga-parts { transform: translateZ(24px); }
+  .rig-3d[data-mode='die'] .fpga-board-frame { transform: scale(1.08); }
+  .rig-3d[data-mode='die'] .fpga-bus { opacity: 0; pointer-events: none; }
 
-  .arty-board {
-    position: relative; width: 100%; height: 100%; border-radius: 10px;
-    background: linear-gradient(145deg, #165e48, #092c21); border: 2px solid #082018;
-    box-shadow: inset 0 1px 0 rgba(180,255,220,0.22), 2px 3px 0 #09241b, 5px 7px 0 #061812, 0 22px 44px rgba(0, 0, 0, 0.45);
-    overflow: hidden;
-  }
-  .mount-hole { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #080d11; border: 2px solid #d8a94e; }
-  .mount-hole.tl { top: 8px; left: 8px; } .mount-hole.tr { top: 8px; right: 8px; }
-  .mount-hole.bl { bottom: 8px; left: 8px; } .mount-hole.br { bottom: 8px; right: 8px; }
-  .arty-silk { position: absolute; top: 8px; left: 26px; font-size: 0.44rem; letter-spacing: 0.08em; color: #b5e7cf; }
-  .smd-strip { position: absolute; top: 38px; bottom: 58px; width: 14px; opacity: 0.65; background-image: repeating-linear-gradient(180deg, #d8a94e 0 2px, #12211c 2px 6px, #cbd5e1 6px 8px, transparent 8px 13px); }
-  .smd-strip.left { left: 56px; } .smd-strip.right { right: 44px; }
-  .pmod-row { position: absolute; top: 4px; right: 44px; display: flex; gap: 14px; }
-  .pmod { width: 42px; height: 14px; background: #14171c; border: 1px solid #3c434f; background-image: radial-gradient(circle, #d8a94e 1.6px, transparent 2px); background-size: 7px 7px; }
-  .pmod-col { position: absolute; right: 4px; top: 46px; display: flex; flex-direction: column; gap: 12px; }
-  .pmod-v { width: 14px; height: 42px; background: #14171c; border: 1px solid #3c434f; background-image: radial-gradient(circle, #d8a94e 1.6px, transparent 2px); background-size: 7px 7px; }
   .arty-svg { width: 100%; height: 100%; background: rgba(10, 22, 18, 0.32); border-radius: 10px; border: 1px solid rgba(216, 169, 78, 0.36); }
   .rdl-lines path { fill: none; stroke: #d8a94e; stroke-width: 1.8; opacity: 0.58; }
   .rdl-lines path.is-hot { stroke: #ff6b2b; stroke-width: 2.6; opacity: 1; stroke-dasharray: 6 4; animation: rdl-flow 0.65s linear infinite; }
   @keyframes rdl-flow { to { stroke-dashoffset: -10; } }
 
-  .rj45-jack {
-    position: absolute; left: -6px; top: 32px; width: 42px; height: 48px; border-radius: 4px; border: 1.5px solid #444d59;
-    display: grid; place-items: center; color: #f2f5f8; font-size: 0.46rem; font-weight: 700; box-shadow: 3px 4px 0 #313842;
-  }
-  .eth-led { position: absolute; top: 4px; width: 5px; height: 4px; border-radius: 1px; }
-  .eth-led.g { left: 6px; background: #38e58d; box-shadow: 0 0 6px #38e58d; }
-  .eth-led.a { right: 6px; background: #fbbf24; box-shadow: 0 0 6px #fbbf24; }
-  .usb-port { position: absolute; left: -4px; top: 92px; width: 28px; height: 32px; border-radius: 3px; border: 1.5px solid #3c4552; display: grid; place-items: center; color: #eef2f6; font-size: 0.42rem; font-weight: 700; }
-  .pwr-barrel { position: absolute; left: -4px; top: 136px; width: 32px; height: 24px; background: #14171c; border: 1.5px solid #3b414c; border-radius: 3px; }
-  .board-io-rail {
-    position: absolute; left: 48px; right: 28px; bottom: 10px; height: 30px;
-    display: flex; align-items: center; justify-content: space-around; padding: 0 8px;
-    border-radius: 4px; background: rgba(7, 22, 16, 0.7); border: 1px solid rgba(216, 169, 78, 0.25);
-  }
-  .sw-bank, .led-bank, .btn-bank { display: flex; gap: 6px; align-items: center; }
-  .sw-bank i { width: 8px; height: 15px; border-radius: 2px; background: #14171c; border: 1px solid #6b7280; position: relative; }
-  .sw-bank i::after { content: ''; position: absolute; left: 1px; right: 1px; top: 2px; height: 5px; background: #eef2f6; }
-  .led-bank i { width: 5px; height: 5px; border-radius: 50%; background: #38e58d; animation: led-blink 1.6s ease-in-out infinite alternate; }
-  .led-bank i:nth-child(even) { background: #ff6b2b; animation-delay: 0.6s; }
-  @keyframes led-blink { to { opacity: 0.25; } }
-  .btn-bank i { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #6b7280, #1f242d); border: 1px solid #cbd5e1; }
-
-  .arty-fpga-cavity {
-    position: relative; width: 146px; height: 146px; padding: 7px; border-radius: 7px;
-    margin-top: -18px;
-    background: linear-gradient(155deg, #272e3a, #0e1217);
-    border: 1.5px solid #4f596a;
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.2),
-      inset 0 0 0 1px rgba(216, 169, 78, 0.25),
-      0 14px 30px rgba(0, 0, 0, 0.62);
-    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .fpga-die-frame { width: 100%; height: 100%; }
   .stencil-frame { width: 100%; height: 100%; border-radius: 10px; border: 1.5px dashed rgba(56, 229, 141, 0.48); position: relative; }
   .stencil-badge { position: absolute; top: 10px; right: 12px; font-size: 0.6rem; font-weight: 700; color: #38e58d; letter-spacing: 0.1em; }
 
@@ -1276,6 +1130,6 @@ const TABS: HeroTab[] = [
   :global(.callout-count) { font-family: var(--font-mono); font-size: 0.52rem; padding: 1px 6px; border-radius: 99px; background: rgba(255, 90, 31, 0.14); color: var(--orange); border: 1px solid rgba(255, 90, 31, 0.35); }
 
   @media (prefers-reduced-motion: reduce) {
-    .fan-a, .fan-b, .rdl-lines path.is-hot, .led-bank i { animation: none !important; }
+    .fan-a, .fan-b, .rdl-lines path.is-hot { animation: none !important; }
   }
 </style>
