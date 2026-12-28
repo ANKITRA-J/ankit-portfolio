@@ -29,7 +29,7 @@ const ogImage = new URL('/og-preview.svg', SITE.siteUrl).href;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,18 +52,10 @@ const ogImage = new URL('/og-preview.svg', SITE.siteUrl).href;
     <meta name="twitter:image" content={ogImage} />
     <slot name="head" />
 
-    <!-- Apply saved theme before paint to prevent flash -->
+    <!-- Always open in dark mode (theme toggle still works during session) -->
     <script is:inline>
       (() => {
-        try {
-          const saved = localStorage.getItem('ar09-theme');
-          if (saved === 'light' || saved === 'dark') {
-            document.documentElement.setAttribute('data-theme', saved);
-          } else {
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            document.documentElement.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
-          }
-        } catch {}
+        document.documentElement.setAttribute('data-theme', 'dark');
       })();
     </script>
   </head>

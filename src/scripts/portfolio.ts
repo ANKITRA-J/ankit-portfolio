@@ -138,7 +138,7 @@ function initCircuitBg() {
    -------------------------------------------------------------------------- */
 function initShellControls() {
   const syncThemeUI = () => {
-    const theme = document.documentElement.getAttribute('data-theme') || 'light';
+    const theme = document.documentElement.getAttribute('data-theme') || 'dark';
     document.querySelectorAll('[data-theme-label]').forEach((el) => { el.textContent = theme === 'dark' ? 'Dark' : 'Light'; });
     document.querySelectorAll('[data-theme-dot]').forEach((el) => {
       (el as HTMLElement).style.background = theme === 'dark' ? '#efede7' : '#1f1e1c';
@@ -150,7 +150,6 @@ function initShellControls() {
     btn.addEventListener('click', () => {
       const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('ar09-theme', next); } catch {}
       syncThemeUI();
       playClick();
     });
@@ -1323,26 +1322,102 @@ function initCartridgeSystem() {
     }
   }
 
+  let activeSlotCleanup: (() => void) | null = null;
+  const slotCavity = slotLip?.querySelector<HTMLElement>('.slot-cavity') || null;
+
   function playSlotInjectionAnimation(sourceBtn: HTMLButtonElement | undefined, onSeated: () => void) {
+    if (activeSlotCleanup) { activeSlotCleanup(); activeSlotCleanup = null; }
     if (!sourceBtn || !slotLip || reducedMotion()) { onSeated(); return; }
-    const slotRect = slotLip.getBoundingClientRect();
+
+    const cavityRect = (slotCavity || slotLip).getBoundingClientRect();
     const srcRect = sourceBtn.getBoundingClientRect();
-    const ghost = sourceBtn.cloneNode(true) as HTMLElement;
-    ghost.setAttribute('aria-hidden', 'true');
-    const targetLeft = slotRect.left + (slotRect.width - srcRect.width * 0.9) / 2;
-    const startTop = slotRect.top - srcRect.height * 0.72;
-    ghost.style.cssText = `position:fixed;left:${targetLeft}px;top:${startTop}px;width:${srcRect.width * 0.9}px;height:${srcRect.height * 0.9}px;pointer-events:none;z-index:70;margin:0;transform-origin:center bottom;--cart-color:${sourceBtn.style.getPropertyValue('--cart-color')};--cart-ink:${sourceBtn.style.getPropertyValue('--cart-ink')};box-shadow:0 22px 44px rgba(0,0,0,0.5);`;
-    document.body.appendChild(ghost);
-    const anim = ghost.animate(
+    const ghostW = Math.min(srcRect.width * 0.92, Math.max(120, cavityRect.width - 14));
+    const scale = ghostW / Math.max(1, srcRect.width);
+    const ghostH = srcRect.height * scale;
+    const alignLeft = cavityRect.left + (cavityRect.width - ghostW) / 2;
+    const hoverTop = cavityRect.top - ghostH - 12;
+
+    // Step 1: smooth flight from exact shelf position straight to centered above the slot mouth
+    const flyer = sourceBtn.cloneNode(true) as HTMLElement;
+    flyer.setAttribute('aria-hidden', 'true');
+    const cColor = sourceBtn.style.getPropertyValue('--cart-color');
+    const cInk = sourceBtn.style.getPropertyValue('--cart-ink');
+    flyer.style.cssText = `position:fixed;left:${srcRect.left}px;top:${srcRect.top}px;width:${srcRect.width}px;height:${srcRect.height}px;pointer-events:none;z-index:72;margin:0;transform-origin:top left;--cart-color:${cColor};--cart-ink:${cInk};box-shadow:0 24px 48px rgba(0,0,0,0.52);will-change:transform;`;
+    document.body.appendChild(flyer);
+
+    let clipHost: HTMLElement | null = null;
+    let currentAnim: Animation | null = null;
+    let cancelled = false;
+
+    const cleanup = () => {
+      cancelled = true;
+      currentAnim?.cancel();
+      flyer.remove();
+      clipHost?.remove();
+      slotCavity?.classList.remove('is-seating');
+    };
+    activeSlotCleanup = cleanup;
+
+    const dx = alignLeft - srcRect.left;
+    const dy = hoverTop - srcRect.top;
+    const offScreen = srcRect.width === 0 || srcRect.bottom < 0 || srcRect.top > window.innerHeight;
+
+    const startSlotDrop = () => {
+      if (cancelled) return;
+      flyer.remove();
+      const liveCavity = (slotCavity || slotLip).getBoundingClientRect();
+      const liveLeft = liveCavity.left + (liveCavity.width - ghostW) / 2;
+
+      // Step 2: real clipped portal mask aligned strictly to the slot mouth bottom edge
+      // so the cartridge slides seamlessly INSIDE the dark cavity with zero gap!
+      clipHost = document.createElement('div');
+      clipHost.setAttribute('aria-hidden', 'true');
+      const maskTop = Math.max(0, liveCavity.top - ghostH - 22);
+      const maskBottom = liveCavity.bottom - 2;
+      clipHost.style.cssText = `position:fixed;left:${liveLeft - 10}px;top:${maskTop}px;width:${ghostW + 20}px;height:${Math.max(40, maskBottom - maskTop)}px;overflow:hidden;pointer-events:none;z-index:72;`;
+
+      const dropper = sourceBtn.cloneNode(true) as HTMLElement;
+      dropper.setAttribute('aria-hidden', 'true');
+      dropper.style.cssText = `position:absolute;left:10px;top:${Math.max(0, liveCavity.top - maskTop - ghostH - 12)}px;width:${ghostW}px;height:${ghostH}px;pointer-events:none;margin:0;--cart-color:${cColor};--cart-ink:${cInk};box-shadow:0 18px 34px rgba(0,0,0,0.48);will-change:transform;`;
+      clipHost.appendChild(dropper);
+      document.body.appendChild(clipHost);
+      slotCavity?.classList.add('is-seating');
+
+      const dropDist = liveCavity.bottom - (liveCavity.top - ghostH - 12) - 8;
+      currentAnim = dropper.animate(
+        [
+          { transform: 'translateY(0px) scale(1)', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+          { transform: `translateY(${Math.round(dropDist * 0.48)}px) scale(0.99)`, offset: 0.46, easing: 'ease-out' },
+          { transform: `translateY(${Math.round(dropDist * 0.44)}px) scale(0.99)`, offset: 0.6, easing: 'cubic-bezier(0.55, 0, 0.85, 0.25)' },
+          { transform: `translateY(${Math.round(dropDist)}px) scale(0.985)` },
+        ],
+        { duration: 340, fill: 'forwards' }
+      );
+      currentAnim.onfinish = () => {
+        if (cancelled) return;
+        // Seat the physical tab immediately BEFORE removing the dropper so zero frame ever blinks empty
+        onSeated();
+        slotCavity?.classList.remove('is-seating');
+        clipHost?.remove();
+        clipHost = null;
+        if (activeSlotCleanup === cleanup) activeSlotCleanup = null;
+      };
+    };
+
+    if (offScreen) {
+      startSlotDrop();
+      return;
+    }
+
+    currentAnim = flyer.animate(
       [
-        { transform: 'translateY(-26px) perspective(600px) rotateX(16deg) scale(1)', clipPath: 'inset(0 0 0 0)', opacity: 0.92 },
-        { transform: 'translateY(34px) perspective(600px) rotateX(6deg) scale(0.96)', clipPath: 'inset(0 0 28% 0)', opacity: 1, offset: 0.56 },
-        { transform: 'translateY(31px) perspective(600px) rotateX(4deg) scale(0.95)', clipPath: 'inset(0 0 32% 0)', opacity: 1, offset: 0.74 },
-        { transform: 'translateY(62px) perspective(600px) rotateX(0deg) scale(0.92)', clipPath: 'inset(0 0 72% 0)', opacity: 0.65 },
+        { transform: 'translate(0px, 0px) scale(1)' },
+        { transform: `translate(${(dx * 0.35).toFixed(1)}px, ${(Math.min(dy * 0.25, -20)).toFixed(1)}px) scale(1.03)`, offset: 0.36 },
+        { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${scale.toFixed(3)})` },
       ],
-      { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
+      { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' }
     );
-    anim.onfinish = () => { ghost.remove(); onSeated(); };
+    currentAnim.onfinish = startSlotDrop;
   }
 
   function insertCartridge(id: string) {
@@ -1398,6 +1473,7 @@ function initCartridgeSystem() {
   });
 
   function ejectCartridge() {
+    if (activeSlotCleanup) { activeSlotCleanup(); activeSlotCleanup = null; }
     if (!insertedId) return;
     cleanupDemo();
     showModal(false);

@@ -473,26 +473,197 @@ const TABS: HeroTab[] = [
           </div>
           <div class="slayer cpu-die">
             <div class="die-wafer">
-              <div class="cpu-floorplan">
-                <button type="button" class="macro-block is-hot" style="grid-area:a; --m-col:#fbbf24" data-die-block="cpu-pipe" data-target="#roadmap">
-                  <span class="macro-short">RV32 / ARM</span><span class="macro-sub">STUDY</span>
+              <!-- Authentic photolithographic silicon die: pad ring, seal ring, micro-patterned macro zones -->
+              <svg viewBox="0 0 216 216" class="die-art-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="si-base" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0d1320" />
+                    <stop offset="48%" stop-color="#111a2c" />
+                    <stop offset="100%" stop-color="#080c14" />
+                  </linearGradient>
+                  <linearGradient id="si-irid" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16" />
+                    <stop offset="32%" stop-color="#fbbf24" stop-opacity="0.12" />
+                    <stop offset="66%" stop-color="#38e58d" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#ff6b2b" stop-opacity="0.14" />
+                  </linearGradient>
+                  <!-- Dense SRAM bitcell array pattern -->
+                  <pattern id="sram-cells" width="8" height="4" patternUnits="userSpaceOnUse">
+                    <rect width="7" height="3" fill="#0e3b3c" opacity="0.92" />
+                    <rect x="0" y="0" width="7" height="0.8" fill="#38e58d" opacity="0.38" />
+                    <rect x="2" y="1.2" width="3" height="1" fill="#2dd4bf" opacity="0.28" />
+                  </pattern>
+                  <!-- Core pipeline ALU/logic micro-stripe pattern -->
+                  <pattern id="core-logic" width="6" height="6" patternUnits="userSpaceOnUse">
+                    <rect width="6" height="6" fill="#2a2216" opacity="0.88" />
+                    <line x1="0" y1="2" x2="6" y2="2" stroke="#eab308" stroke-width="0.6" opacity="0.38" />
+                    <line x1="3" y1="0" x2="3" y2="6" stroke="#f59e0b" stroke-width="0.5" opacity="0.25" />
+                    <rect x="1" y="3.2" width="2" height="1.8" fill="#fbbf24" opacity="0.28" />
+                  </pattern>
+                  <!-- Systolic / fixed-point compute tile pattern -->
+                  <pattern id="compute-mac" width="12" height="10" patternUnits="userSpaceOnUse">
+                    <rect x="0.6" y="0.6" width="10.8" height="8.8" fill="#2d1917" stroke="#fb923c" stroke-width="0.5" opacity="0.9" />
+                    <rect x="2" y="2" width="3.5" height="2.6" fill="#ff6b2b" opacity="0.45" />
+                    <rect x="6.5" y="2" width="3.5" height="2.6" fill="#fbbf24" opacity="0.3" />
+                    <line x1="2" y1="6.8" x2="10" y2="6.8" stroke="#f97316" stroke-width="0.7" opacity="0.42" />
+                  </pattern>
+                  <!-- I/O PHY differential lane pattern -->
+                  <pattern id="phy-lanes" width="6" height="22" patternUnits="userSpaceOnUse">
+                    <rect x="1" y="1" width="1.6" height="20" fill="#38bdf8" opacity="0.42" />
+                    <rect x="3.4" y="1" width="1.6" height="20" fill="#0ea5e9" opacity="0.28" />
+                    <rect x="0.5" y="8" width="5" height="2" fill="#e2e8f0" opacity="0.22" />
+                  </pattern>
+                  <!-- Edge bond-pad pattern -->
+                  <pattern id="pad-h" width="8" height="5" patternUnits="userSpaceOnUse">
+                    <rect x="1.5" y="0.8" width="4.5" height="3.2" rx="0.4" fill="#d8a94e" opacity="0.82" />
+                  </pattern>
+                  <pattern id="pad-v" width="5" height="8" patternUnits="userSpaceOnUse">
+                    <rect x="0.8" y="1.5" width="3.2" height="4.5" rx="0.4" fill="#d8a94e" opacity="0.82" />
+                  </pattern>
+                </defs>
+
+                <!-- Silicon substrate & bevel seal ring -->
+                <rect x="0" y="0" width="216" height="216" rx="4" fill="url(#si-base)" />
+                <rect x="2" y="2" width="212" height="212" rx="3" fill="none" stroke="#c89d4c" stroke-width="0.9" opacity="0.45" />
+                <rect x="9" y="9" width="198" height="198" rx="1.5" fill="url(#si-irid)" stroke="#475569" stroke-width="0.7" opacity="0.75" />
+
+                <!-- Perimeter gold bond-pad ring (all 4 edges) -->
+                <rect x="14" y="3.5" width="188" height="5" fill="url(#pad-h)" />
+                <rect x="14" y="207.5" width="188" height="5" fill="url(#pad-h)" />
+                <rect x="3.5" y="14" width="5" height="188" fill="url(#pad-v)" />
+                <rect x="207.5" y="14" width="5" height="188" fill="url(#pad-v)" />
+
+                <!-- Corner alignment / scribe crosshairs -->
+                <g stroke="#d8a94e" stroke-width="0.7" opacity="0.65">
+                  <path d="M9 14 H14 M11.5 11.5 V16.5" />
+                  <path d="M202 14 H207 M204.5 11.5 V16.5" />
+                  <path d="M9 202 H14 M11.5 199.5 V204.5" />
+                  <path d="M202 202 H207 M204.5 199.5 V204.5" />
+                </g>
+
+                <!-- Zone A (Top-Left): Dual Symmetric Core Cluster (Fetch / Decode / ALU / RegFile) -->
+                <g transform="translate(15, 15)">
+                  <rect width="88" height="80" fill="#171410" stroke="#785e2a" stroke-width="0.7" />
+                  <!-- Core 0 -->
+                  <rect x="2" y="2" width="40" height="36" fill="url(#core-logic)" stroke="#b48a34" stroke-width="0.5" />
+                  <rect x="4" y="4" width="14" height="12" fill="#4f3a15" stroke="#fbbf24" stroke-width="0.4" opacity="0.9" />
+                  <rect x="20" y="4" width="20" height="10" fill="#3a2c12" stroke="#eab308" stroke-width="0.35" opacity="0.85" />
+                  <rect x="4" y="19" width="22" height="17" fill="#593f16" opacity="0.85" />
+                  <rect x="28" y="17" width="12" height="19" fill="#2b2112" stroke="#d8a94e" stroke-width="0.35" />
+                  <!-- Core 1 (mirrored) -->
+                  <rect x="46" y="2" width="40" height="36" fill="url(#core-logic)" stroke="#b48a34" stroke-width="0.5" />
+                  <rect x="48" y="4" width="20" height="10" fill="#3a2c12" stroke="#eab308" stroke-width="0.35" opacity="0.85" />
+                  <rect x="70" y="4" width="14" height="12" fill="#4f3a15" stroke="#fbbf24" stroke-width="0.4" opacity="0.9" />
+                  <rect x="48" y="17" width="12" height="19" fill="#2b2112" stroke="#d8a94e" stroke-width="0.35" />
+                  <rect x="62" y="19" width="22" height="17" fill="#593f16" opacity="0.85" />
+                  <!-- Shared L1 / Fetch-Decode Interconnect Bar -->
+                  <rect x="2" y="42" width="84" height="8" fill="#1e2430" stroke="#9ca3af" stroke-width="0.4" opacity="0.9" />
+                  <line x1="6" y1="44.5" x2="82" y2="44.5" stroke="#fbbf24" stroke-width="0.6" opacity="0.65" />
+                  <line x1="6" y1="47.5" x2="82" y2="47.5" stroke="#38bdf8" stroke-width="0.6" opacity="0.45" />
+                  <!-- Branch Predictor / Decoder / LSU strips -->
+                  <rect x="2" y="54" width="26" height="23" fill="url(#sram-cells)" stroke="#64748b" stroke-width="0.4" />
+                  <rect x="31" y="54" width="26" height="23" fill="url(#core-logic)" stroke="#b48a34" stroke-width="0.4" />
+                  <rect x="60" y="54" width="26" height="23" fill="url(#sram-cells)" stroke="#64748b" stroke-width="0.4" />
+                </g>
+
+                <!-- Zone B (Top-Right): Dense 8x4 SRAM / Cache Macro Bank Array -->
+                <g transform="translate(113, 15)">
+                  <rect width="88" height="80" fill="#091618" stroke="#1e6b5c" stroke-width="0.7" />
+                  {Array.from({ length: 4 }).map((_, col) => (
+                    <g transform={`translate(${3 + col * 21}, 3)`}>
+                      <rect x="0" y="0" width="18" height="16" fill="url(#sram-cells)" stroke="#2ea889" stroke-width="0.4" />
+                      <rect x="0" y="19" width="18" height="16" fill="url(#sram-cells)" stroke="#2ea889" stroke-width="0.4" />
+                      <rect x="0" y="39" width="18" height="16" fill="url(#sram-cells)" stroke="#2ea889" stroke-width="0.4" />
+                      <rect x="0" y="58" width="18" height="16" fill="url(#sram-cells)" stroke="#2ea889" stroke-width="0.4" />
+                      <line x1="9" y1="0" x2="9" y2="74" stroke="#38e58d" stroke-width="0.45" opacity="0.45" />
+                    </g>
+                  ))}
+                  <!-- Horizontal wordline / decoder spine -->
+                  <rect x="2" y="37" width="84" height="3" fill="#132d2b" stroke="#38e58d" stroke-width="0.3" opacity="0.9" />
+                </g>
+
+                <!-- Global System Interconnect / Clock H-Tree Spine -->
+                <rect x="105.5" y="15" width="5" height="145" fill="#1d2432" stroke="#64748b" stroke-width="0.4" />
+                <line x1="108" y1="18" x2="108" y2="157" stroke="#d8a94e" stroke-width="0.6" opacity="0.6" />
+                <rect x="15" y="98" width="186" height="6" fill="#1b2230" stroke="#475569" stroke-width="0.45" />
+                <line x1="18" y1="100" x2="198" y2="100" stroke="#38bdf8" stroke-width="0.5" opacity="0.55" />
+                <line x1="18" y1="102" x2="198" y2="102" stroke="#d8a94e" stroke-width="0.5" opacity="0.6" />
+
+                <!-- Zone C (Mid-Bottom): Fixed-Point / Bitset Compute Matrix -->
+                <g transform="translate(15, 108)">
+                  <rect width="186" height="54" fill="#1a1110" stroke="#a64b24" stroke-width="0.7" />
+                  <rect x="3" y="3" width="84" height="48" fill="url(#compute-mac)" stroke="#d97757" stroke-width="0.4" />
+                  <rect x="99" y="3" width="84" height="48" fill="url(#compute-mac)" stroke="#d97757" stroke-width="0.4" />
+                  <!-- Central arbiter & accumulator rail -->
+                  <rect x="90" y="3" width="6" height="48" fill="#2c1d18" stroke="#ff6b2b" stroke-width="0.45" />
+                  <line x1="93" y1="5" x2="93" y2="49" stroke="#fbbf24" stroke-width="0.6" opacity="0.65" />
+                </g>
+
+                <!-- Zone D (Bottom Strip): I/O Controller, USB PHY Lanes & PLL Ring -->
+                <g transform="translate(15, 167)">
+                  <rect width="186" height="34" fill="#0b1520" stroke="#286485" stroke-width="0.7" />
+                  <rect x="3" y="5" width="76" height="24" fill="url(#phy-lanes)" stroke="#38bdf8" stroke-width="0.4" />
+                  <!-- Analog PLL inductor spiral -->
+                  <g transform="translate(93, 17)">
+                    <circle r="11" fill="#0e1b28" stroke="#38bdf8" stroke-width="0.8" opacity="0.85" />
+                    <circle r="8" fill="none" stroke="#d8a94e" stroke-width="0.65" opacity="0.75" />
+                    <circle r="5" fill="none" stroke="#38bdf8" stroke-width="0.6" opacity="0.65" />
+                    <circle r="1.8" fill="#d8a94e" />
+                  </g>
+                  <rect x="107" y="5" width="76" height="24" fill="url(#phy-lanes)" stroke="#38bdf8" stroke-width="0.4" />
+                </g>
+
+                <!-- Diagonal optical diffraction sheen -->
+                <polygon points="0,0 130,0 0,130" fill="#ffffff" opacity="0.035" />
+                <polygon points="165,216 216,165 216,216" fill="#38bdf8" opacity="0.04" />
+              </svg>
+
+              <!-- Frameless interactive hit-zones aligned 1:1 over physical die regions (no text stamped on silicon!) -->
+              <div class="die-hit-layer">
+                <button
+                  type="button"
+                  class="die-zone is-hot"
+                  style="left:7%;top:7%;width:40.7%;height:37%;--m-col:#fbbf24"
+                  data-die-block="cpu-pipe"
+                  data-target="#roadmap"
+                  aria-label="Core Pipeline Cluster (RISC-V / ARM study)"
+                >
                   <span class="die-anchor anchor-l" data-anchor-for="cpu-pipe"></span>
                 </button>
-                <button type="button" class="macro-block" style="grid-area:b; --m-col:#38e58d" data-die-block="cpu-tcm" data-target="shrikefly">
-                  <span class="macro-short">SRAM</span><span class="macro-sub">512 KiB</span>
+                <button
+                  type="button"
+                  class="die-zone"
+                  style="left:52.3%;top:7%;width:40.7%;height:37%;--m-col:#38e58d"
+                  data-die-block="cpu-tcm"
+                  data-target="shrikefly"
+                  aria-label="Internal SRAM macro bank array"
+                >
                   <span class="die-anchor anchor-r" data-anchor-for="cpu-tcm"></span>
                 </button>
-                <button type="button" class="macro-block" style="grid-area:c; --m-col:#ff6b2b" data-die-block="cpu-snn" data-target="shrikefly">
-                  <span class="macro-short">BITSET SNN</span><span class="macro-sub">Q8V16</span>
+                <button
+                  type="button"
+                  class="die-zone"
+                  style="left:7%;top:50%;width:86%;height:25%;--m-col:#ff6b2b"
+                  data-die-block="cpu-snn"
+                  data-target="shrikefly"
+                  aria-label="Fixed-point SNN compute fabric"
+                >
                   <span class="die-anchor anchor-l" data-anchor-for="cpu-snn"></span>
                 </button>
-                <button type="button" class="macro-block" style="grid-area:d; --m-col:#38bdf8" data-die-block="cpu-dma" data-target="shrike-print">
-                  <span class="macro-short">USB HOST</span><span class="macro-sub">2×16 KiB</span>
+                <button
+                  type="button"
+                  class="die-zone"
+                  style="left:7%;top:77.3%;width:86%;height:15.7%;--m-col:#38bdf8"
+                  data-die-block="cpu-dma"
+                  data-target="shrike-print"
+                  aria-label="USB Host and I/O PHY strip"
+                >
                   <span class="die-anchor anchor-r" data-anchor-for="cpu-dma"></span>
                 </button>
               </div>
+              <div class="spec-sheen die-sheen" aria-hidden="true"></div>
             </div>
-            <span class="layer-chip-tag mono-data">L2 · DIE</span>
+            <span class="layer-chip-tag mono-data">L2 · SILICON DIE</span>
           </div>
           <div class="slayer cpu-ihs">
             <div class="ihs-lid brushed-metal">
@@ -878,8 +1049,30 @@ const TABS: HeroTab[] = [
   .sub-silk { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); font-size: 0.46rem; letter-spacing: 0.1em; color: #9ed7b9; background: rgba(9,34,25,0.72); padding: 1px 6px; border-radius: 2px; }
   .rdl-plane { width: 100%; height: 100%; border-radius: 12px; background: rgba(16,22,32,0.46); border: 1.5px solid rgba(216,169,78,0.5); }
   .rdl-svg { width: 100%; height: 100%; display: block; }
-  .die-wafer { width: 100%; height: 100%; padding: 10px; border-radius: 10px; background: linear-gradient(155deg, #161d29, #0c1118); border: 2px solid #495467; }
-  .cpu-floorplan { display: grid; width: 100%; height: 100%; gap: 6px; grid-template: "a b" 1.12fr "c c" 0.88fr "d d" 0.56fr / 1fr 1fr; }
+  .die-wafer {
+    position: relative; width: 100%; height: 100%; padding: 8px; border-radius: 6px; overflow: hidden;
+    background: linear-gradient(150deg, #1b2230, #070a10);
+    border: 1.5px solid #596374;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      inset 0 0 0 2px rgba(0, 0, 0, 0.6),
+      0 18px 36px rgba(0, 0, 0, 0.56);
+  }
+  .die-art-svg { width: 100%; height: 100%; display: block; border-radius: 3px; }
+  .die-hit-layer { position: absolute; inset: 8px; }
+  .die-zone {
+    position: absolute; border: 1px solid transparent; border-radius: 2px;
+    background: transparent; cursor: pointer; padding: 0;
+    transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .die-zone:hover, .die-zone.is-hot, .die-zone:focus-visible {
+    border-color: var(--m-col);
+    background: color-mix(in srgb, var(--m-col) 15%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--m-col) 55%, transparent), inset 0 0 14px color-mix(in srgb, var(--m-col) 22%, transparent);
+    outline: none;
+  }
+  .die-sheen { border-radius: 6px; opacity: 0.72; }
+  .rig-3d[data-mode='die'] .cpu-die { transform: translateZ(26px) scale(1.1); }
   .macro-short { font-family: var(--font-mono); font-size: 0.58rem; font-weight: 700; text-align: center; }
   .macro-sub { font-family: var(--font-mono); font-size: 0.44rem; color: #b4c2d4; text-align: center; }
   .ihs-lid { position: relative; width: 100%; height: 100%; border-radius: 14px; border: 2px solid #6a7383; display: grid; place-items: center; overflow: hidden; box-shadow: inset 0 2px 2px rgba(255,255,255,0.28), 0 18px 34px rgba(0,0,0,0.42); }
