@@ -1,16 +1,16 @@
 {
-  "fetchedAt": "2026-12-28",
+  "fetchedAt": "2026-12-29",
   "username": "ANKITRA-J",
   "name": "Ankit Raj",
   "location": "Gurgaon",
   "profileUrl": "https://github.com/ANKITRA-J",
-  "publicRepos": 54,
-  "originalRepos": 17,
+  "publicRepos": 55,
+  "originalRepos": 18,
   "followers": 8,
-  "following": 61,
+  "following": 62,
   "calendarSource": "graphql",
   "calendar": {
-    "total": 286,
+    "total": 329,
     "weeks": [
       [
         {
@@ -1569,22 +1569,36 @@
         },
         {
           "date": "2026-12-26",
-          "count": 0
+          "count": 3
         }
       ],
       [
         {
           "date": "2026-12-27",
-          "count": 4
+          "count": 14
         },
         {
           "date": "2026-12-28",
-          "count": 7
+          "count": 18
+        },
+        {
+          "date": "2026-12-29",
+          "count": 19
         }
       ]
     ]
   },
   "pinnedRepos": [
+    {
+      "name": "omega",
+      "description": "",
+      "url": "https://github.com/ANKITRA-J/omega",
+      "homepage": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "pushedAt": "2026-12-29"
+    },
     {
       "name": "ankit-portfolio",
       "description": "",
@@ -1758,6 +1772,55 @@
   ],
   "recentCommits": [
     {
+      "repo": "omega",
+      "sha": "84cc8dd",
+      "date": "2026-12-29",
+      "message": "Use Ankit’s exact development disclosure and refresh paper evidence",
+      "url": "https://github.com/ANKITRA-J/omega/commit/84cc8dda0939b5475ac7da4e519b3a29ad94071e"
+    },
+    {
+      "repo": "omega",
+      "sha": "9481117",
+      "date": "2026-12-29",
+      "message": "Streamline README layout for scannability and GitHub presentation",
+      "url": "https://github.com/ANKITRA-J/omega/commit/94811177c35ca471d02043869ad98e7c2957ba73"
+    },
+    {
+      "repo": "omega",
+      "sha": "a940e7f",
+      "date": "2026-12-29",
+      "message": "Add offline showcase site and update README and 21-page Omega paper",
+      "url": "https://github.com/ANKITRA-J/omega/commit/a940e7f9533d2a319b2ec37e8832276a982223a2"
+    },
+    {
+      "repo": "omega",
+      "sha": "2c6ba35",
+      "date": "2026-12-29",
+      "message": "Add RP2040 Tiny Tapeout bring-up self-test and Verilator shim log",
+      "url": "https://github.com/ANKITRA-J/omega/commit/2c6ba352119a245663daa8cec7273c0bd31aa235"
+    },
+    {
+      "repo": "omega",
+      "sha": "9cd2a54",
+      "date": "2026-12-29",
+      "message": "Archive three-corner SDF SPI mode 0 external delay budget sweep",
+      "url": "https://github.com/ANKITRA-J/omega/commit/9cd2a54880ad91e53a2dc2b7a1c0b8bdbb64fb3d"
+    },
+    {
+      "repo": "ankit-portfolio",
+      "sha": "57595e5",
+      "date": "2026-12-28",
+      "message": "Real Cloudflare D1 admin API, password-protected Admin Console, live D1 sync, GPU…",
+      "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/57595e5afd417741f257d0cb79349d61dd76e159"
+    },
+    {
+      "repo": "ankit-portfolio",
+      "sha": "682a5f5",
+      "date": "2026-12-28",
+      "message": "chore(data): sync GitHub activity",
+      "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/682a5f599602ec9e5bd9dc80f276023e7410c8f6"
+    },
+    {
       "repo": "ankit-portfolio",
       "sha": "418071f",
       "date": "2026-12-28",
@@ -1777,20 +1840,6 @@
       "date": "2026-12-28",
       "message": "Unified CAD hardware style for GPU PCB, CPU die, FPGA board; symmetric Software…",
       "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/21a698c0cc922bab7fc502819f30699c650e890a"
-    },
-    {
-      "repo": "ankit-portfolio",
-      "sha": "fe1f540",
-      "date": "2026-12-28",
-      "message": "Distinct hardware views: bare GPU PCB teardown, CPU silicon die, emerald FPGA dev…",
-      "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/fe1f5408cfe5d996d82d53e77b54fd6b877730cc"
-    },
-    {
-      "repo": "ankit-portfolio",
-      "sha": "cc72820",
-      "date": "2026-12-28",
-      "message": "Photorealistic GPU/CPU/FPGA die shots, micro-etched labels, GPU first, software…",
-      "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/cc728206ef7d72a980cf0ba35788909c4032e810"
     },
     {
       "repo": "quantum-shrike",
@@ -1819,83 +1868,48 @@
       "date": "2026-12-20",
       "message": "Add vercel.json to build static site into build/site",
       "url": "https://github.com/ANKITRA-J/quantum-shrike/commit/1808fdad3224f65d7baff152cd13dbcccfa637c0"
-    },
-    {
-      "repo": "quantum-shrike",
-      "sha": "40753b1",
-      "date": "2026-12-20",
-      "message": "Verify full quantum states and speed up Shrike-Fi tiled execution",
-      "url": "https://github.com/ANKITRA-J/quantum-shrike/commit/40753b17c703eabe50d83c414c6ce16bf9c2357f"
-    },
-    {
-      "repo": "shrikefly",
-      "sha": "7ee9c91",
-      "date": "2026-12-16",
-      "message": "Audit docs metrics/quantization/Vaaman-Axon scaling, smart shrikefly.sh, live README…",
-      "url": "https://github.com/ANKITRA-J/shrikefly/commit/7ee9c9190590396d62dc9fea698ef5cbe9963c9a"
-    },
-    {
-      "repo": "shrikefly",
-      "sha": "d42d601",
-      "date": "2026-12-16",
-      "message": "docs: clarify ESP32-S3 512 KiB internal SRAM and add README screenshots",
-      "url": "https://github.com/ANKITRA-J/shrikefly/commit/d42d601d0263f6eeb8853c9fccbcdddfface3ccb"
-    },
-    {
-      "repo": "shrike-print",
-      "sha": "a5316d9",
-      "date": "2026-12-04",
-      "message": "docs: streamline README into flash-first quickstart and clean module guide",
-      "url": "https://github.com/ANKITRA-J/shrike-print/commit/a5316d9271f8b9759c2cabb6c0b0735a55b29a9f"
-    },
-    {
-      "repo": "shrike-print",
-      "sha": "11d2a2a",
-      "date": "2026-12-04",
-      "message": "fix(heap): double-buffer USB OUT (2x16KB), 8KB zlib chunk, largest-first alloc",
-      "url": "https://github.com/ANKITRA-J/shrike-print/commit/11d2a2a482eefa93f0c5d9e6d07d67133bd265bf"
     }
   ],
   "topLanguages": [
     {
       "name": "Python",
-      "bytes": 725334,
-      "share": 21.8
+      "bytes": 1258224,
+      "share": 29.9
     },
     {
       "name": "Kotlin",
       "bytes": 721274,
-      "share": 21.7
+      "share": 17.2
     },
     {
       "name": "TypeScript",
-      "bytes": 645543,
-      "share": 19.4
+      "bytes": 685461,
+      "share": 16.3
     },
     {
       "name": "C++",
-      "bytes": 511647,
-      "share": 15.4
+      "bytes": 515720,
+      "share": 12.3
     },
     {
       "name": "Verilog",
-      "bytes": 227395,
-      "share": 6.8
+      "bytes": 411126,
+      "share": 9.8
     },
     {
       "name": "Astro",
-      "bytes": 213464,
-      "share": 6.4
+      "bytes": 236823,
+      "share": 5.6
     },
     {
       "name": "JavaScript",
       "bytes": 101006,
-      "share": 3
+      "share": 2.4
     },
     {
       "name": "Rust",
       "bytes": 51851,
-      "share": 1.6
+      "share": 1.2
     }
   ]
 }
