@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-29",
+  "fetchedAt": "2026-12-30",
   "username": "ANKITRA-J",
   "name": "Ankit Raj",
   "location": "Gurgaon",
@@ -10,7 +10,7 @@
   "following": 62,
   "calendarSource": "graphql",
   "calendar": {
-    "total": 329,
+    "total": 338,
     "weeks": [
       [
         {
@@ -1583,7 +1583,11 @@
         },
         {
           "date": "2026-12-29",
-          "count": 19
+          "count": 21
+        },
+        {
+          "date": "2026-12-30",
+          "count": 7
         }
       ]
     ]
@@ -1591,13 +1595,13 @@
   "pinnedRepos": [
     {
       "name": "omega",
-      "description": "",
+      "description": "Omega: four-engine programmable I/O processor ASIC with hardware pin guard (60 MHz IHP SG13CMOS5L, Arty A7-35T 182/182, Tiny Tapeout x Jane Street)",
       "url": "https://github.com/ANKITRA-J/omega",
-      "homepage": "",
+      "homepage": "https://omega-asic.pages.dev/",
       "language": "Python",
       "stars": 1,
       "forks": 0,
-      "pushedAt": "2026-12-29"
+      "pushedAt": "2026-12-30"
     },
     {
       "name": "ankit-portfolio",
@@ -1607,7 +1611,7 @@
       "language": "Astro",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-28"
+      "pushedAt": "2026-12-29"
     },
     {
       "name": "quantum-shrike",
@@ -1773,38 +1777,45 @@
   "recentCommits": [
     {
       "repo": "omega",
-      "sha": "84cc8dd",
-      "date": "2026-12-29",
-      "message": "Use Ankit’s exact development disclosure and refresh paper evidence",
-      "url": "https://github.com/ANKITRA-J/omega/commit/84cc8dda0939b5475ac7da4e519b3a29ad94071e"
+      "sha": "cd13e5b",
+      "date": "2026-12-30",
+      "message": "Lead with firmware flexibility and document Omega’s hardware boundaries [skip ci]",
+      "url": "https://github.com/ANKITRA-J/omega/commit/cd13e5b5ceead5e9fee1ae6a0183d088b7462347"
     },
     {
       "repo": "omega",
-      "sha": "9481117",
-      "date": "2026-12-29",
-      "message": "Streamline README layout for scannability and GitHub presentation",
-      "url": "https://github.com/ANKITRA-J/omega/commit/94811177c35ca471d02043869ad98e7c2957ba73"
+      "sha": "349c8f0",
+      "date": "2026-12-30",
+      "message": "Tighten precheck vs connectivity and diagnostic IR-drop wording [skip ci]",
+      "url": "https://github.com/ANKITRA-J/omega/commit/349c8f04990f9193a1c0be96c27ddf11a205a4ce"
     },
     {
       "repo": "omega",
-      "sha": "a940e7f",
-      "date": "2026-12-29",
-      "message": "Add offline showcase site and update README and 21-page Omega paper",
-      "url": "https://github.com/ANKITRA-J/omega/commit/a940e7f9533d2a319b2ec37e8832276a982223a2"
+      "sha": "f9fc875",
+      "date": "2026-12-30",
+      "message": "Link Cloudflare showcase site and fix directory links for static hosting [skip ci]",
+      "url": "https://github.com/ANKITRA-J/omega/commit/f9fc875bff64472c8cf628bb449f0c217324588e"
     },
     {
       "repo": "omega",
-      "sha": "2c6ba35",
-      "date": "2026-12-29",
-      "message": "Add RP2040 Tiny Tapeout bring-up self-test and Verilator shim log",
-      "url": "https://github.com/ANKITRA-J/omega/commit/2c6ba352119a245663daa8cec7273c0bd31aa235"
+      "sha": "6226478",
+      "date": "2026-12-30",
+      "message": "Cite IHP PR #1121, 6/6 green hosted CI metrics and live viewer URL [skip ci]",
+      "url": "https://github.com/ANKITRA-J/omega/commit/6226478abe9018910c3033810cf131753f125ebb"
     },
     {
       "repo": "omega",
-      "sha": "9cd2a54",
+      "sha": "4b49283",
+      "date": "2026-12-30",
+      "message": "Link live GitHub Pages GDS viewer and 6/6 green CI in README [skip ci]",
+      "url": "https://github.com/ANKITRA-J/omega/commit/4b492837193c725e9452f82f253567d532aff2a7"
+    },
+    {
+      "repo": "ankit-portfolio",
+      "sha": "19cf3a5",
       "date": "2026-12-29",
-      "message": "Archive three-corner SDF SPI mode 0 external delay budget sweep",
-      "url": "https://github.com/ANKITRA-J/omega/commit/9cd2a54880ad91e53a2dc2b7a1c0b8bdbb64fb3d"
+      "message": "chore(data): sync GitHub activity",
+      "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/19cf3a57a3d5d7938a19f2c074a6783e4c0d53eb"
     },
     {
       "repo": "ankit-portfolio",
@@ -1833,13 +1844,6 @@
       "date": "2026-12-28",
       "message": "Orthogonal non-crossing leader routing across GPU/CPU/FPGA; right-aligned Software…",
       "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/3829cea22e6b130b61517728427d931429ffadb7"
-    },
-    {
-      "repo": "ankit-portfolio",
-      "sha": "21a698c",
-      "date": "2026-12-28",
-      "message": "Unified CAD hardware style for GPU PCB, CPU die, FPGA board; symmetric Software…",
-      "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/21a698c0cc922bab7fc502819f30699c650e890a"
     },
     {
       "repo": "quantum-shrike",
@@ -1873,13 +1877,13 @@
   "topLanguages": [
     {
       "name": "Python",
-      "bytes": 1258224,
-      "share": 29.9
+      "bytes": 1265236,
+      "share": 30
     },
     {
       "name": "Kotlin",
       "bytes": 721274,
-      "share": 17.2
+      "share": 17.1
     },
     {
       "name": "TypeScript",
@@ -1889,11 +1893,11 @@
     {
       "name": "C++",
       "bytes": 515720,
-      "share": 12.3
+      "share": 12.2
     },
     {
       "name": "Verilog",
-      "bytes": 411126,
+      "bytes": 411297,
       "share": 9.8
     },
     {
