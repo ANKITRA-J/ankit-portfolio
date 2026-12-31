@@ -1,16 +1,16 @@
 {
-  "fetchedAt": "2026-12-30",
+  "fetchedAt": "2026-12-31",
   "username": "ANKITRA-J",
   "name": "Ankit Raj",
   "location": "Gurgaon",
   "profileUrl": "https://github.com/ANKITRA-J",
-  "publicRepos": 55,
-  "originalRepos": 18,
+  "publicRepos": 56,
+  "originalRepos": 19,
   "followers": 8,
   "following": 62,
   "calendarSource": "graphql",
   "calendar": {
-    "total": 338,
+    "total": 364,
     "weeks": [
       [
         {
@@ -1587,12 +1587,26 @@
         },
         {
           "date": "2026-12-30",
-          "count": 7
+          "count": 20
+        },
+        {
+          "date": "2026-12-31",
+          "count": 13
         }
       ]
     ]
   },
   "pinnedRepos": [
+    {
+      "name": "ludo",
+      "description": "",
+      "url": "https://github.com/ANKITRA-J/ludo",
+      "homepage": "https://lodu-nine.vercel.app",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-31"
+    },
     {
       "name": "omega",
       "description": "Omega: four-engine programmable I/O processor ASIC with hardware pin guard (60 MHz IHP SG13CMOS5L, Arty A7-35T 182/182, Tiny Tapeout x Jane Street)",
@@ -1611,7 +1625,7 @@
       "language": "Astro",
       "stars": 0,
       "forks": 0,
-      "pushedAt": "2026-12-29"
+      "pushedAt": "2026-12-30"
     },
     {
       "name": "quantum-shrike",
@@ -1776,39 +1790,81 @@
   ],
   "recentCommits": [
     {
-      "repo": "omega",
-      "sha": "cd13e5b",
-      "date": "2026-12-30",
-      "message": "Lead with firmware flexibility and document Omega’s hardware boundaries [skip ci]",
-      "url": "https://github.com/ANKITRA-J/omega/commit/cd13e5b5ceead5e9fee1ae6a0183d088b7462347"
+      "repo": "ludo",
+      "sha": "f4338bd",
+      "date": "2026-12-31",
+      "message": "Switch to pure WebSockets on Cloudflare Durable Objects (Hibernation API)",
+      "url": "https://github.com/ANKITRA-J/ludo/commit/f4338bdb117ff2437072b0ecd9b4a98165356317"
+    },
+    {
+      "repo": "ludo",
+      "sha": "4d21ecc",
+      "date": "2026-12-31",
+      "message": "Keep dice explanations in the Fair Play Log and simplify lobby controls",
+      "url": "https://github.com/ANKITRA-J/ludo/commit/4d21ecc4af33ed2fa0203ea4dfa3ce906744e7b2"
+    },
+    {
+      "repo": "ludo",
+      "sha": "448e40c",
+      "date": "2026-12-31",
+      "message": "Add Balanced dice, count every roll and smooth online auto-play",
+      "url": "https://github.com/ANKITRA-J/ludo/commit/448e40c1ac9d34489bbd65596722bea90a685389"
+    },
+    {
+      "repo": "ludo",
+      "sha": "b17c6ed",
+      "date": "2026-12-31",
+      "message": "Recover stranded rooms and keep dice results hidden until landing",
+      "url": "https://github.com/ANKITRA-J/ludo/commit/b17c6ed7a5e565f654aff50aa5fd3e447e002bb1"
+    },
+    {
+      "repo": "ludo",
+      "sha": "77731ae",
+      "date": "2026-12-31",
+      "message": "Keep online pawns in sync and smooth neon board movement and dice",
+      "url": "https://github.com/ANKITRA-J/ludo/commit/77731aedea38682db75cda0f0f6d2698122148d7"
     },
     {
       "repo": "omega",
-      "sha": "349c8f0",
+      "sha": "b0b37e2",
       "date": "2026-12-30",
-      "message": "Tighten precheck vs connectivity and diagnostic IR-drop wording [skip ci]",
-      "url": "https://github.com/ANKITRA-J/omega/commit/349c8f04990f9193a1c0be96c27ddf11a205a4ce"
+      "message": "Tighten README headline and trigger full CI on latest main",
+      "url": "https://github.com/ANKITRA-J/omega/commit/b0b37e2fda78277dda2b5f62b34653da75a1bc48"
     },
     {
       "repo": "omega",
-      "sha": "f9fc875",
+      "sha": "221c82b",
       "date": "2026-12-30",
-      "message": "Link Cloudflare showcase site and fix directory links for static hosting [skip ci]",
-      "url": "https://github.com/ANKITRA-J/omega/commit/f9fc875bff64472c8cf628bb449f0c217324588e"
+      "message": "Restore the original Omega layout and verify the two interactive tools [skip ci]",
+      "url": "https://github.com/ANKITRA-J/omega/commit/221c82b6a9a882e98a1f7129547e06a255154aee"
     },
     {
       "repo": "omega",
-      "sha": "6226478",
+      "sha": "811e1ed",
       "date": "2026-12-30",
-      "message": "Cite IHP PR #1121, 6/6 green hosted CI metrics and live viewer URL [skip ci]",
-      "url": "https://github.com/ANKITRA-J/omega/commit/6226478abe9018910c3033810cf131753f125ebb"
+      "message": "Replay tt_host.py verbatim under real MicroPython 1.29.0 VM [skip ci]",
+      "url": "https://github.com/ANKITRA-J/omega/commit/811e1edf8ca516791bf6232dc1b69b344ae93f05"
     },
     {
       "repo": "omega",
-      "sha": "4b49283",
+      "sha": "c2c4e14",
       "date": "2026-12-30",
-      "message": "Link live GitHub Pages GDS viewer and 6/6 green CI in README [skip ci]",
-      "url": "https://github.com/ANKITRA-J/omega/commit/4b492837193c725e9452f82f253567d532aff2a7"
+      "message": "Add interactive silicon architecture inspector and fault containment lab [skip ci]",
+      "url": "https://github.com/ANKITRA-J/omega/commit/c2c4e142df95cf29f378349bf1998d542111717e"
+    },
+    {
+      "repo": "omega",
+      "sha": "2ac25ee",
+      "date": "2026-12-30",
+      "message": "Lead with measured guard behavior and separate ASIC, FPGA and simulation evidence…",
+      "url": "https://github.com/ANKITRA-J/omega/commit/2ac25ee232931947337e390f62f0bd4ec99bf54e"
+    },
+    {
+      "repo": "ankit-portfolio",
+      "sha": "1678bc1",
+      "date": "2026-12-30",
+      "message": "chore(data): sync GitHub activity",
+      "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/1678bc134648ad00a6a2b7fff2b126d044eee88f"
     },
     {
       "repo": "ankit-portfolio",
@@ -1830,90 +1886,48 @@
       "date": "2026-12-28",
       "message": "chore(data): sync GitHub activity",
       "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/682a5f599602ec9e5bd9dc80f276023e7410c8f6"
-    },
-    {
-      "repo": "ankit-portfolio",
-      "sha": "418071f",
-      "date": "2026-12-28",
-      "message": "Add MASK-Grid (DTU Seva Hackathon) to Hackathons tab",
-      "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/418071f40a42daaa034092c5dbe9599634d7f8a5"
-    },
-    {
-      "repo": "ankit-portfolio",
-      "sha": "3829cea",
-      "date": "2026-12-28",
-      "message": "Orthogonal non-crossing leader routing across GPU/CPU/FPGA; right-aligned Software…",
-      "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/3829cea22e6b130b61517728427d931429ffadb7"
-    },
-    {
-      "repo": "quantum-shrike",
-      "sha": "b23e3f4",
-      "date": "2026-12-21",
-      "message": "Guide all 21 Studio experiments and restore the horizontal Shrike-Fi explorer",
-      "url": "https://github.com/ANKITRA-J/quantum-shrike/commit/b23e3f4c1f400fa5c9e54c8959b400aabf2d82d3"
-    },
-    {
-      "repo": "quantum-shrike",
-      "sha": "3f9d14f",
-      "date": "2026-12-21",
-      "message": "Require a verified Shrike-Fi in Studio and ship a guided board setup and firmware kit",
-      "url": "https://github.com/ANKITRA-J/quantum-shrike/commit/3f9d14f168024527980b4079d765db51a895f6e8"
-    },
-    {
-      "repo": "quantum-shrike",
-      "sha": "ff5b492",
-      "date": "2026-12-21",
-      "message": "Connect hosted Studio to Shrike-Fi over Web Serial",
-      "url": "https://github.com/ANKITRA-J/quantum-shrike/commit/ff5b492b3b58b930e319a1fdf684acea66a23e22"
-    },
-    {
-      "repo": "quantum-shrike",
-      "sha": "1808fda",
-      "date": "2026-12-20",
-      "message": "Add vercel.json to build static site into build/site",
-      "url": "https://github.com/ANKITRA-J/quantum-shrike/commit/1808fdad3224f65d7baff152cd13dbcccfa637c0"
     }
   ],
   "topLanguages": [
     {
       "name": "Python",
-      "bytes": 1265236,
-      "share": 30
+      "bytes": 1340841,
+      "share": 28.6
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 958103,
+      "share": 20.5
     },
     {
       "name": "Kotlin",
       "bytes": 721274,
-      "share": 17.1
-    },
-    {
-      "name": "TypeScript",
-      "bytes": 685461,
-      "share": 16.3
+      "share": 15.4
     },
     {
       "name": "C++",
-      "bytes": 515720,
-      "share": 12.2
+      "bytes": 515947,
+      "share": 11
     },
     {
       "name": "Verilog",
-      "bytes": 411297,
-      "share": 9.8
+      "bytes": 441565,
+      "share": 9.4
     },
     {
       "name": "Astro",
       "bytes": 236823,
-      "share": 5.6
+      "share": 5.1
     },
     {
       "name": "JavaScript",
-      "bytes": 101006,
-      "share": 2.4
+      "bytes": 189102,
+      "share": 4
     },
     {
       "name": "Rust",
       "bytes": 51851,
-      "share": 1.2
+      "share": 1.1
     }
   ]
 }
