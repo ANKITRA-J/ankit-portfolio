@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-31",
+  "fetchedAt": "2027-01-01",
   "username": "ANKITRA-J",
   "name": "Ankit Raj",
   "location": "Gurgaon",
@@ -10,7 +10,7 @@
   "following": 62,
   "calendarSource": "graphql",
   "calendar": {
-    "total": 364,
+    "total": 370,
     "weeks": [
       [
         {
@@ -1591,7 +1591,11 @@
         },
         {
           "date": "2026-12-31",
-          "count": 13
+          "count": 19
+        },
+        {
+          "date": "2027-01-01",
+          "count": 0
         }
       ]
     ]
@@ -1608,22 +1612,22 @@
       "pushedAt": "2026-12-31"
     },
     {
-      "name": "omega",
-      "description": "Omega: four-engine programmable I/O processor ASIC with hardware pin guard (60 MHz IHP SG13CMOS5L, Arty A7-35T 182/182, Tiny Tapeout x Jane Street)",
-      "url": "https://github.com/ANKITRA-J/omega",
-      "homepage": "https://omega-asic.pages.dev/",
-      "language": "Python",
-      "stars": 1,
-      "forks": 0,
-      "pushedAt": "2026-12-30"
-    },
-    {
       "name": "ankit-portfolio",
       "description": "",
       "url": "https://github.com/ANKITRA-J/ankit-portfolio",
       "homepage": "",
       "language": "Astro",
       "stars": 0,
+      "forks": 0,
+      "pushedAt": "2026-12-31"
+    },
+    {
+      "name": "omega",
+      "description": "Omega: four-engine programmable I/O processor ASIC with hardware pin guard (60 MHz IHP SG13CMOS5L, Arty A7-35T 182/182, Tiny Tapeout x Jane Street)",
+      "url": "https://github.com/ANKITRA-J/omega",
+      "homepage": "https://omega-asic.pages.dev/",
+      "language": "Python",
+      "stars": 1,
       "forks": 0,
       "pushedAt": "2026-12-30"
     },
@@ -1791,38 +1795,45 @@
   "recentCommits": [
     {
       "repo": "ludo",
-      "sha": "f4338bd",
+      "sha": "c666659",
       "date": "2026-12-31",
-      "message": "Switch to pure WebSockets on Cloudflare Durable Objects (Hibernation API)",
-      "url": "https://github.com/ANKITRA-J/ludo/commit/f4338bdb117ff2437072b0ecd9b4a98165356317"
+      "message": "Require 75% vote kick among available players after two missed turns",
+      "url": "https://github.com/ANKITRA-J/ludo/commit/c66665916322fdd535547397ce76cc35c87e8623"
     },
     {
       "repo": "ludo",
-      "sha": "4d21ecc",
+      "sha": "92c5b76",
       "date": "2026-12-31",
-      "message": "Keep dice explanations in the Fair Play Log and simplify lobby controls",
-      "url": "https://github.com/ANKITRA-J/ludo/commit/4d21ecc4af33ed2fa0203ea4dfa3ce906744e7b2"
+      "message": "Redesign the Ludo match board and player layout for phone and desktop",
+      "url": "https://github.com/ANKITRA-J/ludo/commit/92c5b7628f82790e317691fb607d41be9b0305af"
     },
     {
       "repo": "ludo",
-      "sha": "448e40c",
+      "sha": "75d0bb9",
       "date": "2026-12-31",
-      "message": "Add Balanced dice, count every roll and smooth online auto-play",
-      "url": "https://github.com/ANKITRA-J/ludo/commit/448e40c1ac9d34489bbd65596722bea90a685389"
+      "message": "Acknowledge pending WebSocket closes so Firefox can reconnect promptly",
+      "url": "https://github.com/ANKITRA-J/ludo/commit/75d0bb9beb63d57e271c7262996362ce09cbe816"
     },
     {
       "repo": "ludo",
-      "sha": "b17c6ed",
+      "sha": "39fa29a",
       "date": "2026-12-31",
-      "message": "Recover stranded rooms and keep dice results hidden until landing",
-      "url": "https://github.com/ANKITRA-J/ludo/commit/b17c6ed7a5e565f654aff50aa5fd3e447e002bb1"
+      "message": "Align radial player nameplate tabs flush along outer polygon edges",
+      "url": "https://github.com/ANKITRA-J/ludo/commit/39fa29a79fa4bfa15ea5b737e7d0d0cef1fc9a83"
     },
     {
       "repo": "ludo",
-      "sha": "77731ae",
+      "sha": "a128e1f",
       "date": "2026-12-31",
-      "message": "Keep online pawns in sync and smooth neon board movement and dice",
-      "url": "https://github.com/ANKITRA-J/ludo/commit/77731aedea38682db75cda0f0f6d2698122148d7"
+      "message": "Classic crisp white-tile Ludo board, teardrop pin pawns, and edge nameplates",
+      "url": "https://github.com/ANKITRA-J/ludo/commit/a128e1f443b0ba4dd2ac5533e60f113a013f622b"
+    },
+    {
+      "repo": "ankit-portfolio",
+      "sha": "212edae",
+      "date": "2026-12-31",
+      "message": "chore(data): sync GitHub activity",
+      "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/212edae58c8f56008791f5c03d06e812955ce5fe"
     },
     {
       "repo": "omega",
@@ -1879,25 +1890,18 @@
       "date": "2026-12-28",
       "message": "Real Cloudflare D1 admin API, password-protected Admin Console, live D1 sync, GPU…",
       "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/57595e5afd417741f257d0cb79349d61dd76e159"
-    },
-    {
-      "repo": "ankit-portfolio",
-      "sha": "682a5f5",
-      "date": "2026-12-28",
-      "message": "chore(data): sync GitHub activity",
-      "url": "https://github.com/ANKITRA-J/ankit-portfolio/commit/682a5f599602ec9e5bd9dc80f276023e7410c8f6"
     }
   ],
   "topLanguages": [
     {
       "name": "Python",
       "bytes": 1340841,
-      "share": 28.6
+      "share": 28.7
     },
     {
       "name": "TypeScript",
-      "bytes": 958103,
-      "share": 20.5
+      "bytes": 946215,
+      "share": 20.2
     },
     {
       "name": "Kotlin",
@@ -1921,8 +1925,8 @@
     },
     {
       "name": "JavaScript",
-      "bytes": 189102,
-      "share": 4
+      "bytes": 195472,
+      "share": 4.2
     },
     {
       "name": "Rust",
